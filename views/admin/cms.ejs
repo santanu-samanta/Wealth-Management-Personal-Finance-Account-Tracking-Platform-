@@ -1,0 +1,54 @@
+<%- include('../layout/header') %>
+
+<div class="container">
+  <h1>CMS Management</h1>
+
+  <div style="background: white; padding: 2rem; border-radius: 10px;">
+    <h2>Edit Pages</h2>
+    <form id="cmsForm" style="display: flex; flex-direction: column; gap: 1rem;">
+      <select name="slug" required style="padding: 0.75rem; border: 1px solid #ddd; border-radius: 5px;">
+        <option value="">Select Page</option>
+        <option value="about">About Us</option>
+        <option value="privacy">Privacy Policy</option>
+        <option value="terms">Terms & Conditions</option>
+        <option value="data">Data Policy</option>
+      </select>
+      <input type="text" name="title" placeholder="Page Title" required style="padding: 0.75rem; border: 1px solid #ddd; border-radius: 5px;">
+      <textarea name="content" placeholder="Page Content (HTML supported)" required style="padding: 0.75rem; border: 1px solid #ddd; border-radius: 5px; min-height: 300px;"></textarea>
+      <button type="submit" class="btn">Update Page</button>
+    </form>
+  </div>
+</div>
+
+<script>
+  document.getElementById('cmsForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const formData = new FormData(e.target);
+    const data = Object.fromEntries(formData);
+
+    try {
+      const response = await fetch('/admin/cms', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      const result = await response.json();
+      Swal.fire({
+        icon: result.success ? 'success' : 'error',
+        title: result.success ? 'Success' : 'Error',
+        text: result.message || result.error,
+        confirmButtonColor: '#667eea'
+      });
+      if (result.success) e.target.reset();
+    } catch (error) {
+      Swal.fire({
+        icon: 'error',
+        title: 'Error',
+        text: 'Error: ' + error.message,
+        confirmButtonColor: '#667eea'
+      });
+    }
+  });
+</script>
+
+<%- include('../layout/footer') %>

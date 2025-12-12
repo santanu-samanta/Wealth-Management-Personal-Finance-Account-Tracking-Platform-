@@ -1,0 +1,56 @@
+<%- include('../layout/header') %>
+
+<div class="container" style="padding: 3rem 1rem;">
+    <div class="card" style="max-width: 600px; margin: 0 auto; padding: 2rem;">
+        <h1 style="color: var(--primary-color); text-align: center; margin-bottom: 2rem;">
+            Complete Your Payment
+        </h1>
+        
+        <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem;">
+            <h3 style="margin-bottom: 1rem;">Order Summary</h3>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                <span>Plan:</span>
+                <span style="font-weight: bold;"><%= order.notes.plan.toUpperCase() %> Plan</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                <span>Amount:</span>
+                <span style="font-weight: bold;">₹<%= order.amount / 100 %></span>
+            </div>
+            <div style="display: flex; justify-content: space-between;">
+                <span>Order ID:</span>
+                <span style="color: var(--text-light); font-size: 0.9rem;"><%= order.id %></span>
+            </div>
+        </div>
+        
+        <!-- Razorpay Payment Button -->
+        <form action="/verify-payment" method="POST">
+            <script
+                src="https://checkout.razorpay.com/v1/checkout.js"
+                data-key="<%= key %>"
+                data-amount="<%= order.amount %>"
+                data-currency="INR"
+                data-order_id="<%= order.id %>"
+                data-buttontext="Pay Now"
+                data-name="Your Company Name"
+                data-description="Subscription Payment"
+                data-image="https://your-logo-url.com/logo.png"
+                data-prefill.name="<%= user.name %>"
+                data-prefill.email="<%= user.email %>"
+                data-theme.color="#F37254"
+            ></script>
+            <input type="hidden" name="plan" value="<%= order.notes.plan %>">
+        </form>
+        
+        <div style="text-align: center; margin-top: 2rem;">
+            <p style="color: var(--text-light); font-size: 0.9rem;">
+                <i class="fas fa-lock" style="margin-right: 0.5rem;"></i>
+                Secure payment powered by Razorpay
+            </p>
+            <button onclick="window.location.href='/subscription'" class="btn btn-secondary" style="margin-top: 1rem;">
+                <i class="fas fa-arrow-left"></i> Choose Different Plan
+            </button>
+        </div>
+    </div>
+</div>
+
+<%- include('../layout/footer') %>

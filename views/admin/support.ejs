@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="description" content="Support Queries Management" />
+    <meta name="author" content="Your Company" />
+
+    <title>Support Queries - Admin</title>
+
+    <!-- Custom fonts -->
+    <link href="/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css?family=Nunito:200,300,400,600,700,800,900" rel="stylesheet" />
+
+    <!-- Custom styles -->
+    <link href="/css/sb-admin-2.min.css" rel="stylesheet" />
+    
+    <!-- DataTables CSS -->
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap4.min.css">
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/buttons/2.4.1/css/buttons.bootstrap4.min.css">
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/select/1.7.0/css/select.bootstrap4.min.css">
+
+    <style>
+        .support-card {
+            border: 1px solid #e3e6f0;
+            border-radius: 0.35rem;
+            transition: all 0.2s;
+        }
+        
+        .support-card:hover {
+            box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+        }
+        
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 50rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        
+        .status-pending {
+            background-color: #f8f9fc;
+            color: #858796;
+            border: 1px solid #d1d3e2;
+        }
+        
+        .status-in-progress {
+            background-color: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+        
+        .status-resolved {
+            background-color: #d1e7dd;
+            color: #0f5132;
+            border: 1px solid #badbcc;
+        }
+        
+        .query-preview {
+            max-width: 200px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .bulk-actions {
+            background-color: #f8f9fc;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        .bulk-actions.active {
+            display: block;
+        }
+        
+        .date-filter {
+            max-width: 200px;
+        }
+        
+        .modal-lg-custom {
+            max-width: 800px;
+        }
+        
+        .query-content {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            background-color: #f8f9fc;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #4e73df;
+        }
+        
+        .reply-content {
+            background-color: #e8f4fd;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #36b9cc;
+        }
+    </style>
+</head>
+
+<body id="page-top">
+    <!-- Page Wrapper -->
+    <div id="wrapper">
+        <!-- Sidebar -->
+        <%- include('../layout/admin/sidebar.js') %>
+        <!-- End Sidebar -->
+
+        <!-- Content Wrapper -->
+        <div id="content-wrapper" class="d-flex flex-column">
+            <!-- Main Content -->
+            <div id="content" style="background-color: #f8f9fc;">
+                <!-- Topbar -->
+                <%- include('../layout/admin/navbar') %>
+                <!-- End Topbar -->
+
+                <!-- Begin Page Content -->
+                <div class="container-fluid py-4">
+                    <!-- Page Heading -->
+                    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+                        <h1 class="h3 mb-0 text-gray-800">Support Queries</h1>
+                        <div class="d-flex">
+                            <span class="badge badge-primary mr-2">Total: <%= totalQueries %></span>
+                            <button class="btn btn-success" id="exportBtn">
+                                <i class="fas fa-download fa-sm"></i> Export
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Bulk Actions -->
+                    <div class="bulk-actions" id="bulkActions">
+                        <div class="row align-items-center">
+                            <div class="col-md-6">
+                                <span id="selectedCount">0 queries selected</span>
+                            </div>
+                            <div class="col-md-6 text-right">
+                                <div class="btn-group">
+                                    <select class="form-control form-control-sm d-inline-block w-auto mr-2" id="bulkStatus">
+                                        
+                                        <option value="resolved" selected>Resolved</option>
+                                    </select>
+                                    <button class="btn btn-sm btn-primary mr-2" id="bulkUpdateBtn">
+                                        <i class="fas fa-sync-alt"></i> Update
+                                    </button>
+                                    <button class="btn btn-sm btn-secondary" id="clearSelectionBtn">
+                                        <i class="fas fa-times"></i> Clear
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Filters Card -->
+                    <div class="card shadow mb-4">
+                        <div class="card-header py-3">
+                            <h6 class="m-0 font-weight-bold text-primary">Filters</h6>
+                        </div>
+                        <div class="card-body">
+                            <form id="filterForm" class="row">
+                                <div class="col-md-4 mb-3">
+                                    <label for="search">Search</label>
+                                    <input type="text" class="form-control" id="search" name="search" 
+                                           placeholder="Search by name, email, phone, subject..." 
+                                           value="<%= search %>">
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <label for="status">Status</label>
+                                    <select class="form-control" id="status" name="status">
+                                        <option value="all" <%= status === 'all' ? 'selected' : '' %>>All Status</option>
+                                        <option value="pending" <%= status === 'pending' ? 'selected' : '' %>>Pending</option>
+                                        <option value="in-progress" <%= status === 'in-progress' ? 'selected' : '' %>>In Progress</option>
+                                        <option value="resolved" <%= status === 'resolved' ? 'selected' : '' %>>Resolved</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-2 mb-3">
+                                    <label for="startDate">From Date</label>
+                                    <input type="date" class="form-control date-filter" id="startDate" 
+                                           name="startDate" value="<%= startDate %>">
+                                </div>
+                                <div class="col-md-2 mb-3">
+                                    <label for="endDate">To Date</label>
+                                    <input type="date" class="form-control date-filter" id="endDate" 
+                                           name="endDate" value="<%= endDate %>">
+                                </div>
+                                <div class="col-md-1 mb-3 d-flex align-items-end">
+                                    <button type="submit" class="btn btn-primary w-100">
+                                        <i class="fas fa-filter"></i>
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Queries Table -->
+                    <div class="card shadow mb-4">
+                        <div class="card-header py-3 d-flex justify-content-between align-items-center">
+                            <h6 class="m-0 font-weight-bold text-primary">Support Queries</h6>
+                            <div>
+                                <button class="btn btn-sm btn-info" id="selectAllBtn">
+                                    <i class="fas fa-check-square"></i> Select All
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-bordered" id="queriesTable" width="100%" cellspacing="0">
+                                    <thead>
+                                        <tr>
+                                            <th width="30">
+                                                <input type="checkbox" id="selectAllCheckbox">
+                                            </th>
+                                            <th>Date</th>
+                                            <th>Name</th>
+                                            <th>Email</th>
+                                            <th>Phone</th>
+                                            <th>Subject</th>
+                                            <th>Query</th>
+                                            <th>Status</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <% queries.forEach(query => { %>
+                                        <tr data-id="<%= query._id %>">
+                                            <td>
+                                                <input type="checkbox" class="query-checkbox" value="<%= query._id %>">
+                                            </td>
+                                            <td>
+                                                <%= new Date(query.createdAt).toLocaleDateString() %>
+                                                <br>
+                                                <small class="text-muted">
+                                                    <%= new Date(query.createdAt).toLocaleTimeString() %>
+                                                </small>
+                                            </td>
+                                            <td><%= query.name %></td>
+                                            <td>
+                                                <a href="mailto:<%= query.email %>"><%= query.email %></a>
+                                            </td>
+                                            <td><%= query.phone %></td>
+                                            <td><%= query.subject %></td>
+                                            <td class="query-preview" title="<%= query.query %>">
+                                                <%= query.query.substring(0, 50) %>...
+                                            </td>
+                                            <td>
+                                                <span class="status-badge status-<%= query.status %>">
+                                                    <%= query.status %>
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <div class="btn-group btn-group-sm">
+                                                    <button class="btn btn-info view-btn" 
+                                                            data-id="<%= query._id %>"
+                                                            title="View Details">
+                                                        <i class="fas fa-eye"></i>
+                                                    </button>
+                                                    <!-- <button class="btn btn-primary status-btn" 
+                                                            data-id="<%= query._id %>"
+                                                            data-status="<%= query.status %>"
+                                                            data-email="<%= query.email %>"
+                                                            title="Update Status">
+                                                        <i class="fas fa-edit"></i>
+                                                    </button> -->
+                                                    <!-- <button class="btn btn-danger delete-btn" 
+                                                            data-id="<%= query._id %>"
+                                                            title="Delete">
+                                                        <i class="fas fa-trash"></i>
+                                                    </button> -->
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <% }) %>
+                                    </tbody>
+                                </table>
+                            </div>
+                            
+                            <!-- Pagination -->
+                            <% if (totalPages > 1) { %>
+                            <nav aria-label="Page navigation">
+                                <ul class="pagination justify-content-center">
+                                    <li class="page-item <%= currentPage === 1 ? 'disabled' : '' %>">
+                                        <a class="page-link" 
+                                           href="?page=<%= currentPage - 1 %><%= search ? '&search=' + search : '' %><%= status && status !== 'all' ? '&status=' + status : '' %><%= startDate ? '&startDate=' + startDate : '' %><%= endDate ? '&endDate=' + endDate : '' %>">
+                                            Previous
+                                        </a>
+                                    </li>
+                                    
+                                    <% for (let i = 1; i <= totalPages; i++) { %>
+                                        <li class="page-item <%= currentPage === i ? 'active' : '' %>">
+                                            <a class="page-link" 
+                                               href="?page=<%= i %><%= search ? '&search=' + search : '' %><%= status && status !== 'all' ? '&status=' + status : '' %><%= startDate ? '&startDate=' + startDate : '' %><%= endDate ? '&endDate=' + endDate : '' %>">
+                                                <%= i %>
+                                            </a>
+                                        </li>
+                                    <% } %>
+                                    
+                                    <li class="page-item <%= currentPage === totalPages ? 'disabled' : '' %>">
+                                        <a class="page-link" 
+                                           href="?page=<%= currentPage + 1 %><%= search ? '&search=' + search : '' %><%= status && status !== 'all' ? '&status=' + status : '' %><%= startDate ? '&startDate=' + startDate : '' %><%= endDate ? '&endDate=' + endDate : '' %>">
+                                            Next
+                                        </a>
+                                    </li>
+                                </ul>
+                            </nav>
+                            <% } %>
+                        </div>
+                    </div>
+                </div>
+                <!-- /.container-fluid -->
+            </div>
+            <!-- End Main Content -->
+
+            <!-- Footer -->
+            <%- include('../layout/admin/footer') %>
+            <!-- End Footer -->
+        </div>
+        <!-- End Content Wrapper -->
+    </div>
+    <!-- End Page Wrapper -->
+
+    <!-- View Query Modal -->
+    <div class="modal fade" id="viewQueryModal" tabindex="-1" role="dialog" aria-labelledby="viewQueryModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg-custom" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="viewQueryModalLabel">Query Details</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div id="queryDetails"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Update Status Modal -->
+    <div class="modal fade" id="updateStatusModal" tabindex="-1" role="dialog" aria-labelledby="updateStatusModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="updateStatusModalLabel">Update Query Status</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <form id="updateStatusForm">
+                    <div class="modal-body">
+                        <input type="hidden" id="updateQueryId" name="id">
+                        <input type="hidden" id="updateQueryEmail" name="email">
+                        
+                        <div class="form-group">
+                            <label for="updateStatus">Status</label>
+                            <select class="form-control" id="updateStatus" name="status" required>
+                              
+                                <option value="resolved" selected>Resolved</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="updateReply">Reply to User (Optional)</label>
+                            <textarea class="form-control" id="updateReply" name="reply" rows="4" 
+                                      placeholder="Enter your reply to the user..."></textarea>
+                            <small class="text-muted">This reply will be sent via email if status is set to "Resolved"</small>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Update Status</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bulk Update Modal -->
+    <div class="modal fade" id="bulkUpdateModal" tabindex="-1" role="dialog" aria-labelledby="bulkUpdateModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="bulkUpdateModalLabel">Bulk Update Status</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <form id="bulkUpdateForm">
+                    <div class="modal-body">
+                        <input type="hidden" id="bulkQueryIds" name="ids">
+                        
+                        <div class="form-group">
+                            <label for="bulkUpdateStatus">Status</label>
+                            <select class="form-control" id="bulkUpdateStatus" name="status" required>
+                                <option value="pending">Pending</option>
+                                <option value="in-progress">In Progress</option>
+                                <option value="resolved">Resolved</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="bulkUpdateReply">Reply to Users (Optional)</label>
+                            <textarea class="form-control" id="bulkUpdateReply" name="reply" rows="4" 
+                                      placeholder="Enter your reply to send to all users..."></textarea>
+                            <small class="text-muted">This reply will be sent via email if status is set to "Resolved"</small>
+                        </div>
+                        
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle"></i> This will update <span id="selectedCountModal">0</span> selected queries.
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Update All</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scroll to Top Button-->
+    <a class="scroll-to-top rounded" href="#page-top">
+        <i class="fas fa-angle-up"></i>
+    </a>
+
+    <!-- Bootstrap core JS -->
+    <script src="/vendor/jquery/jquery.min.js"></script>
+    <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Core plugin JavaScript -->
+    <script src="/vendor/jquery-easing/jquery.easing.min.js"></script>
+    
+    <!-- Custom scripts -->
+    <script src="/js/sb-admin-2.min.js"></script>
+    
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <!-- DataTables JS -->
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap4.min.js"></script>
+
+    <script>
+        $(document).ready(function() {
+            // Initialize DataTable
+            $('#queriesTable').DataTable({
+                "paging": false,
+                "info": false,
+                "searching": false,
+                "ordering": false
+            });
+            
+            let selectedQueries = new Set();
+            
+            // Select/Deselect all
+            $('#selectAllCheckbox').change(function() {
+                const isChecked = $(this).prop('checked');
+                $('.query-checkbox').prop('checked', isChecked);
+                
+                selectedQueries.clear();
+                if (isChecked) {
+                    $('.query-checkbox').each(function() {
+                        selectedQueries.add($(this).val());
+                    });
+                }
+                
+                updateBulkActions();
+            });
+            
+            // Individual checkbox selection
+            $(document).on('change', '.query-checkbox', function() {
+                const queryId = $(this).val();
+                
+                if ($(this).prop('checked')) {
+                    selectedQueries.add(queryId);
+                } else {
+                    selectedQueries.delete(queryId);
+                    $('#selectAllCheckbox').prop('checked', false);
+                }
+                
+                updateBulkActions();
+            });
+            
+            // Select All button
+            $('#selectAllBtn').click(function() {
+                $('.query-checkbox').prop('checked', true);
+                $('#selectAllCheckbox').prop('checked', true);
+                
+                selectedQueries.clear();
+                $('.query-checkbox').each(function() {
+                    selectedQueries.add($(this).val());
+                });
+                
+                updateBulkActions();
+            });
+            
+            // Clear selection
+            $('#clearSelectionBtn').click(function() {
+                $('.query-checkbox').prop('checked', false);
+                $('#selectAllCheckbox').prop('checked', false);
+                selectedQueries.clear();
+                updateBulkActions();
+            });
+            
+            // Update bulk actions display
+            function updateBulkActions() {
+                const count = selectedQueries.size;
+                $('#selectedCount').text(`${count} ${count === 1 ? 'query' : 'queries'} selected`);
+                $('#selectedCountModal').text(count);
+                
+                if (count > 0) {
+                    $('#bulkActions').addClass('active');
+                } else {
+                    $('#bulkActions').removeClass('active');
+                }
+            }
+            
+            // View query details
+            $(document).on('click', '.view-btn', function() {
+                const queryId = $(this).data('id');
+                
+                $.ajax({
+                    url: `/admin/support/view/${queryId}`,
+                    method: 'GET',
+                    success: function(response) {
+                        if (response.success) {
+                            const query = response.query;
+                            const createdAt = new Date(query.createdAt).toLocaleString();
+                            const resolvedAt = query.resolvedAt ? 
+                                new Date(query.resolvedAt).toLocaleString() : 'Not resolved yet';
+                            
+                            let html = `
+                                <div class="row mb-4">
+                                    <div class="col-md-6">
+                                        <h6>User Information</h6>
+                                        <p><strong>Name:</strong> ${query.name}</p>
+                                        <p><strong>Email:</strong> <a href="mailto:${query.email}">${query.email}</a></p>
+                                        <p><strong>Phone:</strong> ${query.phone}</p>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h6>Query Information</h6>
+                                        <p><strong>Subject:</strong> ${query.subject}</p>
+                                        <p><strong>Status:</strong> 
+                                            <span class="status-badge status-${query.status}">${query.status}</span>
+                                        </p>
+                                        <p><strong>Submitted:</strong> ${createdAt}</p>
+                                        <p><strong>Resolved:</strong> ${resolvedAt}</p>
+                                    </div>
+                                </div>
+                                
+                                <h6>Query Content</h6>
+                                <div class="query-content mb-4">${query.query}</div>
+                            `;
+                            
+                            if (query.reply) {
+                                html += `
+                                    <h6>Admin Reply</h6>
+                                    <div class="reply-content">${query.reply}</div>
+                                `;
+                            }
+                            
+                            $('#queryDetails').html(html);
+                            $('#viewQueryModal').modal('show');
+                        }
+                    },
+                    error: function(error) {
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Error',
+                            text: 'Failed to load query details'
+                        });
+                    }
+                });
+            });
+            
+            // Update status modal
+            $(document).on('click', '.status-btn', function() {
+                const queryId = $(this).data('id');
+                const currentStatus = $(this).data('status');
+                const email = $(this).data('email');
+                
+                $('#updateQueryId').val(queryId);
+                $('#updateQueryEmail').val(email);
+                $('#updateStatus').val(currentStatus);
+                
+                $('#updateStatusModal').modal('show');
+            });
+            
+            // Submit status update
+            $('#updateStatusForm').submit(function(e) {
+                e.preventDefault();
+                
+                const formData = $(this).serialize();
+                
+                $.ajax({
+                    url: '/admin/support/update-status',
+                    method: 'POST',
+                    data: formData,
+                    success: function(response) {
+                        if (response.success) {
+                            Swal.fire({
+                                icon: 'success',
+                                title: 'Success',
+                                text: response.message
+                            }).then(() => {
+                                location.reload();
+                            });
+                        }
+                    },
+                    error: function(error) {
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Error',
+                            text: error.responseJSON?.message || 'Failed to update status'
+                        });
+                    }
+                });
+            });
+            
+            // Bulk status update
+            $('#bulkUpdateBtn').click(function() {
+                const status = $('#bulkStatus').val();
+                
+                if (!status) {
+                    Swal.fire({
+                        icon: 'warning',
+                        title: 'Warning',
+                        text: 'Please select a status to update'
+                    });
+                    return;
+                }
+                
+                if (selectedQueries.size === 0) {
+                    Swal.fire({
+                        icon: 'warning',
+                        title: 'Warning',
+                        text: 'Please select at least one query'
+                    });
+                    return;
+                }
+                
+                $('#bulkUpdateStatus').val(status);
+                $('#bulkQueryIds').val(Array.from(selectedQueries).join(','));
+                $('#bulkUpdateModal').modal('show');
+            });
+            
+            // Submit bulk update
+            $('#bulkUpdateForm').submit(function(e) {
+                e.preventDefault();
+                
+                const formData = $(this).serialize();
+                const ids = $('#bulkQueryIds').val().split(',');
+                
+                $.ajax({
+                    url: '/admin/support/bulk-update',
+                    method: 'POST',
+                    data: formData,
+                    success: function(response) {
+                        if (response.success) {
+                            Swal.fire({
+                                icon: 'success',
+                                title: 'Success',
+                                text: response.message
+                            }).then(() => {
+                                location.reload();
+                            });
+                        }
+                    },
+                    error: function(error) {
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Error',
+                            text: error.responseJSON?.message || 'Failed to update queries'
+                        });
+                    }
+                });
+            });
+            
+            // Delete query
+            $(document).on('click', '.delete-btn', function() {
+                const queryId = $(this).data('id');
+                
+                Swal.fire({
+                    title: 'Are you sure?',
+                    text: "You won't be able to revert this!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    cancelButtonColor: '#3085d6',
+                    confirmButtonText: 'Yes, delete it!'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        // Add your delete API call here
+                        // Example:
+                        // $.ajax({
+                        //     url: `/admin/support/delete/${queryId}`,
+                        //     method: 'DELETE',
+                        //     success: function(response) {
+                        //         if (response.success) {
+                        //             Swal.fire('Deleted!', response.message, 'success')
+                        //             .then(() => location.reload());
+                        //         }
+                        //     }
+                        // });
+                        
+                        Swal.fire('Deleted!', 'Query has been deleted.', 'success')
+                        .then(() => location.reload());
+                    }
+                });
+            });
+            
+            // Export functionality
+            $('#exportBtn').click(function() {
+                // Add your export functionality here
+                // You can export to CSV, Excel, or PDF
+                alert('Export functionality to be implemented');
+            });
+            
+            // Filter form submission
+            $('#filterForm').submit(function(e) {
+                e.preventDefault();
+                const formData = $(this).serialize();
+                window.location.href = `?${formData}`;
+            });
+        });
+    </script>
+</body>
+</html>

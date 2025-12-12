@@ -1,0 +1,371 @@
+<%- include('../layout/header') %>
+
+<div class="container" style="padding: 3rem 1rem;">
+    <h1 style="text-align: center; color: var(--primary-color); margin-bottom: 1rem;">
+        Choose Your Plan
+    </h1>
+    <p style="text-align: center; color: var(--text-light); margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto;">
+        Select the plan that best fits your needs. You can upgrade or downgrade at any time.
+    </p>
+
+    <!-- Plan Selection Status -->
+    <div id="selectionStatus" style="display: none; background: var(--success-light); border: 1px solid var(--success-color); border-radius: 8px; padding: 1rem; margin-bottom: 2rem; text-align: center;">
+        <span id="selectedPlanName" style="font-weight: bold; color: var(--success-color);"></span>
+        <span id="selectedPlanPrice" style="margin-left: 0.5rem;"></span>
+        <button onclick="clearSelection()" style="margin-left: 1rem; background: none; border: none; color: var(--danger-color); cursor: pointer;">
+            <i class="fas fa-times"></i> Change
+        </button>
+    </div>
+
+    <div class="plans-container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; max-width: 1000px; margin: 0 auto;">
+        
+        <!-- Free Plan -->
+        <div class="plan-card" id="plan-free" onclick="selectPlan('free')"
+             style="border: 2px solid #e0e0e0; border-radius: 10px; padding: 2rem; text-align: center; transition: all 0.3s; cursor: pointer; position: relative;"
+             onmouseover="this.style.transform='translateY(-5px)'" 
+             onmouseout="this.style.transform='translateY(0)'">
+            <div class="plan-selected-indicator" style="display: none; position: absolute; top: -10px; right: -10px; background: var(--success-color); color: white; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                <i class="fas fa-check"></i>
+            </div>
+            <div style="background: #f0f0f0; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;">
+                <i class="fas fa-user" style="font-size: 1.5rem; color: var(--primary-color);"></i>
+            </div>
+            <h3 style="color: var(--primary-color); margin-bottom: 0.5rem;">Free</h3>
+            <div style="font-size: 2rem; font-weight: bold; color: var(--success-color); margin-bottom: 1rem;">
+                ₹0
+            </div>
+            <p style="color: var(--text-light); margin-bottom: 1.5rem;">Forever free</p>
+            <ul style="list-style: none; padding: 0; margin-bottom: 2rem; text-align: left;">
+                <li style="padding: 0.5rem 0; border-bottom: 1px solid #eee;">
+                    <i class="fas fa-check" style="color: var(--success-color); margin-right: 0.5rem;"></i>
+                    Basic wealth tracking
+                </li>
+                <li style="padding: 0.5rem 0; border-bottom: 1px solid #eee;">
+                    <i class="fas fa-check" style="color: var(--success-color); margin-right: 0.5rem;"></i>
+                    Up to 5 assets
+                </li>
+                <li style="padding: 0.5rem 0; border-bottom: 1px solid #eee;">
+                    <i class="fas fa-check" style="color: var(--success-color); margin-right: 0.5rem;"></i>
+                    Basic reports
+                </li>
+                <li style="padding: 0.5rem 0;">
+                    <i class="fas fa-check" style="color: var(--success-color); margin-right: 0.5rem;"></i>
+                    Community support
+                </li>
+            </ul>
+            <div class="plan-actions" style="display: none;">
+                <button onclick="confirmPlan('free', 'Free', '0')" class="btn" style="width: 100%;">
+                    Choose Free Plan
+                </button>
+            </div>
+            <div class="select-hint" style="color: var(--text-light); font-size: 0.9rem; margin-top: 1rem;">
+                Click to select
+            </div>
+        </div>
+
+        <!-- ₹1000/year Plan -->
+        <div class="plan-card" id="plan-pro" onclick="selectPlan('pro')"
+             style="border: 2px solid var(--primary-color); border-radius: 10px; padding: 2rem; text-align: center; transition: all 0.3s; transform: scale(1.05); cursor: pointer; position: relative;"
+             onmouseover="this.style.transform='scale(1.05) translateY(-5px)'" 
+             onmouseout="this.style.transform='scale(1.05) translateY(0)'">
+            <div class="plan-selected-indicator" style="display: none; position: absolute; top: -10px; right: -10px; background: var(--success-color); color: white; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                <i class="fas fa-check"></i>
+            </div>
+            <div style="position: absolute; top: -10px; right: -10px; background: var(--accent-color); color: white; padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.8rem;">
+                Popular
+            </div>
+            <div style="background: #e3f2fd; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;">
+                <i class="fas fa-star" style="font-size: 1.5rem; color: var(--primary-color);"></i>
+            </div>
+            <h3 style="color: var(--primary-color); margin-bottom: 0.5rem;">Pro</h3>
+            <div style="font-size: 2rem; font-weight: bold; color: var(--primary-color); margin-bottom: 1rem;">
+                ₹1,000
+                <span style="font-size: 1rem; color: var(--text-light);">/year</span>
+            </div>
+            <div style="font-size: 0.9rem; color: var(--text-light); margin-bottom: 0.5rem;">
+                (₹83/month)
+            </div>
+            <p style="color: var(--text-light); margin-bottom: 1.5rem;">Billed annually</p>
+            <ul style="list-style: none; padding: 0; margin-bottom: 2rem; text-align: left;">
+                <li style="padding: 0.5rem 0; border-bottom: 1px solid #eee;">
+                    <i class="fas fa-check" style="color: var(--success-color); margin-right: 0.5rem;"></i>
+                    All Free features
+                </li>
+                <li style="padding: 0.5rem 0; border-bottom: 1px solid #eee;">
+                    <i class="fas fa-check" style="color: var(--success-color); margin-right: 0.5rem;"></i>
+                    Unlimited assets tracking
+                </li>
+                <li style="padding: 0.5rem 0; border-bottom: 1px solid #eee;">
+                    <i class="fas fa-check" style="color: var(--success-color); margin-right: 0.5rem;"></i>
+                    Advanced analytics
+                </li>
+                <li style="padding: 0.5rem 0; border-bottom: 1px solid #eee;">
+                    <i class="fas fa-check" style="color: var(--success-color); margin-right: 0.5rem;"></i>
+                    Priority support
+                </li>
+                <li style="padding: 0.5rem 0;">
+                    <i class="fas fa-check" style="color: var(--success-color); margin-right: 0.5rem;"></i>
+                    10GB document storage
+                </li>
+            </ul>
+            <div class="plan-actions" style="display: none;">
+                <button onclick="confirmPlan('pro', 'Pro', '₹1,000/year')" class="btn" style="width: 100%; background: var(--primary-color); color: white;">
+                    Choose Pro Plan
+                </button>
+            </div>
+            <div class="select-hint" style="color: var(--text-light); font-size: 0.9rem; margin-top: 1rem;">
+                Click to select
+            </div>
+        </div>
+
+        <!-- ₹2000/year Plan -->
+        <div class="plan-card" id="plan-enterprise" onclick="selectPlan('enterprise')"
+             style="border: 2px solid #e0e0e0; border-radius: 10px; padding: 2rem; text-align: center; transition: all 0.3s; cursor: pointer; position: relative;"
+             onmouseover="this.style.transform='translateY(-5px)'" 
+             onmouseout="this.style.transform='translateY(0)'">
+            <div class="plan-selected-indicator" style="display: none; position: absolute; top: -10px; right: -10px; background: var(--success-color); color: white; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                <i class="fas fa-check"></i>
+            </div>
+            <div style="background: #f3e5f5; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;">
+                <i class="fas fa-crown" style="font-size: 1.5rem; color: var(--primary-color);"></i>
+            </div>
+            <h3 style="color: var(--primary-color); margin-bottom: 0.5rem;">Enterprise</h3>
+            <div style="font-size: 2rem; font-weight: bold; color: var(--primary-color); margin-bottom: 1rem;">
+                ₹2,000
+                <span style="font-size: 1rem; color: var(--text-light);">/year</span>
+            </div>
+            <div style="font-size: 0.9rem; color: var(--text-light); margin-bottom: 0.5rem;">
+                (₹167/month)
+            </div>
+            <p style="color: var(--text-light); margin-bottom: 1.5rem;">Billed annually</p>
+            <ul style="list-style: none; padding: 0; margin-bottom: 2rem; text-align: left;">
+                <li style="padding: 0.5rem 0; border-bottom: 1px solid #eee;">
+                    <i class="fas fa-check" style="color: var(--success-color); margin-right: 0.5rem;"></i>
+                    All Pro features
+                </li>
+                <li style="padding: 0.5rem 0; border-bottom: 1px solid #eee;">
+                    <i class="fas fa-check" style="color: var(--success-color); margin-right: 0.5rem;"></i>
+                    Unlimited storage
+                </li>
+                <li style="padding: 0.5rem 0; border-bottom: 1px solid #eee;">
+                    <i class="fas fa-check" style="color: var(--success-color); margin-right: 0.5rem;"></i>
+                    24/7 dedicated support
+                </li>
+                <li style="padding: 0.5rem 0; border-bottom: 1px solid #eee;">
+                    <i class="fas fa-check" style="color: var(--success-color); margin-right: 0.5rem;"></i>
+                    Custom integrations
+                </li>
+                <li style="padding: 0.5rem 0;">
+                    <i class="fas fa-check" style="color: var(--success-color); margin-right: 0.5rem;"></i>
+                    Team management
+                </li>
+            </ul>
+            <div class="plan-actions" style="display: none;">
+                <button onclick="confirmPlan('enterprise', 'Enterprise', '₹2,000/year')" class="btn" style="width: 100%;">
+                    Choose Enterprise Plan
+                </button>
+            </div>
+            <div class="select-hint" style="color: var(--text-light); font-size: 0.9rem; margin-top: 1rem;">
+                Click to select
+            </div>
+        </div>
+    </div>
+
+    <!-- Comparison Table -->
+    <div style="margin-top: 4rem; max-width: 1000px; margin-left: auto; margin-right: auto;">
+        <h2 style="text-align: center; color: var(--primary-color); margin-bottom: 2rem;">Feature Comparison</h2>
+        <div style="overflow-x: auto;">
+            <table style="width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden;">
+                <thead>
+                    <tr style="background: var(--primary-color); color: white;">
+                        <th style="padding: 1rem; text-align: left;">Features</th>
+                        <th style="padding: 1rem; text-align: center;">Free</th>
+                        <th style="padding: 1rem; text-align: center; background: var(--primary-light);">Pro</th>
+                        <th style="padding: 1rem; text-align: center;">Enterprise</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="border-bottom: 1px solid #eee;">
+                        <td style="padding: 1rem;">Asset Tracking</td>
+                        <td style="padding: 1rem; text-align: center;">Up to 5</td>
+                        <td style="padding: 1rem; text-align: center; background: #f8f9fa;">Unlimited</td>
+                        <td style="padding: 1rem; text-align: center;">Unlimited</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #eee;">
+                        <td style="padding: 1rem;">Document Storage</td>
+                        <td style="padding: 1rem; text-align: center;">1GB</td>
+                        <td style="padding: 1rem; text-align: center; background: #f8f9fa;">10GB</td>
+                        <td style="padding: 1rem; text-align: center;">Unlimited</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #eee;">
+                        <td style="padding: 1rem;">Advanced Analytics</td>
+                        <td style="padding: 1rem; text-align: center;"><i class="fas fa-times" style="color: var(--danger-color);"></i></td>
+                        <td style="padding: 1rem; text-align: center; background: #f8f9fa;"><i class="fas fa-check" style="color: var(--success-color);"></i></td>
+                        <td style="padding: 1rem; text-align: center;"><i class="fas fa-check" style="color: var(--success-color);"></i></td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #eee;">
+                        <td style="padding: 1rem;">Priority Support</td>
+                        <td style="padding: 1rem; text-align: center;"><i class="fas fa-times" style="color: var(--danger-color);"></i></td>
+                        <td style="padding: 1rem; text-align: center; background: #f8f9fa;"><i class="fas fa-check" style="color: var(--success-color);"></i></td>
+                        <td style="padding: 1rem; text-align: center;"><i class="fas fa-check" style="color: var(--success-color);"></i></td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #eee;">
+                        <td style="padding: 1rem;">Team Management</td>
+                        <td style="padding: 1rem; text-align: center;"><i class="fas fa-times" style="color: var(--danger-color);"></i></td>
+                        <td style="padding: 1rem; text-align: center; background: #f8f9fa;"><i class="fas fa-times" style="color: var(--danger-color);"></i></td>
+                        <td style="padding: 1rem; text-align: center;"><i class="fas fa-check" style="color: var(--success-color);"></i></td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 1rem;">Custom Integrations</td>
+                        <td style="padding: 1rem; text-align: center;"><i class="fas fa-times" style="color: var(--danger-color);"></i></td>
+                        <td style="padding: 1rem; text-align: center; background: #f8f9fa;"><i class="fas fa-times" style="color: var(--danger-color);"></i></td>
+                        <td style="padding: 1rem; text-align: center;"><i class="fas fa-check" style="color: var(--success-color);"></i></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Hidden Form for Submission -->
+<form id="subscriptionForm" action="/process-subscription" method="POST" style="display: none;">
+    <input type="hidden" name="plan" id="selectedPlan">
+    <input type="hidden" name="amount" id="selectedAmount">
+</form>
+
+<script>
+    let selectedPlan = null;
+
+    function selectPlan(planId) {
+        // Reset all plans
+        document.querySelectorAll('.plan-card').forEach(card => {
+            card.style.borderColor = '#e0e0e0';
+            card.style.boxShadow = 'none';
+            card.querySelector('.plan-selected-indicator').style.display = 'none';
+            card.querySelector('.plan-actions').style.display = 'none';
+            card.querySelector('.select-hint').style.display = 'block';
+        });
+
+        // Highlight selected plan
+        const selectedCard = document.getElementById(`plan-${planId}`);
+        selectedCard.style.borderColor = 'var(--success-color)';
+        selectedCard.style.boxShadow = '0 5px 15px rgba(0, 0, 0, 0.1)';
+        selectedCard.querySelector('.plan-selected-indicator').style.display = 'flex';
+        selectedCard.querySelector('.plan-actions').style.display = 'block';
+        selectedCard.querySelector('.select-hint').style.display = 'none';
+
+        // Show selection status
+        const statusDiv = document.getElementById('selectionStatus');
+        const planName = selectedCard.querySelector('h3').textContent;
+        const planPrice = selectedCard.querySelector('.plan-actions').previousElementSibling.previousElementSibling.textContent;
+        
+        document.getElementById('selectedPlanName').textContent = `${planName} Plan Selected`;
+        document.getElementById('selectedPlanPrice').textContent = `(${planPrice})`;
+        statusDiv.style.display = 'block';
+
+        selectedPlan = planId;
+    }
+
+    function clearSelection() {
+        selectedPlan = null;
+        document.getElementById('selectionStatus').style.display = 'none';
+        
+        document.querySelectorAll('.plan-card').forEach(card => {
+            card.style.borderColor = card.id === 'plan-pro' ? 'var(--primary-color)' : '#e0e0e0';
+            card.style.boxShadow = 'none';
+            card.querySelector('.plan-selected-indicator').style.display = 'none';
+            card.querySelector('.plan-actions').style.display = 'none';
+            card.querySelector('.select-hint').style.display = 'block';
+        });
+    }
+
+    function confirmPlan(planId, planName, planPrice) {
+        let amountMap = {
+            'free': '0',
+            'pro': '100000',
+            'enterprise': '200000'
+        };
+
+        if (planId === 'free') {
+            Swal.fire({
+                title: `Confirm ${planName} Plan`,
+                text: `You've selected the ${planName} plan. Continue with this selection?`,
+                icon: 'info',
+                showCancelButton: true,
+                confirmButtonText: 'Continue with Free',
+                cancelButtonText: 'Review Plans'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    document.getElementById('selectedPlan').value = planId;
+                    document.getElementById('selectedAmount').value = amountMap[planId];
+                    document.getElementById('subscriptionForm').submit();
+                }
+            });
+        } else {
+            Swal.fire({
+                title: `Confirm ${planName} Plan`,
+                html: `
+                    <div style="text-align: left; margin: 1rem 0;">
+                        <p><strong>Plan:</strong> ${planName}</p>
+                        <p><strong>Price:</strong> ${planPrice}</p>
+                        <p><strong>Billing:</strong> Annual subscription</p>
+                        <p style="margin-top: 1rem; color: var(--success-color);">
+                            <i class="fas fa-check"></i> You can cancel anytime
+                        </p>
+                    </div>
+                `,
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonText: `Subscribe for ${planPrice}`,
+                cancelButtonText: 'Review Plans',
+                confirmButtonColor: 'var(--primary-color)'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    document.getElementById('selectedPlan').value = planId;
+                    document.getElementById('selectedAmount').value = amountMap[planId];
+                    document.getElementById('subscriptionForm').submit();
+                }
+            });
+        }
+    }
+
+    // Add keyboard navigation
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            clearSelection();
+        }
+    });
+
+    // Add click outside to clear selection
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('.plan-card') && !e.target.closest('#selectionStatus')) {
+            clearSelection();
+        }
+    });
+</script>
+
+<style>
+    .plan-card.selected {
+        border-color: var(--success-color) !important;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1) !important;
+    }
+    
+    .plan-card:hover {
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1) !important;
+    }
+    
+    .btn {
+        transition: all 0.3s;
+    }
+    
+    .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+    
+    table tr:hover {
+        background-color: #f8f9fa;
+    }
+</style>
+
+<%- include('../layout/footer') %>

@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="description" content="Privacy Policy Management" />
+    <meta name="author" content="Your Company" />
+
+    <title>Privacy Policy Management</title>
+
+    <!-- Custom fonts -->
+    <link href="/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css?family=Nunito:200,300,400,600,700,800,900" rel="stylesheet" />
+
+    <!-- Custom styles -->
+    <link href="/css/sb-admin-2.min.css" rel="stylesheet" />
+
+    <!-- Include Quill CSS for Rich Text Editor -->
+    <link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
+
+    <style>
+        .card {
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+            border-radius: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .card-header {
+            background-color: #ffffff;
+            border-bottom: 3px solid #4e73df;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #4e73df;
+            letter-spacing: 0.03em;
+            padding: 1rem 1.5rem;
+        }
+
+        .policy-form-container {
+            background: #fff;
+            border: 1px solid #e3e6f0;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .policy-form-container:hover {
+            border-color: #4e73df;
+            box-shadow: 0 4px 12px rgba(78, 115, 223, 0.1);
+        }
+
+        .btn-add-policy {
+            background: #4e73df;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 0 auto;
+        }
+
+        .btn-add-policy:hover {
+            background: #2e59d9;
+            transform: scale(1.1);
+        }
+
+        .btn-remove-policy {
+            background: #e74a3b;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: absolute;
+            top: 10px;
+            right: 10px;
+        }
+
+        .btn-remove-policy:hover {
+            background: #d52a1a;
+            transform: scale(1.1);
+        }
+
+        .policy-counter {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: #4e73df;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: #5a6c7d;
+            margin-bottom: 0.5rem;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: #6c757d;
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #dee2e6;
+        }
+
+        /* Quill Editor Customization */
+        .ql-container {
+            min-height: 300px;
+            border-bottom-left-radius: 0.5rem;
+            border-bottom-right-radius: 0.5rem;
+        }
+
+        .ql-toolbar {
+            border-top-left-radius: 0.5rem;
+            border-top-right-radius: 0.5rem;
+        }
+
+        .status-badge {
+            font-size: 0.75rem;
+            padding: 0.25rem 0.75rem;
+        }
+
+        .language-badge {
+            font-size: 0.7rem;
+            padding: 0.2rem 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .version-badge {
+            background: #f8f9fc;
+            color: #5a6c7d;
+            border: 1px solid #e3e6f0;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .policy-card {
+            border: 1px solid #e3e6f0;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .policy-card:hover {
+            border-color: #4e73df;
+            box-shadow: 0 5px 15px rgba(78, 115, 223, 0.1);
+        }
+
+        .slug-badge {
+            background: #e3f2fd;
+            color: #1976d2;
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.8rem;
+        }
+
+        .meta-preview {
+            background: #f8f9fc;
+            border-left: 3px solid #4e73df;
+            padding: 0.75rem;
+            border-radius: 0 4px 4px 0;
+            margin: 0.5rem 0;
+        }
+
+        .meta-preview h6 {
+            color: #2e59d9;
+            margin-bottom: 0.25rem;
+        }
+
+        .meta-preview p {
+            color: #6c757d;
+            font-size: 0.85rem;
+            margin-bottom: 0;
+        }
+
+        .effective-date {
+            font-size: 0.85rem;
+            color: #6c757d;
+        }
+
+        .effective-date i {
+            color: #4e73df;
+        }
+
+        .language-flag {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 8px;
+            border: 1px solid #e3e6f0;
+        }
+    </style>
+</head>
+
+<body id="page-top">
+
+    <!-- Page Wrapper -->
+    <div id="wrapper">
+
+        <!-- Sidebar -->
+        <%- include('../layout/admin/sidebar.js') %>
+            <!-- End Sidebar -->
+
+            <!-- Content Wrapper -->
+            <div id="content-wrapper" class="d-flex flex-column">
+
+                <!-- Main Content -->
+                <div id="content" style="background-color: #f8f9fc;">
+
+                    <!-- Topbar -->
+                    <%- include('../layout/admin/navbar.ejs') %>
+                        <!-- End Topbar -->
+
+                        <!-- Begin Page Content -->
+                        <div class="container-fluid py-4">
+
+                            <!-- Page Heading -->
+                            <div class="d-sm-flex align-items-center justify-content-between mb-4">
+                                <h1 class="h3 mb-0 text-gray-800">Policy Management</h1>
+                                <div>
+                                    
+                                    <a href="/admin/privacy-policy/create" class="btn btn-primary btn-sm ml-2">
+                                        <i class="fas fa-plus mr-1"></i>Add New
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- Success/Error Messages -->
+                            <% if(success_mssg && success_mssg[0]){ %>
+                                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                                    <%= success_mssg %>
+                                        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                            <span aria-hidden="true">&times;</span>
+                                        </button>
+                                </div>
+                                <% } %>
+                                    <% if(error_mssg && error_mssg[0]){ %>
+                                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                                            <%= error_mssg %>
+                                                <button type="button" class="close" data-dismiss="alert"
+                                                    aria-label="Close">
+                                                    <span aria-hidden="true">&times;</span>
+                                                </button>
+                                        </div>
+                                        <% } %>
+
+                                            <!-- Existing Privacy Policies -->
+                                            <% if(policies && policies.length> 0){ %>
+                                                <div class="row">
+                                                    <% policies.forEach((policy, index)=> { %>
+                                                        <div class="col-lg-6 mb-4">
+                                                            <div class="policy-card">
+                                                                <div
+                                                                    class="d-flex justify-content-between align-items-start mb-3">
+                                                                    <div>
+                                                                        <h4 class="font-weight-bold text-gray-800 mb-1">
+                                                                            <%= policy.title %>
+                                                                        </h4>
+
+                                                                    </div>
+
+                                                                </div>
+
+
+
+
+                                                                <!-- Content Preview -->
+                                                                <div class="mb-3">
+                                                                    <div class="content-preview"
+                                                                        style="max-height: 150px; overflow: hidden; position: relative;">
+                                                                        <%- policy.content.substring(0, 200) +
+                                                                            (policy.content.length> 200 ? '...'
+                                                                            : '') %>
+                                                                            <% if(policy.content.length> 200){
+                                                                                %>
+                                                                                <div
+                                                                                    style="position: absolute; bottom: 0; left: 0; right: 0; height: 40px; background: linear-gradient(transparent, white);">
+                                                                                </div>
+                                                                                <% } %>
+                                                                    </div>
+                                                                </div>
+                                                                <!-- Actions -->
+                                                                <div class="d-flex justify-content-between">
+                                                                    <a href="/admin/privacy-policy/edit/<%= policy._id %>"
+                                                                        class="btn btn-sm btn-outline-primary">
+                                                                        <i class="fas fa-edit mr-1"></i>Edit
+                                                                    </a>
+                                                                    <form
+                                                                        action="/admin/privacy-policy/<%= policy._id %>"
+                                                                        method="POST" class="d-inline"
+                                                                        onsubmit="return confirm('Delete this privacy policy?')">
+                                                                        <button type="submit"
+                                                                            class="btn btn-sm btn-outline-danger">
+                                                                            <i class="fas fa-trash mr-1"></i>Delete
+                                                                        </button>
+                                                                    </form>
+                                                                    <button type="button"
+                                                                        class="btn btn-sm btn-outline-info"
+                                                                        onclick="previewPolicy('<%= policy._id %>')">
+                                                                        <i class="fas fa-eye mr-1"></i>Preview
+                                                                    </button>
+                                                                    <% if(policy.status==='draft' ){ %>
+                                                                        <form
+                                                                            action="/admin/privacy-policy/<%= policy._id %>/publish"
+                                                                            method="POST" class="d-inline">
+                                                                            <button type="submit"
+                                                                                class="btn btn-sm btn-success">
+                                                                                <i
+                                                                                    class="fas fa-paper-plane mr-1"></i>Publish
+                                                                            </button>
+                                                                        </form>
+                                                                        <% } %>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <% }); %>
+                                                </div>
+                                                <% } else { %>
+                                                    <!-- Empty State -->
+                                                    <div class="card shadow">
+                                                        <div class="card-body text-center py-5">
+                                                            <i class="fas fa-shield-alt fa-4x text-gray-300 mb-3"></i>
+                                                            <h4 class="text-gray-600 mb-3">No Privacy Policies Found
+                                                            </h4>
+                                                            <p class="text-muted mb-4">You haven't created any privacy
+                                                                policies yet.</p>
+                                                            <a href="/admin/privacy-policy/create"
+                                                                class="btn btn-primary">
+                                                                <i class="fas fa-plus mr-2"></i>Create Your First Policy
+                                                            </a>
+                                                        </div>
+                                                    </div>
+                                                    <% } %>
+
+
+
+                        </div>
+                        <!-- /.container-fluid -->
+
+                </div>
+                <!-- End Main Content -->
+
+                <!-- Footer -->
+                <%- include('../layout/admin/footer.ejs') %>
+                    <!-- End Footer -->
+            </div>
+            <!-- End Content Wrapper -->
+    </div>
+    <!-- End Page Wrapper -->
+
+    <!-- Scroll to Top Button-->
+    <a class="scroll-to-top rounded" href="#page-top">
+        <i class="fas fa-angle-up"></i>
+    </a>
+
+    <!-- Preview Modal -->
+    <div class="modal fade" id="previewModal" tabindex="-1" role="dialog" aria-labelledby="previewModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-xl" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="previewModalLabel">Privacy Policy Preview</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body" id="previewContent">
+                    <!-- Preview will be loaded here -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" onclick="printPreview()">
+                        <i class="fas fa-print mr-2"></i>Print
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap core JS -->
+    <script src="/vendor/jquery/jquery.min.js"></script>
+    <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Core plugin JavaScript -->
+    <script src="/vendor/jquery-easing/jquery.easing.min.js"></script>
+
+    <!-- Custom scripts -->
+    <script src="/js/sb-admin-2.min.js"></script>
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <%if(success_mssg[0]){%>
+        <script>
+            Swal.fire({
+                icon: 'success',
+                title: 'Success',
+                text: "<%= success_mssg %>"
+            });
+        </script>
+        <!-- <h5 class="alert alert-info" style="color: rgb(83, 184, 153); background-color: rgb(51, 103, 87);">
+                <%=success_mssg%>
+            </h5> -->
+        <%}%>
+            <%if(error_mssg[0]){%>
+                <script>
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Error',
+                        text: "<%=error_mssg%>"
+                    });
+                </script>
+                <!-- <h5 class="alert alert-danger" style="color: black; ">
+                        <%=error_mssg%>
+                    </h5> -->
+                <%}%>
+                    <%if(warning_mssg[0]){%>
+                        <script>
+                            Swal.fire({
+                                icon: 'warning',
+                                title: 'Warning',
+                                text: "<%=warning_mssg%>"
+                            });
+                        </script>
+                        <!-- <h5 class="alert alert-danger" style="color: black; ">
+                        <%=warning_mssg%>
+                    </h5> -->
+                        <%}%>
+                            <script>
+                                // Function to preview policy
+                                function previewPolicy(policyId) {
+                                    // Show loading state
+                                    $('#previewContent').html(`
+                <div class="text-center py-5">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="sr-only">Loading...</span>
+                    </div>
+                    <p class="mt-3">Loading preview...</p>
+                </div>
+            `);
+
+                                    $('#previewModal').modal('show');
+
+                                    // Fetch policy content
+                                    fetch(`/admin/privacy-policy/${policyId}/preview`)
+                                        .then(response => response.json())
+                                        .then(data => {
+                                            console.log(data);
+                                            if (data.success) {
+                                                $('#previewContent').html(`
+                            <div class="privacy-policy-preview">
+                                <div class="text-center mb-4">
+                                    <h2 class="mb-2">${data.policy.title}</h2>
+                                </div>
+                                <hr>
+                                <div class="policy-content">
+                                    ${data.policy.content}
+                                </div>
+                                <hr class="mt-4">
+                                <div class="text-muted text-right">
+                                    <small>Last Updated: ${new Date(data.policy.lastUpdated).toLocaleDateString()}</small>
+                                </div>
+                            </div>
+                        `);
+                                            } else {
+                                                $('#previewContent').html(`
+                            <div class="alert alert-danger">
+                                <i class="fas fa-exclamation-triangle mr-2"></i>
+                                Failed to load preview. Please try again.
+                            </div>
+                        `);
+                                            }
+                                        })
+                                        .catch(error => {
+                                            console.error('Error:', error);
+                                            $('#previewContent').html(`
+                        <div class="alert alert-danger">
+                            <i class="fas fa-exclamation-triangle mr-2"></i>
+                            Failed to load preview. Please try again.
+                        </div>
+                    `);
+                                        });
+                                }
+
+                                // Function to print preview
+                                function printPreview() {
+                                    const printContent = document.getElementById('previewContent').innerHTML;
+                                    const originalContent = document.body.innerHTML;
+
+                                    document.body.innerHTML = `
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <title>Privacy Policy</title>
+                    <style>
+                        body { font-family: Arial, sans-serif; padding: 20px; }
+                        .print-header { text-align: center; margin-bottom: 30px; border-bottom: 2px solid #333; padding-bottom: 20px; }
+                        .policy-content { line-height: 1.6; }
+                        .print-footer { margin-top: 30px; padding-top: 20px; border-top: 1px solid #ccc; text-align: right; font-size: 12px; color: #666; }
+                        @media print {
+                            body { padding: 0; }
+                            .no-print { display: none; }
+                        }
+                    </style>
+                </head>
+                <body>
+                    ${printContent}
+                    <div class="print-footer">
+                        Printed on ${new Date().toLocaleDateString()} at ${new Date().toLocaleTimeString()}
+                    </div>
+                </body>
+                </html>
+            `;
+
+                                    window.print();
+                                    document.body.innerHTML = originalContent;
+                                    window.location.reload();
+                                }
+
+                                // Delete confirmation
+                                document.addEventListener('DOMContentLoaded', function () {
+                                    const deleteForms = document.querySelectorAll('form[onsubmit*="Delete this privacy policy"]');
+
+                                    deleteForms.forEach(form => {
+                                        form.onsubmit = function (e) {
+                                            e.preventDefault();
+
+                                            Swal.fire({
+                                                title: 'Are you sure?',
+                                                text: "You won't be able to revert this!",
+                                                icon: 'warning',
+                                                showCancelButton: true,
+                                                confirmButtonColor: '#e74a3b',
+                                                cancelButtonColor: '#6c757d',
+                                                confirmButtonText: 'Yes, delete it!',
+                                                cancelButtonText: 'Cancel'
+                                            }).then((result) => {
+                                                if (result.isConfirmed) {
+                                                    this.submit();
+                                                }
+                                            });
+                                        };
+                                    });
+
+                                    // Publish confirmation
+                                    const publishForms = document.querySelectorAll('form[action*="/publish"]');
+
+                                    publishForms.forEach(form => {
+                                        form.addEventListener('submit', function (e) {
+                                            e.preventDefault();
+
+                                            Swal.fire({
+                                                title: 'Publish Policy?',
+                                                text: "This will make the policy publicly available.",
+                                                icon: 'question',
+                                                showCancelButton: true,
+                                                confirmButtonColor: '#28a745',
+                                                cancelButtonColor: '#6c757d',
+                                                confirmButtonText: 'Yes, publish it!',
+                                                cancelButtonText: 'Cancel'
+                                            }).then((result) => {
+                                                if (result.isConfirmed) {
+                                                    this.submit();
+                                                }
+                                            });
+                                        });
+                                    });
+
+                                    // Check for URL parameters for success/error messages
+                                    const urlParams = new URLSearchParams(window.location.search);
+                                    const success = urlParams.get('success');
+                                    const error = urlParams.get('error');
+
+                                    if (success) {
+                                        Swal.fire({
+                                            icon: 'success',
+                                            title: 'Success!',
+                                            text: success,
+                                            timer: 3000,
+                                            showConfirmButton: false
+                                        }).then(() => {
+                                            window.history.replaceState({}, document.title, window.location.pathname);
+                                        });
+                                    }
+
+                                    if (error) {
+                                        Swal.fire({
+                                            icon: 'error',
+                                            title: 'Error',
+                                            text: error
+                                        }).then(() => {
+                                            window.history.replaceState({}, document.title, window.location.pathname);
+                                        });
+                                    }
+                                });
+                            </script>
+
+</body>
+
+</html>

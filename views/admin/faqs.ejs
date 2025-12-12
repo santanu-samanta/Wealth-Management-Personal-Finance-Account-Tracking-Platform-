@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <meta name="description" content="FAQ Management" />
+  <meta name="author" content="Your Company" />
+
+  <title>FAQ Management</title>
+
+  <!-- Custom fonts -->
+  <link href="/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css?family=Nunito:200,300,400,600,700,800,900" rel="stylesheet" />
+
+  <!-- Custom styles -->
+  <link href="/css/sb-admin-2.min.css" rel="stylesheet" />
+
+  <style>
+    .card {
+      transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+      border-radius: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    .card-header {
+      background-color: #ffffff;
+      border-bottom: 3px solid #4e73df;
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: #4e73df;
+      letter-spacing: 0.03em;
+      padding: 1rem 1.5rem;
+    }
+
+    .faq-form-container {
+      background: #fff;
+      border: 1px solid #e3e6f0;
+      border-radius: 0.5rem;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+      transition: all 0.3s ease;
+    }
+
+    .faq-form-container:hover {
+      border-color: #4e73df;
+      box-shadow: 0 4px 12px rgba(78, 115, 223, 0.1);
+    }
+
+    .btn-add-faq {
+      background: #4e73df;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin: 0 auto;
+    }
+
+    .btn-add-faq:hover {
+      background: #2e59d9;
+      transform: scale(1.1);
+    }
+
+    .btn-remove-faq {
+      background: #e74a3b;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 35px;
+      height: 35px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: absolute;
+      top: 10px;
+      right: 10px;
+    }
+
+    .btn-remove-faq:hover {
+      background: #d52a1a;
+      transform: scale(1.1);
+    }
+
+    .faq-counter {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background: #4e73df;
+      color: white;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 0.9rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-group label {
+      font-weight: 600;
+      color: #5a6c7d;
+      margin-bottom: 0.5rem;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: #6c757d;
+    }
+
+    .empty-state i {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      color: #dee2e6;
+    }
+  </style>
+</head>
+
+<body id="page-top">
+
+  <!-- Page Wrapper -->
+  <div id="wrapper">
+
+    <!-- Sidebar -->
+    <%- include('../layout/admin/sidebar.js') %>
+      <!-- End Sidebar -->
+
+      <!-- Content Wrapper -->
+      <div id="content-wrapper" class="d-flex flex-column">
+
+        <!-- Main Content -->
+        <div id="content" style="background-color: #f8f9fc;">
+
+          <!-- Topbar -->
+          <%- include('../layout/admin/navbar.ejs') %>
+            <!-- End Topbar -->
+
+            <!-- Begin Page Content -->
+            <div class="container-fluid py-4">
+
+              <!-- Page Heading -->
+              <div class="d-sm-flex align-items-center justify-content-between mb-4">
+                <h1 class="h3 mb-0 text-gray-800">FAQ Management</h1>
+                <span class="badge badge-primary" id="faqCount">0 FAQs</span>
+              </div>
+
+              <!-- Success/Error Messages -->
+              <% if(success_mssg && success_mssg[0]){ %>
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                  <%= success_mssg %>
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                      <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <% } %>
+                  <% if(error_mssg && error_mssg[0]){ %>
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                      <%= error_mssg %>
+                        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                          <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <% } %>
+
+                      <div class="row">
+                        <div class="col-lg-8 mx-auto">
+                          <div class="card shadow">
+                            <div class="card-header py-3">
+                              <h6 class="m-0 font-weight-bold text-primary">Add FAQ Questions & Answers</h6>
+                              <p class="small text-muted mt-1 mb-0">Click + button to add more FAQ fields, click -
+                                button to remove</p>
+                            </div>
+                            <div class="card-body">
+                              <!-- Dynamic FAQ Form -->
+                              <form action="/admin/add-multiple-faqs" method="POST" id="faqForm">
+                                <div id="dynamicFaqContainer">
+                                  <!-- Dynamic FAQ fields will be added here -->
+                                  <!-- Initial empty state -->
+                                  <div class="empty-state" id="emptyState">
+                                    <i class="fas fa-question-circle"></i>
+                                    <h5>No FAQ Added Yet</h5>
+                                    <p>Click the + button below to add your first FAQ</p>
+                                  </div>
+                                </div>
+
+                                <div class="text-center mt-4">
+                                  <button type="button" class="btn-add-faq mb-2" id="addFaqField">
+                                    <i class="fas fa-plus"></i>
+                                  </button>
+                                  <div class="small text-muted">Click + to add FAQ</div>
+                                </div>
+
+                                <hr class="my-4">
+
+                                <div class="d-flex justify-content-between">
+                                  <button type="button" class="btn btn-outline-secondary" id="clearAllBtn">
+                                    <i class="fas fa-trash-alt mr-2"></i>Clear All
+                                  </button>
+                                  <button type="submit" class="btn btn-primary" id="submitBtn" disabled>
+                                    <i class="fas fa-save mr-2"></i>Save All FAQs
+                                  </button>
+                                </div>
+                              </form>
+                            </div>
+                          </div>
+
+                          <!-- Instructions Card -->
+                          <div class="card shadow mt-4">
+                            <div class="card-header py-3">
+                              <h6 class="m-0 font-weight-bold text-primary">
+                                <i class="fas fa-info-circle mr-2"></i>How to Use
+                              </h6>
+                            </div>
+                            <div class="card-body">
+                              <div class="row">
+                                <div class="col-md-6 mb-3">
+                                  <div class="d-flex align-items-start">
+                                    <div class="btn-add-faq mr-3" style="margin: 0; flex-shrink: 0;">
+                                      <i class="fas fa-plus"></i>
+                                    </div>
+                                    <div>
+                                      <h6 class="font-weight-bold">Add FAQ</h6>
+                                      <p class="small text-muted mb-0">Click the + button to add a new FAQ question and
+                                        answer pair</p>
+                                    </div>
+                                  </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                  <div class="d-flex align-items-start">
+                                    <div class="btn-remove-faq mr-3"
+                                      style="position: static; margin: 0; flex-shrink: 0;">
+                                      <i class="fas fa-minus"></i>
+                                    </div>
+                                    <div>
+                                      <h6 class="font-weight-bold">Remove FAQ</h6>
+                                      <p class="small text-muted mb-0">Click the - button on any FAQ to remove it</p>
+                                    </div>
+                                  </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                  <div class="d-flex align-items-start">
+                                    <div class="mr-3"
+                                      style="width: 35px; height: 35px; background: #4e73df; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-weight: bold;">
+                                      1
+                                    </div>
+                                    <div>
+                                      <h6 class="font-weight-bold">Section Name</h6>
+                                      <p class="small text-muted mb-0">Enter the category/section for the FAQ (e.g.,
+                                        "General", "Payment", "Technical")</p>
+                                    </div>
+                                  </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                  <div class="d-flex align-items-start">
+                                    <div class="mr-3"
+                                      style="width: 35px; height: 35px; background: #36b9cc; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-weight: bold;">
+                                      2
+                                    </div>
+                                    <div>
+                                      <h6 class="font-weight-bold">Question & Answer</h6>
+                                      <p class="small text-muted mb-0">Fill in the question and its corresponding answer
+                                      </p>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+            </div>
+            <!-- /.container-fluid -->
+
+        </div>
+        <!-- End Main Content -->
+
+        <!-- Footer -->
+        <%- include('../layout/admin/footer.ejs') %>
+          <!-- End Footer -->
+      </div>
+      <!-- End Content Wrapper -->
+  </div>
+  <!-- End Page Wrapper -->
+
+  <!-- Scroll to Top Button-->
+  <a class="scroll-to-top rounded" href="#page-top">
+    <i class="fas fa-angle-up"></i>
+  </a>
+
+  <!-- Bootstrap core JS -->
+  <script src="/vendor/jquery/jquery.min.js"></script>
+  <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Core plugin JavaScript -->
+  <script src="/vendor/jquery-easing/jquery.easing.min.js"></script>
+
+  <!-- Custom scripts -->
+  <script src="/js/sb-admin-2.min.js"></script>
+
+  <!-- SweetAlert2 -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+ <%if(success_mssg[0]){%>
+    <script>
+        Swal.fire({
+            icon: 'success',
+            title: 'Success',
+            text: "<%= success_mssg %>"
+        });
+    </script>
+    <!-- <h5 class="alert alert-info" style="color: rgb(83, 184, 153); background-color: rgb(51, 103, 87);">
+                <%=success_mssg%>
+            </h5> -->
+    <%}%>
+        <%if(error_mssg[0]){%>
+            <script>
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error',
+                    text: "<%=error_mssg%>"
+                });
+            </script>
+            <!-- <h5 class="alert alert-danger" style="color: black; ">
+                        <%=error_mssg%>
+                    </h5> -->
+            <%}%>
+                <%if(warning_mssg[0]){%>
+                    <script>
+                        Swal.fire({
+                            icon: 'warning',
+                            title: 'Warning',
+                            text: "<%=warning_mssg%>"
+                        });
+                    </script>
+                    <!-- <h5 class="alert alert-danger" style="color: black; ">
+                        <%=warning_mssg%>
+                    </h5> -->
+                    <%}%>
+
+  <script>
+    // FAQ counter for dynamic fields
+    let faqCounter = 0;
+
+    // Function to update FAQ count
+    function updateFaqCount() {
+      const faqForms = document.querySelectorAll('.faq-form-container');
+      const count = faqForms.length;
+      document.getElementById('faqCount').textContent = count + ' FAQ' + (count !== 1 ? 's' : '');
+
+      // Enable/disable submit button
+      document.getElementById('submitBtn').disabled = count === 0;
+
+      // Show/hide empty state
+      document.getElementById('emptyState').style.display = count === 0 ? 'block' : 'none';
+    }
+
+    // Function to create a new FAQ form field
+    function createFaqField(index) {
+      const newFaqField = document.createElement('div');
+      newFaqField.className = 'faq-form-container';
+      newFaqField.innerHTML = `
+                <div class="faq-counter">${index + 1}</div>
+                <button type="button" class="btn-remove-faq remove-faq-btn" title="Remove this FAQ">
+                    <i class="fas fa-minus"></i>
+                </button>
+                
+                <div class="form-group">
+                    <label for="section_name_${index}">Section Name</label>
+                    <input type="text" class="form-control" id="section_name_${index}" 
+                           name="faqs[${index}][section_name]" required
+                           placeholder="e.g., General Questions, Payment, Technical Support, etc.">
+                </div>
+                
+                <div class="form-group">
+                    <label for="question_${index}">Question</label>
+                    <input type="text" class="form-control" id="question_${index}" 
+                           name="faqs[${index}][question]" required
+                           placeholder="Enter the question here...">
+                </div>
+                
+                <div class="form-group">
+                    <label for="answer_${index}">Answer</label>
+                    <textarea class="form-control" id="answer_${index}" 
+                              name="faqs[${index}][answer]" rows="3" required
+                              placeholder="Enter the answer here..."></textarea>
+                </div>
+            `;
+
+      // Add event listener to remove button
+      const removeBtn = newFaqField.querySelector('.remove-faq-btn');
+      removeBtn.addEventListener('click', function () {
+        if (document.querySelectorAll('.faq-form-container').length === 1) {
+          Swal.fire({
+            icon: 'warning',
+            title: 'Cannot Remove',
+            text: 'You need at least one FAQ field. Use "Clear All" to reset.',
+            confirmButtonColor: '#4e73df'
+          });
+          return;
+        }
+
+        this.closest('.faq-form-container').remove();
+        renumberFaqFields();
+        updateFaqCount();
+      });
+
+      // Auto-resize textarea
+      const textarea = newFaqField.querySelector('textarea');
+      textarea.addEventListener('input', function () {
+        this.style.height = 'auto';
+        this.style.height = (this.scrollHeight) + 'px';
+      });
+
+      return newFaqField;
+    }
+
+    // Function to renumber FAQ fields after removal
+    function renumberFaqFields() {
+      const faqForms = document.querySelectorAll('.faq-form-container');
+      faqForms.forEach((form, index) => {
+        const counter = form.querySelector('.faq-counter');
+        counter.textContent = index + 1;
+
+        // Update input names
+        const sectionInput = form.querySelector('input[name^="faqs["]');
+        const questionInput = form.querySelectorAll('input[name^="faqs["]')[1];
+        const answerInput = form.querySelector('textarea[name^="faqs["]');
+
+        sectionInput.name = `faqs[${index}][section_name]`;
+        questionInput.name = `faqs[${index}][question]`;
+        answerInput.name = `faqs[${index}][answer]`;
+
+        // Update IDs
+        sectionInput.id = `section_name_${index}`;
+        questionInput.id = `question_${index}`;
+        answerInput.id = `answer_${index}`;
+
+        // Update labels
+        form.querySelector('label[for^="section_name_"]').htmlFor = `section_name_${index}`;
+        form.querySelector('label[for^="question_"]').htmlFor = `question_${index}`;
+        form.querySelector('label[for^="answer_"]').htmlFor = `answer_${index}`;
+      });
+      faqCounter = faqForms.length;
+    }
+
+    // Add dynamic FAQ field
+    document.getElementById('addFaqField').addEventListener('click', function () {
+      const container = document.getElementById('dynamicFaqContainer');
+      const newFaqField = createFaqField(faqCounter);
+
+      // Hide empty state if it's the first FAQ
+      if (faqCounter === 0) {
+        const emptyState = document.getElementById('emptyState');
+        if (emptyState) emptyState.remove();
+      }
+
+      container.appendChild(newFaqField);
+      faqCounter++;
+      updateFaqCount();
+
+      // Scroll to the new field
+      newFaqField.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+
+    // Clear all FAQ fields
+    document.getElementById('clearAllBtn').addEventListener('click', function () {
+      const faqForms = document.querySelectorAll('.faq-form-container');
+      if (faqForms.length === 0) return;
+
+      Swal.fire({
+        title: 'Clear All FAQs?',
+        text: 'This will remove all FAQ fields. This action cannot be undone.',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#e74a3b',
+        cancelButtonColor: '#6c757d',
+        confirmButtonText: 'Yes, clear all!',
+        cancelButtonText: 'Cancel'
+      }).then((result) => {
+        if (result.isConfirmed) {
+          // Remove all FAQ forms
+          document.querySelectorAll('.faq-form-container').forEach(form => form.remove());
+
+          // Reset counter
+          faqCounter = 0;
+
+          // Show empty state
+          const container = document.getElementById('dynamicFaqContainer');
+          const emptyState = document.createElement('div');
+          emptyState.className = 'empty-state';
+          emptyState.id = 'emptyState';
+          emptyState.innerHTML = `
+                        <i class="fas fa-question-circle"></i>
+                        <h5>No FAQ Added Yet</h5>
+                        <p>Click the + button below to add your first FAQ</p>
+                    `;
+          container.appendChild(emptyState);
+
+          updateFaqCount();
+
+          Swal.fire(
+            'Cleared!',
+            'All FAQ fields have been removed.',
+            'success'
+          );
+        }
+      });
+    });
+
+    // Form submission validation
+    document.getElementById('faqForm').addEventListener('submit', function (e) {
+      const faqForms = document.querySelectorAll('.faq-form-container');
+
+      if (faqForms.length === 0) {
+        e.preventDefault();
+        Swal.fire({
+          icon: 'error',
+          title: 'No FAQs',
+          text: 'Please add at least one FAQ before submitting.',
+          confirmButtonColor: '#4e73df'
+        });
+        return;
+      }
+
+      // Validate each form
+      let isValid = true;
+      const invalidFields = [];
+
+      faqForms.forEach((form, index) => {
+        const section = form.querySelector('input[name^="faqs["]').value.trim();
+        const question = form.querySelectorAll('input[name^="faqs["]')[1].value.trim();
+        const answer = form.querySelector('textarea[name^="faqs["]').value.trim();
+
+        if (!section) invalidFields.push(`FAQ ${index + 1}: Section Name`);
+        if (!question) invalidFields.push(`FAQ ${index + 1}: Question`);
+        if (!answer) invalidFields.push(`FAQ ${index + 1}: Answer`);
+      });
+
+      if (invalidFields.length > 0) {
+        e.preventDefault();
+        Swal.fire({
+          icon: 'error',
+          title: 'Missing Information',
+          html: `Please fill in the following fields:<br><br>
+                 <strong>${invalidFields.join('<br>')}</strong>`,
+          confirmButtonColor: '#4e73df'
+        });
+      } else {
+        // Show loading state
+        const submitBtn = document.getElementById('submitBtn');
+        const originalText = submitBtn.innerHTML;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Saving...';
+        submitBtn.disabled = true;
+
+        // The form will now submit normally
+      }
+    });
+
+    // Initialize with one FAQ field
+    document.addEventListener('DOMContentLoaded', function () {
+      // Check for URL parameters for success/error messages
+      const urlParams = new URLSearchParams(window.location.search);
+      const success = urlParams.get('success');
+      const error = urlParams.get('error');
+
+      if (success) {
+        Swal.fire({
+          icon: 'success',
+          title: 'Success!',
+          text: success,
+          timer: 3000,
+          showConfirmButton: false
+        }).then(() => {
+          // Remove success parameter from URL
+          window.history.replaceState({}, document.title, window.location.pathname);
+        });
+      }
+
+      if (error) {
+        Swal.fire({
+          icon: 'error',
+          title: 'Error',
+          text: error
+        }).then(() => {
+          // Remove error parameter from URL
+          window.history.replaceState({}, document.title, window.location.pathname);
+        });
+      }
+
+      // Add first FAQ field automatically
+      setTimeout(() => {
+        document.getElementById('addFaqField').click();
+      }, 300);
+    });
+  </script>
+
+</body>
+
+</html>

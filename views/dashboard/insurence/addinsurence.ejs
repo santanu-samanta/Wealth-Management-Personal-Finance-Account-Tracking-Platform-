@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="description" content="Add New Insurance" />
+    <meta name="author" content="Your Company" />
+
+    <title>Add Insurance - Financial Dashboard</title>
+
+    <!-- Custom fonts -->
+    <link href="/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css?family=Nunito:200,300,400,600,700,800,900" rel="stylesheet" />
+
+    <!-- Custom styles -->
+    <link href="/css/sb-admin-2.min.css" rel="stylesheet" />
+
+    <!-- Select2 CSS for better dropdowns -->
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <style>
+        /* Custom Styles for Add Insurance Page */
+        .insurance-form-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .form-header {
+            background: linear-gradient(135deg, #36b9cc 0%, #258391 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 10px 10px 0 0;
+            margin-bottom: 2rem;
+        }
+
+        .form-header h1 {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-header p {
+            opacity: 0.9;
+        }
+
+        .insurance-form-card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #5a5c69;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-control,
+        .form-select {
+            border: 2px solid #e3e6f0;
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #36b9cc;
+            box-shadow: 0 0 0 0.2rem rgba(54, 185, 204, 0.25);
+        }
+
+        .required::after {
+            content: " *";
+            color: #e74a3b;
+        }
+
+        .form-text {
+            font-size: 0.875rem;
+            color: #858796;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #36b9cc 0%, #258391 100%);
+            border: none;
+            padding: 0.75rem 2rem;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(54, 185, 204, 0.4);
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        .char-count {
+            text-align: right;
+            font-size: 0.875rem;
+            color: #858796;
+            margin-top: 0.25rem;
+        }
+
+        /* Select2 Customization */
+        .select2-container--default .select2-selection--single {
+            border: 2px solid #e3e6f0;
+            border-radius: 8px;
+            height: 46px !important;
+            display: flex !important;
+            align-items: center !important;
+        }
+
+        .select2-container--default .select2-selection--single .select2-selection__rendered {
+            line-height: 1.5 !important;
+            padding-left: 12px !important;
+        }
+
+        .select2-container--default .select2-selection--single .select2-selection__arrow {
+            height: 44px !important;
+        }
+
+        .select2-container--default .select2-selection--single .select2-selection__placeholder {
+            color: #6c757d;
+        }
+
+        .select2-container--default.select2-container--focus .select2-selection--single {
+            border-color: #36b9cc !important;
+            box-shadow: 0 0 0 0.2rem rgba(54, 185, 204, 0.25) !important;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .form-header {
+                padding: 1.5rem 1rem;
+            }
+
+            .insurance-form-card {
+                padding: 1.5rem;
+            }
+        }
+
+        /* Alert for form validation */
+        .error-message {
+            color: #e74a3b;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+            display: none;
+        }
+
+        .form-control.error,
+        .form-select.error {
+            border-color: #e74a3b;
+        }
+
+        .form-control.valid,
+        .form-select.valid {
+            border-color: #1cc88a;
+        }
+    </style>
+</head>
+
+<body id="page-top">
+
+    <!-- Page Wrapper -->
+    <div id="wrapper">
+
+        <!-- Sidebar -->
+        <%- include('../../layout/user/sidebar.js') %>
+            <!-- End Sidebar -->
+
+            <!-- Content Wrapper -->
+            <div id="content-wrapper" class="d-flex flex-column">
+
+                <!-- Main Content -->
+                <div id="content" style="background-color: #f8f9fc;">
+
+                    <!-- Topbar -->
+                    <%- include('../../layout/user/navbar.ejs') %>
+                        <!-- End Topbar -->
+
+                        <!-- Begin Page Content -->
+                        <div class="container-fluid py-4">
+                            <div class="insurance-form-container">
+
+                                <!-- Form Header -->
+                                <div class="form-header">
+                                    <h1><i class="fas fa-shield-alt mr-2"></i>Add New Insurance</h1>
+                                    <p>Fill in the details below to add a new insurance policy to your financial
+                                        portfolio</p>
+                                </div>
+
+                                <!-- Insurance Form -->
+                                <div class="insurance-form-card">
+                                    <form action="/add/insurances" method="POST" id="insuranceForm" novalidate>
+
+                                        <!-- Insurance Type Selection -->
+                                        <div class="mb-4">
+                                            <label class="form-label required">Insurance Type</label>
+                                            <select class="form-select" id="type" name="type" required>
+                                                <option value="">Select Insurance Type</option>
+                                                <option value="life_insurance">Life Insurance</option>
+                                                <option value="home_insurance">Home Insurance</option>
+                                                <option value="health_insurance">Health Insurance</option>
+                                                <option value="car_insurance">Car Insurance</option>
+                                                <option value="travel_insurance">Travel Insurance</option>
+                                                <option value="other">Other Insurance</option>
+                                            </select>
+                                            <div class="form-text">Select the type of insurance you want to add</div>
+                                            <div class="error-message" id="typeError"></div>
+                                        </div>
+
+                                        <!-- Insurance Provider -->
+                                        <div class="mb-4">
+                                            <label class="form-label required">Insurance Provider</label>
+                                            <select class="form-control provider-select" id="provider" name="provider" required>
+                                                <option value="">Select or type to search</option>
+                                                <!-- Options will be populated dynamically -->
+                                            </select>
+                                            <div class="form-text" id="providerHelp">
+                                                Select or type to search for insurance providers
+                                            </div>
+                                            <div class="error-message" id="providerError"></div>
+                                        </div>
+
+                                        <!-- Policy Number -->
+                                        <div class="mb-4">
+                                            <label class="form-label required">Policy Number</label>
+                                            <input type="text" class="form-control" id="policyNumber" name="policyNumber"
+                                                placeholder="Enter your policy number" required>
+                                            <div class="form-text">Enter your unique policy number</div>
+                                            <div class="error-message" id="policyNumberError"></div>
+                                        </div>
+
+                                        <!-- Coverage Amount -->
+                                        <div class="mb-4">
+                                            <label class="form-label required">Coverage Amount (£)</label>
+                                            <div class="input-group">
+                                                <div class="input-group-prepend">
+                                                    <span class="input-group-text">£</span>
+                                                </div>
+                                                <input type="number" class="form-control" id="coverageAmount" name="coverageAmount"
+                                                    step="1000" min="0" placeholder="100000" required>
+                                            </div>
+                                            <div class="form-text">Enter the total coverage amount</div>
+                                            <div class="error-message" id="coverageAmountError"></div>
+                                        </div>
+
+                                        <!-- Monthly Premium -->
+                                        <div class="mb-4">
+                                            <label class="form-label required">Monthly Premium (£)</label>
+                                            <div class="input-group">
+                                                <div class="input-group-prepend">
+                                                    <span class="input-group-text">£</span>
+                                                </div>
+                                                <input type="number" class="form-control" id="monthlyPremium" name="monthlyPremium"
+                                                    step="0.01" min="0.01" placeholder="50.00" required>
+                                                <div class="input-group-append">
+                                                    <span class="input-group-text">per month</span>
+                                                </div>
+                                            </div>
+                                            <div class="form-text">Enter how much you pay monthly</div>
+                                            <div class="error-message" id="monthlyPremiumError"></div>
+                                        </div>
+
+                                        <!-- Dates -->
+                                        <div class="row mb-4">
+                                            <div class="col-md-6">
+                                                <label class="form-label required">Start Date</label>
+                                                <input type="date" class="form-control" id="startDate" name="startDate"
+                                                    required>
+                                                <div class="error-message" id="startDateError"></div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="form-label required">End Date</label>
+                                                <input type="date" class="form-control" id="endDate" name="endDate"
+                                                    required>
+                                                <div class="error-message" id="endDateError"></div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Additional Field based on type -->
+                                        <div class="mb-4" id="dynamicFieldContainer">
+                                            <!-- Dynamic field will be inserted here -->
+                                        </div>
+
+                                        <!-- Notes -->
+                                        <div class="mb-4">
+                                            <label class="form-label">Additional Notes (Optional)</label>
+                                            <textarea class="form-control" id="notes" name="notes" rows="3"
+                                                placeholder="Add any additional details about this policy..."
+                                                maxlength="500"></textarea>
+                                            <div class="char-count">0/500 characters</div>
+                                            <div class="error-message" id="notesError"></div>
+                                        </div>
+
+                                        <!-- Form Actions -->
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <a href="/insurances" class="btn btn-secondary">
+                                                <i class="fas fa-arrow-left mr-2"></i>Back to Insurances
+                                            </a>
+                                            <button type="submit" class="btn btn-submit" id="submitBtn">
+                                                <i class="fas fa-save mr-2"></i>Add Insurance
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div>
+
+                                <!-- Popular Insurance Providers -->
+                                <div class="card mb-4">
+                                    <div class="card-header">
+                                        <h5 class="mb-0"><i class="fas fa-lightbulb mr-2"></i>Popular Insurance Providers</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-md-4">
+                                                <h6><i class="fas fa-heartbeat text-danger mr-2"></i>Life Insurance</h6>
+                                                <ul class="list-unstyled small">
+                                                    <li>• Aviva</li>
+                                                    <li>• Royal London</li>
+                                                    <li>• Legal & General</li>
+                                                    <li>• Scottish Widows</li>
+                                                </ul>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <h6><i class="fas fa-home text-primary mr-2"></i>Home Insurance</h6>
+                                                <ul class="list-unstyled small">
+                                                    <li>• Admiral</li>
+                                                    <li>• Direct Line</li>
+                                                    <li>• Halifax</li>
+                                                    <li>• Hastings Direct</li>
+                                                </ul>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <h6><i class="fas fa-car text-success mr-2"></i>Car Insurance</h6>
+                                                <ul class="list-unstyled small">
+                                                    <li>• Admiral</li>
+                                                    <li>• Direct Line</li>
+                                                    <li>• Churchill</li>
+                                                    <li>• Aviva</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                        <!-- /.container-fluid -->
+
+                </div>
+                <!-- End Main Content -->
+
+                <!-- Footer -->
+                <%- include('../../layout/user/footer.ejs') %>
+                    <!-- End Footer -->
+            </div>
+            <!-- End Content Wrapper -->
+    </div>
+    <!-- End Page Wrapper -->
+
+    <!-- Scroll to Top Button-->
+    <a class="scroll-to-top rounded" href="#page-top">
+        <i class="fas fa-angle-up"></i>
+    </a>
+
+    <!-- Bootstrap core JS -->
+    <script src="/vendor/jquery/jquery.min.js"></script>
+    <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Core plugin JavaScript -->
+    <script src="/vendor/jquery-easing/jquery.easing.min.js"></script>
+
+    <!-- Custom scripts for all pages-->
+    <script src="/js/sb-admin-2.min.js"></script>
+
+    <!-- Select2 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+   <!-- SweetAlert2 -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+ <%if(success_mssg[0]){%>
+    <script>
+        Swal.fire({
+            icon: 'success',
+            title: 'Success',
+            text: "<%= success_mssg %>"
+        });
+    </script>
+    <!-- <h5 class="alert alert-info" style="color: rgb(83, 184, 153); background-color: rgb(51, 103, 87);">
+                <%=success_mssg%>
+            </h5> -->
+    <%}%>
+        <%if(error_mssg[0]){%>
+            <script>
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error',
+                    text: "<%=error_mssg%>"
+                });
+            </script>
+            <!-- <h5 class="alert alert-danger" style="color: black; ">
+                        <%=error_mssg%>
+                    </h5> -->
+            <%}%>
+                <%if(warning_mssg[0]){%>
+                    <script>
+                        Swal.fire({
+                            icon: 'warning',
+                            title: 'Warning',
+                            text: "<%=warning_mssg%>"
+                        });
+                    </script>
+                    <!-- <h5 class="alert alert-danger" style="color: black; ">
+                        <%=warning_mssg%>
+                    </h5> -->
+                    <%}%>
+                            <script>
+                                // Insurance providers data
+                                const insuranceSuggestions = {
+                                    life_insurance: [
+                                        "Aviva Life Insurance",
+                                        "Royal London Life Insurance",
+                                        "Legal & General Life Insurance",
+                                        "Scottish Widows Life Insurance",
+                                        "Liverpool Victoria Life Insurance",
+                                        "Zurich Life Insurance",
+                                        "Vitality Life Insurance",
+                                        "Aegon Life Insurance",
+                                        "Prudential Life Insurance",
+                                        "Friends Life",
+                                        "Sun Life Financial",
+                                        "Canada Life",
+                                        "Other (Please specify below)"
+                                    ],
+                                    home_insurance: [
+                                        "Admiral Home Insurance",
+                                        "Direct Line Home Insurance",
+                                        "Halifax Home Insurance",
+                                        "Hastings Direct Home Insurance",
+                                        "Liverpool Victoria Home Insurance",
+                                        "Swinton Home Insurance",
+                                        "Aviva Home Insurance",
+                                        "Churchill Home Insurance",
+                                        "More Than Home Insurance",
+                                        "John Lewis Home Insurance",
+                                        "Sainsbury's Home Insurance",
+                                        "Tesco Home Insurance",
+                                        "Other (Please specify below)"
+                                    ],
+                                    health_insurance: [
+                                        "Bupa Health Insurance",
+                                        "AXA PPP Healthcare",
+                                        "VitalityHealth Insurance",
+                                        "Aviva Health Insurance",
+                                        "WPA Health Insurance",
+                                        "Freedom Health Insurance",
+                                        "The Exeter Health Insurance",
+                                        "CS Healthcare",
+                                        "Benenden Health",
+                                        "Other (Please specify below)"
+                                    ],
+                                    car_insurance: [
+                                        "Admiral Car Insurance",
+                                        "Direct Line Car Insurance",
+                                        "Churchill Car Insurance",
+                                        "Aviva Car Insurance",
+                                        "Hastings Direct Car Insurance",
+                                        "LV= Car Insurance",
+                                        "AA Car Insurance",
+                                        "RAC Car Insurance",
+                                        "More Than Car Insurance",
+                                        "Esure Car Insurance",
+                                        "Other (Please specify below)"
+                                    ],
+                                    travel_insurance: [
+                                        "Post Office Travel Insurance",
+                                        "Aviva Travel Insurance",
+                                        "Columbus Direct Travel Insurance",
+                                        "InsureandGo Travel Insurance",
+                                        "Staysure Travel Insurance",
+                                        "AllClear Travel Insurance",
+                                        "Coverwise Travel Insurance",
+                                        "Alpha Travel Insurance",
+                                        "Other (Please specify below)"
+                                    ],
+                                    other: [
+                                        "Pet Insurance",
+                                        "Income Protection Insurance",
+                                        "Critical Illness Cover",
+                                        "Private Medical Insurance",
+                                        "Dental Insurance",
+                                        "Business Insurance",
+                                        "Landlord Insurance",
+                                        "Cycle Insurance",
+                                        "Other (Please specify below)"
+                                    ]
+                                };
+
+                                let selectedType = '';
+                                let providerSelect2 = null;
+
+                                // Initialize Select2 for provider dropdown
+                                function initializeProviderSelect() {
+                                    // if (providerSelect2) {
+                                    //     providerSelect2.destroy();
+                                    // }
+                                    
+                                    providerSelect2 = $('#provider').select2({
+                                        placeholder: "Select or type to search",
+                                        allowClear: false,
+                                        width: '100%',
+                                        tags: true, // Allow custom entries
+                                        createTag: function (params) {
+                                            var term = $.trim(params.term);
+                                            if (term === '') {
+                                                return null;
+                                            }
+                                            return {
+                                                id: term,
+                                                text: term,
+                                                newTag: true
+                                            };
+                                        },
+                                        templateResult: function (data) {
+                                            var $result = $("<span></span>");
+                                            $result.text(data.text);
+                                            if (data.newTag) {
+                                                $result.append(" <span class='badge badge-info'>Custom</span>");
+                                            }
+                                            return $result;
+                                        }
+                                    });
+                                    
+                                    // Add change listener
+                                    // providerSelect2.on('change', function() {
+                                    //     checkFormValidity();
+                                    // });
+                                }
+
+                                // Update provider dropdown based on selected type
+                                function updateProviderDropdown(type) {
+                                    const providers = insuranceSuggestions[type] || [];
+                                    const selectElement = $('#provider');
+                                    
+                                    // Clear existing options except first one
+                                    selectElement.empty();
+                                    selectElement.append('<option value="">Select or type to search</option>');
+                                    
+                                    // Add new options
+                                    providers.forEach(provider => {
+                                        selectElement.append(`<option value="${provider}">${provider}</option>`);
+                                    });
+                                    
+                                    // Re-initialize Select2
+                                    initializeProviderSelect();
+                                    
+                                    // Update help text
+                                    const typeName = $('#type option:selected').text();
+                                    $('#providerHelp').text(`Select or type to search for ${typeName.toLowerCase()} providers`);
+                                }
+
+                                // Update dynamic field based on insurance type
+                                function updateDynamicField(type) {
+                                    const container = document.getElementById('dynamicFieldContainer');
+                                    const typeName = $('#type option:selected').text();
+                                    
+                                    if (type === 'life_insurance') {
+                                        container.innerHTML = `
+                                            <label class="form-label required">Beneficiary Name</label>
+                                            <input type="text" class="form-control" id="beneficiary" name="beneficiary"
+                                                placeholder="Enter beneficiary full name" required>
+                                            <div class="form-text">Who will receive the insurance payout?</div>
+                                            <div class="error-message" id="beneficiaryError"></div>
+                                        `;
+                                    } else if (type === 'home_insurance') {
+                                        container.innerHTML = `
+                                            <label class="form-label required">Property Address</label>
+                                            <textarea class="form-control" id="propertyAddress" name="propertyAddress"
+                                                rows="2" placeholder="Enter the insured property address" required></textarea>
+                                            <div class="form-text">Address of the insured property</div>
+                                            <div class="error-message" id="propertyAddressError"></div>
+                                        `;
+                                    } else if (type === 'car_insurance') {
+                                        container.innerHTML = `
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <label class="form-label required">Vehicle Make</label>
+                                                    <input type="text" class="form-control" id="vehicleMake" name="vehicleMake"
+                                                        placeholder="e.g., Toyota" required>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <label class="form-label required">Vehicle Model</label>
+                                                    <input type="text" class="form-control" id="vehicleModel" name="vehicleModel"
+                                                        placeholder="e.g., Corolla" required>
+                                                </div>
+                                            </div>
+                                            <div class="error-message" id="vehicleError"></div>
+                                        `;
+                                    } else if (type === 'health_insurance') {
+                                        container.innerHTML = `
+                                            <label class="form-label required">Main Insured Person</label>
+                                            <input type="text" class="form-control" id="insuredPerson" name="insuredPerson"
+                                                placeholder="Enter main insured person's name" required>
+                                            <div class="form-text">Primary person covered by this health insurance</div>
+                                            <div class="error-message" id="insuredPersonError"></div>
+                                        `;
+                                    } else if (type === 'travel_insurance') {
+                                        container.innerHTML = `
+                                            <label class="form-label required">Trip Destination</label>
+                                            <input type="text" class="form-control" id="destination" name="destination"
+                                                placeholder="Enter trip destination" required>
+                                            <div class="form-text">Main destination for the insured trip</div>
+                                            <div class="error-message" id="destinationError"></div>
+                                        `;
+                                    } else {
+                                        container.innerHTML = `
+                                            <label class="form-label required">Insurance Description</label>
+                                            <input type="text" class="form-control" id="description" name="description"
+                                                placeholder="Describe the insurance type" required>
+                                            <div class="form-text">Description of this insurance policy</div>
+                                            <div class="error-message" id="descriptionError"></div>
+                                        `;
+                                    }
+                                    
+                                    // Re-attach event listeners for new inputs
+                                    // setTimeout(() => {
+                                    //     const newInputs = container.querySelectorAll('input, textarea, select');
+                                    //     newInputs.forEach(input => {
+                                    //         input.addEventListener('input', checkFormValidity);
+                                    //         input.addEventListener('change', checkFormValidity);
+                                    //     });
+                                    //     checkFormValidity();
+                                    // }, 100);
+                                }
+
+                                // Check form validity
+                                // function checkFormValidity() {
+                                //     const type = document.getElementById('type').value;
+                                //     const provider = $('#provider').val();
+                                //     const policyNumber = document.getElementById('policyNumber')?.value.trim();
+                                //     const coverageAmount = document.getElementById('coverageAmount')?.value;
+                                //     const monthlyPremium = document.getElementById('monthlyPremium')?.value;
+                                //     const startDate = document.getElementById('startDate')?.value;
+                                //     const endDate = document.getElementById('endDate')?.value;
+                                    
+                                //     let isValid = type && provider && policyNumber && coverageAmount && 
+                                //                 monthlyPremium && startDate && endDate;
+                                    
+                                //     // Check dynamic field based on type
+                                //     if (type === 'life_insurance' && document.getElementById('beneficiary')) {
+                                //         const beneficiary = document.getElementById('beneficiary').value.trim();
+                                //         isValid = isValid && beneficiary;
+                                //     } else if (type === 'home_insurance' && document.getElementById('propertyAddress')) {
+                                //         const propertyAddress = document.getElementById('propertyAddress').value.trim();
+                                //         isValid = isValid && propertyAddress;
+                                //     } else if (type === 'car_insurance' && document.getElementById('vehicleMake')) {
+                                //         const vehicleMake = document.getElementById('vehicleMake').value.trim();
+                                //         const vehicleModel = document.getElementById('vehicleModel').value.trim();
+                                //         isValid = isValid && vehicleMake && vehicleModel;
+                                //     } else if (type === 'health_insurance' && document.getElementById('insuredPerson')) {
+                                //         const insuredPerson = document.getElementById('insuredPerson').value.trim();
+                                //         isValid = isValid && insuredPerson;
+                                //     } else if (type === 'travel_insurance' && document.getElementById('destination')) {
+                                //         const destination = document.getElementById('destination').value.trim();
+                                //         isValid = isValid && destination;
+                                //     } else if (type === 'other' && document.getElementById('description')) {
+                                //         const description = document.getElementById('description').value.trim();
+                                //         isValid = isValid && description;
+                                //     }
+                                    
+                                //     // Validate numeric values
+                                //     if (coverageAmount && (isNaN(parseFloat(coverageAmount)) || parseFloat(coverageAmount) <= 0)) {
+                                //         isValid = false;
+                                //     }
+                                    
+                                //     if (monthlyPremium && (isNaN(parseFloat(monthlyPremium)) || parseFloat(monthlyPremium) <= 0)) {
+                                //         isValid = false;
+                                //     }
+                                    
+                                //     // Validate dates
+                                //     if (startDate && endDate && endDate <= startDate) {
+                                //         isValid = false;
+                                //     }
+                                    
+                                //     document.getElementById('submitBtn').disabled = !isValid;
+                                    
+                                //     return isValid;
+                                // }
+
+                                // // Character count for notes
+                                // document.getElementById('notes')?.addEventListener('input', function(e) {
+                                //     const charCount = this.value.length;
+                                //     document.querySelector('.char-count').textContent = `${charCount}/500 characters`;
+                                // });
+
+                                // Form submission
+                                // document.getElementById('insuranceForm').addEventListener('submit', function(e) {
+                                //     if (!checkFormValidity()) {
+                                //         e.preventDefault();
+                                //         Swal.fire({
+                                //             icon: 'warning',
+                                //             title: 'Incomplete Form',
+                                //             text: 'Please fill in all required fields correctly',
+                                //             confirmButtonColor: '#36b9cc'
+                                //         });
+                                //         return;
+                                //     }
+                                    
+                                //     // Show loading state
+                                //     const submitBtn = document.getElementById('submitBtn');
+                                //     const originalText = submitBtn.innerHTML;
+                                //     submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Adding...';
+                                //     submitBtn.disabled = true;
+                                    
+                                //     // Form will submit normally
+                                // });
+
+                                // Event listeners
+                                $(document).ready(function() {
+                                    // Initialize Select2
+                                    initializeProviderSelect();
+                                    
+                                    // Type change listener
+                                    $('#type').on('change', function() {
+                                        selectedType = this.value;
+                                        if (selectedType) {
+                                            updateProviderDropdown(selectedType);
+                                            updateDynamicField(selectedType);
+                                        }
+                                        // checkFormValidity();
+                                    });
+                                    
+                                    // Validate all inputs on change
+                                    // const formInputs = document.querySelectorAll('#insuranceForm input, #insuranceForm textarea, #insuranceForm select');
+                                    // formInputs.forEach(input => {
+                                    //     input.addEventListener('input', checkFormValidity);
+                                    //     input.addEventListener('change', checkFormValidity);
+                                    // });
+                                    
+                                    // Set default dates
+                                    const today = new Date().toISOString().split('T')[0];
+                                    const nextYear = new Date();
+                                    nextYear.setFullYear(nextYear.getFullYear() + 1);
+                                    const nextYearFormatted = nextYear.toISOString().split('T')[0];
+                                    
+                                    document.getElementById('startDate').value = today;
+                                    document.getElementById('startDate').min = today;
+                                    document.getElementById('endDate').value = nextYearFormatted;
+                                    document.getElementById('endDate').min = today;
+                                    
+                                    // Auto-select type if provided in URL
+                                    // const urlParams = new URLSearchParams(window.location.search);
+                                    // const typeParam = urlParams.get('type');
+                                    // if (typeParam && insuranceSuggestions[typeParam]) {
+                                    //     $('#type').val(typeParam).trigger('change');
+                                    // }
+                                    
+                                    // Initial form validation
+                                    // checkFormValidity();
+                                });
+
+                                // Handle back navigation warning
+                                // let formChanged = false;
+                                // const formInputs = document.querySelectorAll('#insuranceForm input, #insuranceForm textarea, #insuranceForm select');
+                                // formInputs.forEach(input => {
+                                //     input.addEventListener('input', () => {
+                                //         formChanged = true;
+                                //     });
+                                // });
+
+                                // window.addEventListener('beforeunload', (e) => {
+                                //     if (formChanged) {
+                                //         e.preventDefault();
+                                //         e.returnValue = '';
+                                //     }
+                                // });
+                            </script>
+</body>
+
+</html>

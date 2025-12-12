@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= blog.title %> | Wealth Management Blog</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #1a5f7a;
+            --secondary-color: #57cc99;
+            --accent-color: #ff9a3c;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+            --text-color: #333;
+            --text-light: #6c757d;
+            --border-color: #e9ecef;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #fff;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--dark-color);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 4px;
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .btn:hover {
+            background-color: #144c63;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: #46b685;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            width: 70px;
+            height: 4px;
+            background-color: var(--secondary-color);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .logo i {
+            margin-right: 10px;
+            color: var(--secondary-color);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            font-weight: 500;
+            position: relative;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary-color);
+        }
+
+        nav ul li a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary-color);
+            left: 0;
+            bottom: -5px;
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover:after {
+            width: 100%;
+        }
+
+        .auth-buttons {
+            display: flex;
+            align-items: center;
+        }
+
+        .auth-buttons .btn {
+            margin-left: 15px;
+            padding: 8px 20px;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Blog Detail Hero */
+        .blog-detail-hero {
+            padding: 180px 0 80px;
+            margin-top: 80px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .blog-category {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .blog-title {
+            font-size: 3rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: var(--dark-color);
+        }
+
+        .blog-meta {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            color: var(--text-light);
+            margin-bottom: 40px;
+        }
+
+        .blog-author {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            overflow: hidden;
+        }
+
+        .author-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .share-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .share-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--light-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .share-btn:hover {
+            background-color: var(--primary-color);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* Blog Content */
+        .blog-content-wrapper {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .blog-featured-image {
+            width: 100%;
+            height: 500px;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 40px;
+        }
+
+        .blog-featured-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .blog-featured-image:hover img {
+            transform: scale(1.02);
+        }
+
+        .blog-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .blog-content p {
+            margin-bottom: 25px;
+        }
+
+        .blog-content h2 {
+            font-size: 1.8rem;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .blog-content h3 {
+            font-size: 1.5rem;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        .blog-content ul, .blog-content ol {
+            margin-bottom: 25px;
+            padding-left: 20px;
+        }
+
+        .blog-content li {
+            margin-bottom: 10px;
+        }
+
+        .content-block {
+            background-color: var(--light-color);
+            padding: 30px;
+            border-radius: 8px;
+            margin: 30px 0;
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        .content-block h4 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .quote {
+            font-style: italic;
+            font-size: 1.2rem;
+            color: var(--text-light);
+            border-left: 3px solid var(--accent-color);
+            padding-left: 20px;
+            margin: 30px 0;
+        }
+
+        /* Author Bio */
+        .author-bio {
+            background-color: var(--light-color);
+            padding: 40px;
+            border-radius: 8px;
+            margin: 60px 0;
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .author-bio-image {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .author-bio-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .author-bio-content h4 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .author-bio-content p {
+            color: var(--text-light);
+        }
+
+        /* Related Posts */
+        .related-posts {
+            background-color: var(--light-color);
+        }
+
+        .posts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .post-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .post-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .post-image {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .post-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .post-card:hover .post-image img {
+            transform: scale(1.05);
+        }
+
+        .post-content {
+            padding: 25px;
+        }
+
+        .post-content h4 {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .post-content h4 a:hover {
+            color: var(--primary-color);
+        }
+
+        .post-meta {
+            color: var(--text-light);
+            font-size: 0.85rem;
+            margin-top: 10px;
+        }
+
+        /* Comments Section */
+        .comments-section {
+            margin-top: 60px;
+        }
+
+        .comment-form {
+            background-color: var(--light-color);
+            padding: 40px;
+            border-radius: 8px;
+            margin-top: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-family: 'Roboto', sans-serif;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        /* Navigation Buttons */
+        .blog-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            padding-top: 40px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .nav-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 25px;
+            background-color: var(--light-color);
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        .nav-btn:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 70px 0 30px;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-col {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .footer-col h3 {
+            color: white;
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .footer-col h3:after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 3px;
+            background-color: var(--secondary-color);
+            bottom: -10px;
+            left: 0;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--secondary-color);
+            padding-left: 5px;
+        }
+
+        .newsletter-form {
+            display: flex;
+            margin-top: 20px;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 4px 0 0 4px;
+        }
+
+        .newsletter-form button {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 0 20px;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive styles */
+        @media (max-width: 992px) {
+            .blog-title {
+                font-size: 2.5rem;
+            }
+            
+            .blog-featured-image {
+                height: 400px;
+            }
+            
+            .author-bio {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+                padding: 20px;
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: var(--transition);
+            }
+            
+            nav.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+            
+            nav ul {
+                flex-direction: column;
+            }
+            
+            nav ul li {
+                margin: 0 0 15px 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .auth-buttons {
+                display: none;
+            }
+            
+            .blog-detail-hero {
+                padding: 150px 0 60px;
+            }
+            
+            .blog-title {
+                font-size: 2rem;
+            }
+            
+            .blog-meta {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .blog-featured-image {
+                height: 300px;
+            }
+            
+            .blog-navigation {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .posts-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <%- include('layout/header') %>
+    <!-- Blog Detail Hero -->
+    <section class="blog-detail-hero" data-aos="fade-up" data-aos-duration="1000">
+        <div class="container">
+            <div class="hero-content">
+                <span class="blog-category" data-aos="fade-up" data-aos-delay="200"><%= blog.subject %></span>
+                <h1 class="blog-title" data-aos="fade-up" data-aos-delay="300"><%= blog.title %></h1>
+                
+                <div class="blog-meta" data-aos="fade-up" data-aos-delay="400">
+                    <div class="blog-author">
+                        <div class="author-avatar">
+                            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Placerly Author">
+                        </div>
+                        <div>
+                            <div style="font-weight: 500;">Placerly Team</div>
+                            <div style="font-size: 0.9rem;">
+                                <i class="far fa-calendar"></i> 
+                                <%= new Date(blog.createdAt).toLocaleDateString('en-US', { 
+                                    year: 'numeric', 
+                                    month: 'long', 
+                                    day: 'numeric' 
+                                }) %>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="reading-time">
+                        <i class="far fa-clock"></i> 
+                        <% 
+                            const words = blog.content ? blog.content.split(' ').length : 0;
+                            const readingTime = Math.ceil(words / 200);
+                        %>
+                        <%= readingTime > 0 ? readingTime + ' min read' : 'Quick read' %>
+                    </div>
+                </div>
+                
+                <div class="share-buttons" data-aos="fade-up" data-aos-delay="500">
+                    <a href="#" class="share-btn" title="Share on Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="share-btn" title="Share on Twitter">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="share-btn" title="Share on LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="#" class="share-btn" title="Share via Email">
+                        <i class="far fa-envelope"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Content -->
+    <section class="section">
+        <div class="container">
+            <div class="blog-content-wrapper">
+                <!-- Featured Image -->
+                <% if(blog.coverImage) { %>
+                <div class="blog-featured-image" data-aos="fade-up" data-aos-delay="200">
+                    <img src="<%= blog.coverImage.replace('/uploads', '')  %>" alt="<%= blog.title %>">
+                </div>
+                <% } %>
+                
+                <!-- Blog Content -->
+                <article class="blog-content" data-aos="fade-up" data-aos-delay="300">
+                    <% if(blog.description) { %>
+                    <div class="content-block" data-aos="fade-up" data-aos-delay="400">
+                        <h4>Summary</h4>
+                        <p><%= blog.description %></p>
+                    </div>
+                    <% } %>
+                    
+                    <% if(blog.content) { %>
+                        <!-- Render HTML content directly -->
+                        <%- blog.content %>
+                    <% } else { %>
+                    <div class="content-block" data-aos="fade-up" data-aos-delay="400">
+                        <h4>Article Content</h4>
+                        <p>Full content for this article will be available soon. In the meantime, check out our other insightful articles on wealth management and financial planning.</p>
+                    </div>
+                    <% } %>
+                </article>
+                
+                <!-- Author Bio -->
+                <div class="author-bio" data-aos="fade-up" data-aos-delay="600">
+                    <div class="author-bio-image">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Placerly Team">
+                    </div>
+                    <div class="author-bio-content">
+                        <h4>About the Author</h4>
+                        <p>The Placerly Team consists of financial experts, wealth managers, and technology professionals dedicated to helping individuals achieve financial clarity and security through innovative wealth management solutions.</p>
+                    </div>
+                </div>
+                
+                <!-- Share Section -->
+                <div class="content-block" data-aos="fade-up" data-aos-delay="700">
+                    <h4>Enjoyed this article?</h4>
+                    <p>Share it with your network and help others discover valuable insights on wealth management.</p>
+                    <div class="share-buttons" style="justify-content: flex-start; margin-top: 20px;">
+                        <a href="#" class="share-btn" title="Share on Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="share-btn" title="Share on Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="share-btn" title="Share on LinkedIn">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="share-btn" title="Share via Email">
+                            <i class="far fa-envelope"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Blog Navigation -->
+                <div class="blog-navigation" data-aos="fade-up" data-aos-delay="800">
+                    <a href="/blogs" class="nav-btn">
+                        <i class="fas fa-arrow-left"></i>
+                        <span>Back to All Articles</span>
+                    </a>
+                    <a href="/blogs" class="nav-btn">
+                        <span>Next Article</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Related Posts -->
+    <section class="section related-posts">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Related Articles</h2>
+                <p>Continue reading more insightful content</p>
+            </div>
+            
+            <div class="posts-grid" id="relatedPosts">
+                <div class="post-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="post-image">
+                        <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Investment Strategies">
+                    </div>
+                    <div class="post-content">
+                        <h4><a href="/blogs">Investment Strategies for Modern Investors</a></h4>
+                        <p class="post-meta">March 15, 2024 • 5 min read</p>
+                    </div>
+                </div>
+                
+                <div class="post-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="post-image">
+                        <img src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Estate Planning">
+                    </div>
+                    <div class="post-content">
+                        <h4><a href="/blogs">Essential Estate Planning Guide</a></h4>
+                        <p class="post-meta">March 10, 2024 • 4 min read</p>
+                    </div>
+                </div>
+                
+                <div class="post-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="post-image">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Debt Management">
+                    </div>
+                    <div class="post-content">
+                        <h4><a href="/blogs">Smart Debt Management Techniques</a></h4>
+                        <p class="post-meta">March 5, 2024 • 6 min read</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 40px;" data-aos="fade-up" data-aos-delay="500">
+                <a href="/blogs" class="btn btn-secondary">View All Articles</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col" data-aos="fade-up" data-aos-delay="100">
+                    <h3>Placerly</h3>
+                    <p>Your comprehensive wealth management platform, bringing together all your assets, debts, and insurances in one secure location.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col" data-aos="fade-up" data-aos-delay="200">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/support">How It Works</a></li>
+                        <li><a href="/about">About Us</a></li>
+                        <li><a href="/faqs">FAQs</a></li>
+                        <li><a href="/blogs">Blogs</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col" data-aos="fade-up" data-aos-delay="300">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="/support">Contact Us</a></li>
+                        <li><a href="/help">Help Center</a></li>
+                        <li><a href="/privacy-policy">Privacy Policy</a></li>
+                        <li><a href="/terms-conditions">Terms & Conditions</a></li>
+                        <li><a href="/data-policy">Data Policy</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col" data-aos="fade-up" data-aos-delay="400">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to our newsletter for the latest updates on wealth management tips and platform features.</p>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <input type="email" placeholder="Your email address" required>
+                        <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="copyright" data-aos="fade-up" data-aos-delay="500">
+                <p>&copy; 2024 Placerly. All rights reserved. | One Place For Your Wealth</p>
+                <p style="margin-top: 10px; font-size: 0.8rem;">Placerly is a trading name of Placerly Wealth Management Ltd. Registered in England No. 12345678.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <% if(success_mssg && success_mssg.length > 0) { %>
+    <script>
+        Swal.fire({
+            icon: 'success',
+            title: 'Success',
+            text: "<%= success_mssg %>"
+        });
+    </script>
+    <% } %>
+    
+    <% if(error_mssg && error_mssg.length > 0) { %>
+    <script>
+        Swal.fire({
+            icon: 'error',
+            title: 'Error',
+            text: "<%= error_mssg %>"
+        });
+    </script>
+    <% } %>
+    
+    <% if(warning_mssg && warning_mssg.length > 0) { %>
+    <script>
+        Swal.fire({
+            icon: 'warning',
+            title: 'Warning',
+            text: "<%= warning_mssg %>"
+        });
+    </script>
+    <% } %>
+
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100,
+            easing: 'ease-in-out',
+            delay: 0
+        });
+
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            document.querySelector('nav').classList.toggle('active');
+            this.querySelector('i').classList.toggle('fa-bars');
+            this.querySelector('i').classList.toggle('fa-times');
+        });
+        
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.querySelector('nav').classList.remove('active');
+                document.querySelector('.mobile-menu-btn i').classList.remove('fa-times');
+                document.querySelector('.mobile-menu-btn i').classList.add('fa-bars');
+            });
+        });
+        
+        // Share functionality
+        document.querySelectorAll('.share-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                const platform = this.title.toLowerCase();
+                
+                let shareUrl = '';
+                const pageUrl = encodeURIComponent(window.location.href);
+                const pageTitle = encodeURIComponent(document.title);
+                
+                switch(platform) {
+                    case 'share on facebook':
+                        shareUrl = `https://www.facebook.com/sharer/sharer.php?u=${pageUrl}`;
+                        break;
+                    case 'share on twitter':
+                        shareUrl = `https://twitter.com/intent/tweet?url=${pageUrl}&text=${pageTitle}`;
+                        break;
+                    case 'share on linkedin':
+                        shareUrl = `https://www.linkedin.com/shareArticle?mini=true&url=${pageUrl}&title=${pageTitle}`;
+                        break;
+                    case 'share via email':
+                        shareUrl = `mailto:?subject=${pageTitle}&body=Check out this article: ${pageUrl}`;
+                        break;
+                }
+                
+                if (shareUrl) {
+                    window.open(shareUrl, '_blank', 'width=600,height=400');
+                }
+            });
+        });
+        
+        // Newsletter form submission
+        document.getElementById('newsletterForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = this.querySelector('input').value;
+            
+            // Show loading state
+            const submitBtn = this.querySelector('button');
+            const originalHtml = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                submitBtn.innerHTML = originalHtml;
+                submitBtn.disabled = false;
+                
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Subscribed!',
+                    text: `Thank you for subscribing with email: ${email}. You will receive our newsletter soon.`
+                });
+                this.reset();
+            }, 1000);
+        });
+        
+        // Copy URL functionality
+        const copyUrlBtn = document.createElement('button');
+        copyUrlBtn.innerHTML = '<i class="fas fa-link"></i> Copy Link';
+        copyUrlBtn.className = 'share-btn';
+        copyUrlBtn.style.marginLeft = '10px';
+        copyUrlBtn.title = 'Copy article link';
+        
+        copyUrlBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            const url = window.location.href;
+            
+            navigator.clipboard.writeText(url).then(() => {
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Link Copied!',
+                    text: 'Article link copied to clipboard',
+                    timer: 1500,
+                    showConfirmButton: false
+                });
+            });
+        });
+        
+        // Add copy button to share buttons
+        document.querySelector('.share-buttons').appendChild(copyUrlBtn);
+        
+        // Reading progress indicator
+        const readingProgress = document.createElement('div');
+        readingProgress.style.position = 'fixed';
+        readingProgress.style.top = '80px';
+        readingProgress.style.left = '0';
+        readingProgress.style.width = '0%';
+        readingProgress.style.height = '3px';
+        readingProgress.style.backgroundColor = 'var(--secondary-color)';
+        readingProgress.style.zIndex = '999';
+        readingProgress.style.transition = 'width 0.3s ease';
+        document.body.appendChild(readingProgress);
+        
+        window.addEventListener('scroll', () => {
+            const windowHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (window.scrollY / windowHeight) * 100;
+            readingProgress.style.width = scrolled + '%';
+        });
+        
+        // Smooth scroll for anchor links in content
+        document.querySelectorAll('.blog-content a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+    <script>
+    // Mobile menu toggle
+    document.querySelector(".mobile-menu-btn").addEventListener("click", () => {
+        document.querySelector("nav ul").classList.toggle("open");
+    });
+
+    // Dropdown toggle
+    document.querySelector(".dropdown").addEventListener("click", function () {
+        this.classList.toggle("open");
+    });
+</script>
+
+</body>
+</html>

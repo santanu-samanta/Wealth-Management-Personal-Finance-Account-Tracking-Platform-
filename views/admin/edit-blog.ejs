@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="description" content="Edit Blog" />
+    <meta name="author" content="Your Company" />
+
+    <title>Edit Blog</title>
+
+    <!-- Custom fonts -->
+    <link href="/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css?family=Nunito:200,300,400,600,700,800,900" rel="stylesheet" />
+
+    <!-- Custom styles -->
+    <link href="/css/sb-admin-2.min.css" rel="stylesheet" />
+
+    <!-- Include Quill CSS for Rich Text Editor -->
+    <link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
+
+    <style>
+        .card {
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+            border-radius: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .card-header {
+            background-color: #ffffff;
+            border-bottom: 3px solid #4e73df;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #4e73df;
+            letter-spacing: 0.03em;
+            padding: 1rem 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: #5a6c7d;
+            margin-bottom: 0.5rem;
+        }
+
+        .image-preview {
+            max-width: 300px;
+            max-height: 200px;
+            border-radius: 0.5rem;
+            margin-top: 10px;
+            border: 2px solid #e3e6f0;
+            padding: 5px;
+        }
+
+        /* Quill Editor Customization */
+        .ql-container {
+            min-height: 300px;
+            border-bottom-left-radius: 0.5rem;
+            border-bottom-right-radius: 0.5rem;
+        }
+
+        .ql-toolbar {
+            border-top-left-radius: 0.5rem;
+            border-top-right-radius: 0.5rem;
+        }
+
+        .status-badge {
+            font-size: 0.75rem;
+            padding: 0.25rem 0.75rem;
+        }
+
+        .current-image-container {
+            position: relative;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        .blog-info-card {
+            background: #f8f9fc;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.75rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid #e3e6f0;
+        }
+
+        .info-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: #5a6c7d;
+        }
+
+        .info-value {
+            color: #4e73df;
+            font-weight: 500;
+        }
+
+        .preview-modal-content {
+            max-height: 500px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+
+<body id="page-top">
+
+    <!-- Page Wrapper -->
+    <div id="wrapper">
+
+        <!-- Sidebar -->
+        <%- include('../layout/admin/sidebar.js') %>
+            <!-- End Sidebar -->
+
+            <!-- Content Wrapper -->
+            <div id="content-wrapper" class="d-flex flex-column">
+
+                <!-- Main Content -->
+                <div id="content" style="background-color: #f8f9fc;">
+
+                    <!-- Topbar -->
+                    <%- include('../layout/admin/navbar.ejs') %>
+                        <!-- End Topbar -->
+
+                        <!-- Begin Page Content -->
+                        <div class="container-fluid py-4">
+
+                            <!-- Page Heading -->
+                            <div class="d-sm-flex align-items-center justify-content-between mb-4">
+                                <h1 class="h3 mb-0 text-gray-800">Edit Blog</h1>
+                                <a href="/admin/blog-management" class="btn btn-outline-secondary btn-sm">
+                                    <i class="fas fa-arrow-left mr-2"></i>Back to Blogs
+                                </a>
+                            </div>
+
+                            <!-- Success/Error Messages -->
+                            <% if(success_mssg && success_mssg[0]){ %>
+                                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                                    <%= success_mssg %>
+                                        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                            <span aria-hidden="true">&times;</span>
+                                        </button>
+                                </div>
+                                <% } %>
+                                    <% if(error_mssg && error_mssg[0]){ %>
+                                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                                            <%= error_mssg %>
+                                                <button type="button" class="close" data-dismiss="alert"
+                                                    aria-label="Close">
+                                                    <span aria-hidden="true">&times;</span>
+                                                </button>
+                                        </div>
+                                        <% } %>
+
+                                            <div class="row">
+                                                <div class="col-lg-10 mx-auto">
+                                                    <div class="card shadow">
+                                                        <div class="card-header py-3 d-flex justify-content-between align-items-center">
+                                                            <h6 class="m-0 font-weight-bold text-primary">Edit Blog Post</h6>
+                                                            <span class="badge <%= blog.status === 'active' ? 'badge-success' : 'badge-secondary' %> status-badge">
+                                                                <%= blog.status %>
+                                                            </span>
+                                                        </div>
+                                                        <div class="card-body">
+                                                            <!-- Blog Information Card -->
+                                                            <div class="blog-info-card">
+                                                                <h6 class="font-weight-bold text-primary mb-3">
+                                                                    <i class="fas fa-info-circle mr-2"></i>Blog Information
+                                                                </h6>
+                                                                <div class="info-item">
+                                                                    <span class="info-label">Created:</span>
+                                                                    <span class="info-value">
+                                                                        <%= new Date(blog.createdAt).toLocaleDateString() %>
+                                                                    </span>
+                                                                </div>
+                                                                <div class="info-item">
+                                                                    <span class="info-label">Last Updated:</span>
+                                                                    <span class="info-value">
+                                                                        <%= new Date(blog.updatedAt).toLocaleDateString() %>
+                                                                    </span>
+                                                                </div>
+                                                                <% if(blog.coverImage){ %>
+                                                                    <div class="info-item">
+                                                                        <span class="info-label">Current Cover Image:</span>
+                                                                        <div class="current-image-container">
+                                                                            <img src="<%= blog.coverImage %>" alt="Current Cover" 
+                                                                                 class="img-fluid rounded image-preview">
+                                                                        </div>
+                                                                    </div>
+                                                                <% } %>
+                                                            </div>
+
+                                                            <!-- Edit Blog Form -->
+                                                            <form action="/admin/update-blog/<%= blog._id %>" method="POST" 
+                                                                  id="editBlogForm" enctype="multipart/form-data">
+                                                                <div class="form-row">
+                                                                    <div class="form-group col-md-8">
+                                                                        <label for="title">Blog Title *</label>
+                                                                        <input type="text" class="form-control" id="title" 
+                                                                               name="title" value="<%= blog.title %>" required
+                                                                               placeholder="Enter blog title...">
+                                                                    </div>
+                                                                    
+                                                                    <div class="form-group col-md-4">
+                                                                        <label for="status">Status</label>
+                                                                        <select class="form-control" id="status" name="status">
+                                                                            <option value="active" <%= blog.status === 'active' ? 'selected' : '' %>>Active</option>
+                                                                            <option value="inactive" <%= blog.status === 'inactive' ? 'selected' : '' %>>Inactive</option>
+                                                                        </select>
+                                                                    </div>
+                                                                </div>
+                                                                
+                                                                <div class="form-row">
+                                                                    <div class="form-group col-md-6">
+                                                                        <label for="subject">Subject/Category *</label>
+                                                                        <input type="text" class="form-control" id="subject" 
+                                                                               name="subject" value="<%= blog.subject %>" required
+                                                                               placeholder="e.g., Technology, Travel, Food, etc.">
+                                                                    </div>
+                                                                    
+                                                                    <div class="form-group col-md-6">
+                                                                        <label for="coverImage">Update Cover Image (Optional)</label>
+                                                                        <div class="custom-file">
+                                                                            <input type="file" class="custom-file-input" 
+                                                                                   id="coverImage" name="coverImage" accept="image/*">
+                                                                            <label class="custom-file-label" for="coverImage">
+                                                                                Choose new image (leave empty to keep current)
+                                                                            </label>
+                                                                        </div>
+                                                                        <div class="image-preview-container mt-2" id="imagePreview"></div>
+                                                                    </div>
+                                                                </div>
+                                                                
+                                                                <div class="form-group">
+                                                                    <label for="description">Short Description *</label>
+                                                                    <textarea class="form-control" id="description" 
+                                                                              name="description" rows="3" required
+                                                                              placeholder="Enter a brief description..."><%= blog.description %></textarea>
+                                                                </div>
+                                                                
+                                                                <div class="form-group">
+                                                                    <label for="content">Blog Content *</label>
+                                                                    <div id="editor"><%= blog.content %></div>
+                                                                    <textarea class="form-control d-none" id="content" 
+                                                                              name="content" rows="10" required></textarea>
+                                                                </div>
+                                                                
+                                                                <div class="d-flex justify-content-between mt-4">
+                                                                    <div>
+                                                                        <button type="button" class="btn btn-outline-secondary mr-2" 
+                                                                                onclick="previewBlog()">
+                                                                            <i class="fas fa-eye mr-2"></i>Preview
+                                                                        </button>
+                                                                        <button type="button" class="btn btn-outline-danger" 
+                                                                                onclick="confirmDelete('<%= blog._id %>')">
+                                                                            <i class="fas fa-trash mr-2"></i>Delete Blog
+                                                                        </button>
+                                                                    </div>
+                                                                    <div>
+                                                                        <a href="/admin/blog-management" class="btn btn-secondary mr-2">
+                                                                            <i class="fas fa-times mr-2"></i>Cancel
+                                                                        </a>
+                                                                        <button type="submit" class="btn btn-primary">
+                                                                            <i class="fas fa-save mr-2"></i>Update Blog
+                                                                        </button>
+                                                                    </div>
+                                                                </div>
+                                                            </form>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!-- Preview Modal -->
+                                            <div class="modal fade" id="previewModal" tabindex="-1" role="dialog" aria-hidden="true">
+                                                <div class="modal-dialog modal-xl" role="document">
+                                                    <div class="modal-content">
+                                                        <div class="modal-header">
+                                                            <h5 class="modal-title">Blog Preview</h5>
+                                                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                                                <span aria-hidden="true">&times;</span>
+                                                            </button>
+                                                        </div>
+                                                        <div class="modal-body preview-modal-content">
+                                                            <div id="previewContent"></div>
+                                                        </div>
+                                                        <div class="modal-footer">
+                                                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!-- Delete Confirmation Modal -->
+                                            <div class="modal fade" id="deleteModal" tabindex="-1" role="dialog" aria-hidden="true">
+                                                <div class="modal-dialog" role="document">
+                                                    <div class="modal-content">
+                                                        <div class="modal-header">
+                                                            <h5 class="modal-title text-danger">Confirm Delete</h5>
+                                                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                                                <span aria-hidden="true">&times;</span>
+                                                            </button>
+                                                        </div>
+                                                        <div class="modal-body">
+                                                            <p>Are you sure you want to delete this blog?</p>
+                                                            <p class="text-muted"><strong>Title:</strong> <%= blog.title %></p>
+                                                            <p class="text-danger"><strong>Warning:</strong> This action cannot be undone!</p>
+                                                        </div>
+                                                        <div class="modal-footer">
+                                                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                                                            <form id="deleteForm" method="POST" style="display: inline;">
+                                                                <button type="submit" class="btn btn-danger">
+                                                                    <i class="fas fa-trash mr-2"></i>Delete Blog
+                                                                </button>
+                                                            </form>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                        </div>
+                        <!-- /.container-fluid -->
+
+                </div>
+                <!-- End Main Content -->
+
+                <!-- Footer -->
+                <%- include('../layout/admin/footer.ejs') %>
+                    <!-- End Footer -->
+            </div>
+            <!-- End Content Wrapper -->
+    </div>
+    <!-- End Page Wrapper -->
+
+    <!-- Scroll to Top Button-->
+    <a class="scroll-to-top rounded" href="#page-top">
+        <i class="fas fa-angle-up"></i>
+    </a>
+
+    <!-- Bootstrap core JS -->
+    <script src="/vendor/jquery/jquery.min.js"></script>
+    <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Core plugin JavaScript -->
+    <script src="/vendor/jquery-easing/jquery.easing.min.js"></script>
+
+    <!-- Custom scripts -->
+    <script src="/js/sb-admin-2.min.js"></script>
+
+    <!-- Quill Rich Text Editor -->
+    <script src="https://cdn.quilljs.com/1.3.6/quill.min.js"></script>
+<!-- SweetAlert2 -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+ <%if(success_mssg[0]){%>
+    <script>
+        Swal.fire({
+            icon: 'success',
+            title: 'Success',
+            text: "<%= success_mssg %>"
+        });
+    </script>
+    <!-- <h5 class="alert alert-info" style="color: rgb(83, 184, 153); background-color: rgb(51, 103, 87);">
+                <%=success_mssg%>
+            </h5> -->
+    <%}%>
+        <%if(error_mssg[0]){%>
+            <script>
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error',
+                    text: "<%=error_mssg%>"
+                });
+            </script>
+            <!-- <h5 class="alert alert-danger" style="color: black; ">
+                        <%=error_mssg%>
+                    </h5> -->
+            <%}%>
+                <%if(warning_mssg[0]){%>
+                    <script>
+                        Swal.fire({
+                            icon: 'warning',
+                            title: 'Warning',
+                            text: "<%=warning_mssg%>"
+                        });
+                    </script>
+                    <!-- <h5 class="alert alert-danger" style="color: black; ">
+                        <%=warning_mssg%>
+                    </h5> -->
+                    <%}%>
+
+    <script>
+        let quillEditor = null;
+
+        // Initialize Quill editor
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check for URL parameters for success/error messages
+            const urlParams = new URLSearchParams(window.location.search);
+            const success = urlParams.get('success');
+            const error = urlParams.get('error');
+            
+            if (success) {
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Success!',
+                    text: success,
+                    timer: 3000,
+                    showConfirmButton: false
+                }).then(() => {
+                    window.history.replaceState({}, document.title, window.location.pathname);
+                });
+            }
+            
+            if (error) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error',
+                    text: error
+                }).then(() => {
+                    window.history.replaceState({}, document.title, window.location.pathname);
+                });
+            }
+            
+            // Initialize Quill editor
+            quillEditor = new Quill('#editor', {
+                theme: 'snow',
+                modules: {
+                    toolbar: [
+                        [{ 'header': [1, 2, 3, 4, 5, 6, false] }],
+                        ['bold', 'italic', 'underline', 'strike'],
+                        [{ 'list': 'ordered'}, { 'list': 'bullet' }],
+                        [{ 'indent': '-1'}, { 'indent': '+1' }],
+                        [{ 'align': [] }],
+                        ['link', 'image'],
+                        ['clean']
+                    ]
+                }
+            });
+            
+            // Set initial content
+           const initialContent = `<%- blog.content.replace(/'/g, "\\'").replace(/\n/g, "\\n") %>`;
+            quillEditor.root.innerHTML = initialContent;
+            document.getElementById('content').value = initialContent;
+            
+            // Sync editor content to textarea
+            quillEditor.on('text-change', function() {
+                document.getElementById('content').value = quillEditor.root.innerHTML;
+            });
+            
+            // Setup image preview for new image upload
+            setupImagePreview();
+            
+            // Form submission handler
+            document.getElementById('editBlogForm').addEventListener('submit', function(e) {
+                // Update hidden textarea with editor content
+                document.getElementById('content').value = quillEditor.root.innerHTML;
+                
+                // Validate form
+                const title = document.getElementById('title').value.trim();
+                const subject = document.getElementById('subject').value.trim();
+                const description = document.getElementById('description').value.trim();
+                const content = document.getElementById('content').value.trim();
+                
+                if (!title || !subject || !description || !content) {
+                    e.preventDefault();
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Missing Information',
+                        text: 'Please fill in all required fields.',
+                        confirmButtonColor: '#4e73df'
+                    });
+                    return;
+                }
+                
+                // Show loading state
+                const submitBtn = this.querySelector('button[type="submit"]');
+                const originalText = submitBtn.innerHTML;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Updating...';
+                submitBtn.disabled = true;
+            });
+        });
+
+        // Function to setup image preview
+        function setupImagePreview() {
+            const input = document.getElementById('coverImage');
+            const previewContainer = document.getElementById('imagePreview');
+            
+            if (!input || !previewContainer) return;
+            
+            input.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                
+                if (file) {
+                    const reader = new FileReader();
+                    
+                    reader.onload = function(e) {
+                        previewContainer.innerHTML = `
+                            <div class="current-image-container">
+                                <img src="${e.target.result}" alt="Preview" class="img-fluid rounded image-preview">
+                                <button type="button" class="btn btn-sm btn-outline-danger mt-2" 
+                                        onclick="removeImagePreview()">
+                                    <i class="fas fa-times mr-1"></i>Remove New Image
+                                </button>
+                            </div>
+                            <small class="text-muted d-block mt-1">This will replace the current cover image</small>
+                        `;
+                    };
+                    
+                    reader.readAsDataURL(file);
+                    
+                    // Update file input label
+                    const label = input.nextElementSibling;
+                    label.textContent = file.name;
+                }
+            });
+        }
+
+        // Function to remove image preview
+        function removeImagePreview() {
+            const input = document.getElementById('coverImage');
+            const previewContainer = document.getElementById('imagePreview');
+            const label = input.nextElementSibling;
+            
+            // Clear file input
+            input.value = '';
+            label.textContent = 'Choose new image (leave empty to keep current)';
+            previewContainer.innerHTML = '';
+        }
+
+        // Function to preview blog
+        function previewBlog() {
+            const title = document.getElementById('title').value || '<%= blog.title %>';
+            const subject = document.getElementById('subject').value || '<%= blog.subject %>';
+            const description = document.getElementById('description').value || '<%= blog.description %>';
+            const content = quillEditor.root.innerHTML || '<%= blog.content %>';
+            
+            const previewHTML = `
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <h1 class="mb-3">${title}</h1>
+                            <div class="mb-3">
+                                <span class="badge badge-primary">${subject}</span>
+                                <span class="badge ${document.getElementById('status').value === 'active' ? 'badge-success' : 'badge-secondary'} ml-2">
+                                    ${document.getElementById('status').value}
+                                </span>
+                            </div>
+                            <div class="alert alert-info">
+                                <strong>Description:</strong> ${description}
+                            </div>
+                            <hr>
+                            <div class="blog-content">
+                                ${content}
+                            </div>
+                            <hr>
+                            <div class="text-muted small">
+                                <i class="far fa-calendar-alt mr-1"></i>
+                                Last Updated: ${new Date().toLocaleDateString()}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('previewContent').innerHTML = previewHTML;
+            $('#previewModal').modal('show');
+        }
+
+        // Function to confirm delete
+        function confirmDelete(blogId) {
+            // Set delete form action
+            document.getElementById('deleteForm').action = `/admin/delete-blog/${blogId}`;
+            $('#deleteModal').modal('show');
+        }
+
+        // Auto-resize textarea
+        document.getElementById('description').addEventListener('input', function() {
+            this.style.height = 'auto';
+            this.style.height = (this.scrollHeight) + 'px';
+        });
+
+        // Initialize textarea height
+        document.addEventListener('DOMContentLoaded', function() {
+            const textarea = document.getElementById('description');
+            textarea.style.height = 'auto';
+            textarea.style.height = (textarea.scrollHeight) + 'px';
+        });
+    </script>
+
+</body>
+
+</html>

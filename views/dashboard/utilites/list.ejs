@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="description" content="My Utilities" />
+    <meta name="author" content="Your Company" />
+
+    <title>My Utilities - Financial Dashboard</title>
+
+    <!-- Custom fonts -->
+    <link href="/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css?family=Nunito:200,300,400,600,700,800,900" rel="stylesheet" />
+
+    <!-- Custom styles -->
+    <link href="/css/sb-admin-2.min.css" rel="stylesheet" />
+
+    <!-- DataTables CSS -->
+    <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap4.min.css" rel="stylesheet" />
+    <link href="https://cdn.datatables.net/buttons/2.4.1/css/buttons.bootstrap4.min.css" rel="stylesheet" />
+    <link href="https://cdn.datatables.net/responsive/2.2.9/css/responsive.bootstrap4.min.css" rel="stylesheet" />
+
+    <!-- Date Range Picker -->
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.css" />
+
+    <style>
+        :root {
+            --energy-color: #f6c23e;
+            --water-color: #36b9cc;
+            --gas-color: #e74a3b;
+            --internet-color: #6f42c1;
+            --other-color: #858796;
+            --tv-license: #1cc88a;
+            --council-tax: #4e73df;
+        }
+
+        .utilities-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, #4e73df 0%, #224abe 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+
+        .page-header h1 {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            opacity: 0.9;
+        }
+
+        .stats-card {
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .stats-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .total-bill-card {
+            background: linear-gradient(135deg, #1cc88a 0%, #13855c 100%);
+            color: white;
+        }
+
+        .count-card {
+            background: linear-gradient(135deg, #4e73df 0%, #224abe 100%);
+            color: white;
+        }
+
+        .active-card {
+            background: linear-gradient(135deg, #f6c23e 0%, #dda20a 100%);
+            color: white;
+        }
+
+        .stats-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .stats-card p {
+            opacity: 0.9;
+            margin-bottom: 0;
+            font-size: 0.9rem;
+        }
+
+        .stats-card i {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            opacity: 0.8;
+        }
+
+        .filters-card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .filter-label {
+            font-weight: 600;
+            color: #5a5c69;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .table-container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .dataTables_wrapper {
+            padding: 1.5rem;
+        }
+
+        .table th {
+            border-top: none;
+            font-weight: 700;
+            color: #5a5c69;
+            background-color: #f8f9fc;
+            white-space: nowrap;
+        }
+
+        .table td {
+            vertical-align: middle;
+            padding: 0.75rem;
+        }
+
+        .type-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .badge-energy { background-color: rgba(246, 194, 62, 0.1); color: #d39e00; border: 1px solid rgba(246, 194, 62, 0.3); }
+        .badge-water { background-color: rgba(54, 185, 204, 0.1); color: #17a2b8; border: 1px solid rgba(54, 185, 204, 0.3); }
+        .badge-gas { background-color: rgba(231, 74, 59, 0.1); color: #e74a3b; border: 1px solid rgba(231, 74, 59, 0.3); }
+        .badge-internet { background-color: rgba(111, 66, 193, 0.1); color: #6f42c1; border: 1px solid rgba(111, 66, 193, 0.3); }
+        .badge-tv_license { background-color: rgba(28, 200, 138, 0.1); color: #1cc88a; border: 1px solid rgba(28, 200, 138, 0.3); }
+        .badge-council_tax { background-color: rgba(78, 115, 223, 0.1); color: #4e73df; border: 1px solid rgba(78, 115, 223, 0.3); }
+        .badge-other { background-color: rgba(133, 135, 150, 0.1); color: #858796; border: 1px solid rgba(133, 135, 150, 0.3); }
+
+        .provider-badge {
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin: 0.1rem;
+            background-color: #f8f9fc;
+            border: 1px solid #e3e6f0;
+            color: #5a5c69;
+        }
+
+        .bill-cell {
+            font-weight: 600;
+            color: #2e59d9;
+        }
+
+        .status-badge {
+            padding: 0.25rem 0.5rem;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .status-active { background-color: #d4edda; color: #155724; }
+        .status-inactive { background-color: #f8d7da; color: #721c24; }
+
+        .actions-cell {
+            white-space: nowrap;
+            min-width: 150px;
+        }
+
+        .btn-action {
+            padding: 0.25rem 0.5rem;
+            font-size: 0.875rem;
+            margin: 0 0.125rem;
+            border-radius: 5px;
+        }
+
+        .btn-view {
+            background-color: #36b9cc;
+            color: white;
+            border: none;
+        }
+
+        .btn-view:hover {
+            background-color: #2c9faf;
+            color: white;
+        }
+
+        .btn-edit {
+            background-color: #4e73df;
+            color: white;
+            border: none;
+        }
+
+        .btn-edit:hover {
+            background-color: #2e59d9;
+            color: white;
+        }
+
+        .btn-delete {
+            background-color: #e74a3b;
+            color: white;
+            border: none;
+        }
+
+        .btn-delete:hover {
+            background-color: #d52a1a;
+            color: white;
+        }
+
+        .btn-download {
+            background-color: #1cc88a;
+            color: white;
+            border: none;
+        }
+
+        .btn-download:hover {
+            background-color: #17a673;
+            color: white;
+        }
+
+        .no-utilities {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: #f8f9fc;
+            border-radius: 10px;
+            border: 2px dashed #e3e6f0;
+        }
+
+        .no-utilities i {
+            font-size: 4rem;
+            color: #dddfeb;
+            margin-bottom: 1rem;
+        }
+
+        .export-buttons {
+            margin-bottom: 1rem;
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .date-range-input {
+            width: 200px;
+        }
+
+        /* Quick Stats */
+        .quick-stats {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+
+        .quick-stat {
+            padding: 0.5rem 1rem;
+            background: #f8f9fc;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid #e3e6f0;
+        }
+
+        .quick-stat:hover {
+            background: #4e73df;
+            color: white;
+            border-color: #4e73df;
+        }
+
+        .quick-stat.active {
+            background: #4e73df;
+            color: white;
+            border-color: #4e73df;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .page-header {
+                padding: 1.5rem 1rem;
+            }
+            
+            .filters-card .row > div {
+                margin-bottom: 1rem;
+            }
+            
+            .table-container {
+                overflow-x: auto;
+            }
+            
+            .filter-group {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .date-range-input {
+                width: 100%;
+            }
+        }
+
+        
+        /* Hover effects */
+        tr:hover {
+            background-color: #f8f9fc !important;
+        }
+
+        /* Loading overlay */
+        .loading-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.8);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .loading-spinner {
+            font-size: 3rem;
+            color: #4e73df;
+        }
+    </style>
+</head>
+
+<body id="page-top">
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+        </div>
+    </div>
+
+    <!-- Page Wrapper -->
+    <div id="wrapper">
+
+        <!-- Sidebar -->
+        <%- include('../../layout/user/sidebar.js') %>
+        <!-- End Sidebar -->
+
+        <!-- Content Wrapper -->
+        <div id="content-wrapper" class="d-flex flex-column">
+
+            <!-- Main Content -->
+            <div id="content" style="background-color: #f8f9fc;">
+
+                <!-- Topbar -->
+                <%- include('../../layout/user/navbar.ejs') %>
+                <!-- End Topbar -->
+
+                <!-- Begin Page Content -->
+                <div class="container-fluid py-4">
+                    <div class="utilities-container">
+                        
+                        <!-- Page Header -->
+                        <div class="page-header d-flex justify-content-between align-items-center">
+                            <div>
+                                <h1><i class="fas fa-bolt mr-2"></i>My Utilities Dashboard</h1>
+                                <p>Track, filter, and manage all your utility bills in one place</p>
+                            </div>
+                            <a href="/utilities/add" class="btn btn-light">
+                                <i class="fas fa-plus mr-2"></i>Add New Utility
+                            </a>
+                        </div>
+
+                        <!-- Stats Cards -->
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="stats-card total-bill-card">
+                                    <i class="fas fa-money-bill-wave"></i>
+                                    <h3>£<%= totalMonthlyBill.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) %></h3>
+                                    <p>Total Monthly Bills</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="stats-card count-card">
+                                    <i class="fas fa-list"></i>
+                                    <h3><%= utilities.length %></h3>
+                                    <p>Total Utilities</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="stats-card active-card">
+                                    <i class="fas fa-check-circle"></i>
+                                    <h3><%= activeCount %></h3>
+                                    <p>Active Utilities</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quick Stats Filter -->
+                        <div class="quick-stats mb-3">
+                            <span class="quick-stat <%= !selectedType ? 'active' : '' %>" data-type="">All Utilities</span>
+                            <span class="quick-stat <%= selectedType === 'energy' ? 'active' : '' %>" data-type="energy">
+                                <i class="fas fa-bolt mr-1"></i>Energy
+                            </span>
+                            <span class="quick-stat <%= selectedType === 'water' ? 'active' : '' %>" data-type="water">
+                                <i class="fas fa-tint mr-1"></i>Water
+                            </span>
+                            <span class="quick-stat <%= selectedType === 'gas' ? 'active' : '' %>" data-type="gas">
+                                <i class="fas fa-fire mr-1"></i>Gas
+                            </span>
+                            <span class="quick-stat <%= selectedType === 'internet' ? 'active' : '' %>" data-type="internet">
+                                <i class="fas fa-wifi mr-1"></i>Internet
+                            </span>
+                        </div>
+
+                        <!-- Filters Card -->
+                        <div class="filters-card">
+                            <form id="filterForm" method="GET" action="/utilities">
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        <label class="filter-label">Utility Type</label>
+                                        <select class="form-control" name="type" id="typeFilter">
+                                            <option value="">All Types</option>
+                                            <option value="energy" <%= selectedType === 'energy' ? 'selected' : '' %>>Energy</option>
+                                            <option value="water" <%= selectedType === 'water' ? 'selected' : '' %>>Water</option>
+                                            <option value="gas" <%= selectedType === 'gas' ? 'selected' : '' %>>Gas</option>
+                                            <option value="internet" <%= selectedType === 'internet' ? 'selected' : '' %>>Internet</option>
+                                            <option value="tv_license" <%= selectedType === 'tv_license' ? 'selected' : '' %>>TV License</option>
+                                            <option value="council_tax" <%= selectedType === 'council_tax' ? 'selected' : '' %>>Council Tax</option>
+                                            <option value="other" <%= selectedType === 'other' ? 'selected' : '' %>>Other</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="filter-label">Provider</label>
+                                        <input type="text" class="form-control" name="provider" id="providerFilter" 
+                                               placeholder="Search provider..." value="<%= selectedProvider || '' %>">
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="filter-label">Status</label>
+                                        <select class="form-control" name="status" id="statusFilter">
+                                            <option value="">All Status</option>
+                                            <option value="active" <%= selectedStatus === 'active' ? 'selected' : '' %>>Active</option>
+                                            <option value="inactive" <%= selectedStatus === 'inactive' ? 'selected' : '' %>>Inactive</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="filter-label">Date Range</label>
+                                        <div class="filter-group">
+                                            <input type="text" class="form-control date-range-input" 
+                                                   name="dateRange" id="dateRangeFilter" 
+                                                   placeholder="Select date range">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row mt-3">
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label class="filter-label">Min Bill (£)</label>
+                                            <input type="number" class="form-control" name="minBill" id="minBillFilter" 
+                                                   placeholder="Min amount" value="<%= selectedMinBill || '' %>" step="0.01" min="0">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label class="filter-label">Max Bill (£)</label>
+                                            <input type="number" class="form-control" name="maxBill" id="maxBillFilter" 
+                                                   placeholder="Max amount" value="<%= selectedMaxBill || '' %>" step="0.01" min="0">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label class="filter-label">Sort By</label>
+                                            <select class="form-control" name="sort" id="sortFilter">
+                                                <option value="createdAt_desc" <%= selectedSort === 'createdAt_desc' ? 'selected' : '' %>>Newest First</option>
+                                                <option value="createdAt_asc" <%= selectedSort === 'createdAt_asc' ? 'selected' : '' %>>Oldest First</option>
+                                                <option value="bill_desc" <%= selectedSort === 'bill_desc' ? 'selected' : '' %>>Bill (High to Low)</option>
+                                                <option value="bill_asc" <%= selectedSort === 'bill_asc' ? 'selected' : '' %>>Bill (Low to High)</option>
+                                                <option value="provider_asc" <%= selectedSort === 'provider_asc' ? 'selected' : '' %>>Provider (A-Z)</option>
+                                                <option value="provider_desc" <%= selectedSort === 'provider_desc' ? 'selected' : '' %>>Provider (Z-A)</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3 d-flex align-items-end">
+                                        <div class="d-flex w-100">
+                                            <button type="submit" class="btn btn-primary mr-2 flex-grow-1">
+                                                <i class="fas fa-filter mr-2"></i>Apply Filters
+                                            </button>
+                                            <a href="/utilities" class="btn btn-secondary">
+                                                <i class="fas fa-redo mr-2"></i>Reset
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+
+                       
+
+                        <!-- Utilities Table -->
+                        <div class="table-container">
+                            <div class="export-buttons d-flex justify-content-between align-items-center mb-3">
+                                <div>
+                                    <button type="button" class="btn btn-success btn-sm mr-2" id="exportCSV">
+                                        <i class="fas fa-file-csv mr-1"></i>Export CSV
+                                    </button>
+                                    <button type="button" class="btn btn-warning btn-sm mr-2" id="exportPDF">
+                                        <i class="fas fa-file-pdf mr-1"></i>Export PDF
+                                    </button>
+                                    <button type="button" class="btn btn-info btn-sm" id="printTable">
+                                        <i class="fas fa-print mr-1"></i>Print
+                                    </button>
+                                </div>
+                                <div>
+                                    <span class="text-muted">
+                                        Showing <span id="filteredCount"><%= utilities.length %></span> of 
+                                        <span id="totalCount"><%= utilities.length %></span> utilities
+                                    </span>
+                                </div>
+                            </div>
+
+                            <% if (utilities && utilities.length > 0) { %>
+                                <table id="utilitiesTable" class="table table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>Provider</th>
+                                            <th>Type</th>
+                                            <th>Account Number</th>
+                                            <th>Monthly Bill (£)</th>
+                                            <th>Status</th>
+                                            <th>Added Date</th>
+                                            <th>Last Updated</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <% utilities.forEach(utility => { 
+                                            const typeLabels = {
+                                                energy: 'Energy',
+                                                water: 'Water',
+                                                gas: 'Gas',
+                                                internet: 'Internet',
+                                                tv_license: 'TV License',
+                                                council_tax: 'Council Tax',
+                                                other: 'Other'
+                                            };
+                                            
+                                            const typeIcons = {
+                                                energy: 'fa-bolt',
+                                                water: 'fa-tint',
+                                                gas: 'fa-fire',
+                                                internet: 'fa-wifi',
+                                                tv_license: 'fa-tv',
+                                                council_tax: 'fa-landmark',
+                                                other: 'fa-box'
+                                            };
+                                        %>
+                                        <tr>
+                                            <td>
+                                                <div class="font-weight-bold"><%= utility.provider %></div>
+                                                <% if (utility.metadata && utility.metadata.type) { %>
+                                                    <small class="text-muted"><%= utility.metadata.type %></small>
+                                                <% } %>
+                                            </td>
+                                            <td>
+                                                <span class="type-badge badge-<%= utility.utilityType || 'other' %>">
+                                                    <i class="fas <%= typeIcons[utility.utilityType] || 'fa-box' %>"></i>
+                                                    <%= typeLabels[utility.utilityType] || 'Other' %>
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <div><%= utility.accountNumber %></div>
+                                                <small class="text-muted">Holder: <%= utility.accountHolder %></small>
+                                            </td>
+                                            <td class="bill-cell">
+                                                £<%= utility.averageMonthlyBill.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) %>
+                                                <% if (utility.metadata && utility.metadata.billingPeriod) { %>
+                                                    <br><small class="text-muted">(<%= utility.metadata.billingPeriod %>)</small>
+                                                <% } %>
+                                            </td>
+                                            <td>
+                                                <span class="status-badge status-<%= utility.isActive ? 'active' : 'inactive' %>">
+                                                    <%= utility.isActive ? 'Active' : 'Inactive' %>
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <div><%= new Date(utility.addedDate).toLocaleDateString('en-GB') %></div>
+                                                <small class="text-muted"><%= new Date(utility.addedDate).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) %></small>
+                                            </td>
+                                            <td>
+                                                <div><%= new Date(utility.updatedAt).toLocaleDateString('en-GB') %></div>
+                                                <small class="text-muted"><%= new Date(utility.updatedAt).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) %></small>
+                                            </td>
+                                            <td class="actions-cell">
+                                                <button class="btn btn-view btn-action view-utility" data-id="<%= utility._id %>" title="View Details">
+                                                    <i class="fas fa-eye"></i>
+                                                </button>
+                                                <a href="/utilities/<%= utility._id %>/edit" class="btn btn-edit btn-action" title="Edit">
+                                                    <i class="fas fa-edit"></i>
+                                                </a>
+                                                <button class="btn btn-download btn-action download-utility" 
+                                                        data-id="<%= utility._id %>"
+                                                        data-name="<%= utility.provider %>" title="Download">
+                                                    <i class="fas fa-download"></i>
+                                                </button>
+                                                <button class="btn btn-delete btn-action delete-utility" 
+                                                        data-id="<%= utility._id %>" 
+                                                        data-name="<%= utility.provider %>" title="Delete">
+                                                    <i class="fas fa-trash"></i>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                        <% }); %>
+                                    </tbody>
+                                    <tfoot>
+                                        <tr>
+                                            <th colspan="3" class="text-right">Total Monthly Bills:</th>
+                                            <th class="bill-cell">£<%= totalMonthlyBill.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) %></th>
+                                            <th colspan="4"></th>
+                                        </tr>
+                                    </tfoot>
+                                </table>
+                            <% } else { %>
+                                <div class="no-utilities">
+                                    <i class="fas fa-bolt"></i>
+                                    <h3 class="mb-3">No Utilities Found</h3>
+                                    <p class="text-muted mb-4">
+                                        <% if (selectedType || selectedProvider || selectedMinBill || selectedMaxBill) { %>
+                                            No utilities match your current filters. Try adjusting your search criteria.
+                                        <% } else { %>
+                                            You haven't added any utilities yet. Start tracking your bills!
+                                        <% } %>
+                                    </p>
+                                    <% if (selectedType || selectedProvider || selectedMinBill || selectedMaxBill) { %>
+                                        <a href="/utilities" class="btn btn-secondary mr-2">
+                                            <i class="fas fa-redo mr-2"></i>Clear Filters
+                                        </a>
+                                    <% } %>
+                                    <a href="/utilities/add" class="btn btn-primary">
+                                        <i class="fas fa-plus mr-2"></i>Add Your First Utility
+                                    </a>
+                                </div>
+                            <% } %>
+                        </div>
+
+                    </div>
+                </div>
+                <!-- /.container-fluid -->
+
+            </div>
+            <!-- End Main Content -->
+
+            <!-- Footer -->
+            <%- include('../../layout/user/footer.ejs') %>
+            <!-- End Footer -->
+        </div>
+        <!-- End Content Wrapper -->
+    </div>
+    <!-- End Page Wrapper -->
+
+    <!-- Scroll to Top Button-->
+    <a class="scroll-to-top rounded" href="#page-top">
+        <i class="fas fa-angle-up"></i>
+    </a>
+
+    <!-- Bootstrap core JS -->
+    <script src="/vendor/jquery/jquery.min.js"></script>
+    <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Core plugin JavaScript -->
+    <script src="/vendor/jquery-easing/jquery.easing.min.js"></script>
+
+    <!-- DataTables & Buttons -->
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap4.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.4.1/js/dataTables.buttons.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.bootstrap4.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.html5.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.print.min.js"></script>
+    <script src="https://cdn.datatables.net/responsive/2.2.9/js/dataTables.responsive.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/pdfmake.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/vfs_fonts.js"></script>
+
+    <!-- Date Range Picker -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/momentjs/latest/moment.min.js"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.min.js"></script>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Custom scripts for all pages-->
+    <script src="/js/sb-admin-2.min.js"></script>
+
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+      <script>
+        $(document).ready(function() {
+            // Initialize Date Range Picker
+            $('#dateRangeFilter').daterangepicker({
+                autoUpdateInput: false,
+                locale: {
+                    cancelLabel: 'Clear',
+                    format: 'DD/MM/YYYY'
+                },
+                ranges: {
+                    'Today': [moment(), moment()],
+                    'Yesterday': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
+                    'Last 7 Days': [moment().subtract(6, 'days'), moment()],
+                    'Last 30 Days': [moment().subtract(29, 'days'), moment()],
+                    'This Month': [moment().startOf('month'), moment().endOf('month')],
+                    'Last Month': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf('month')]
+                }
+            });
+
+            $('#dateRangeFilter').on('apply.daterangepicker', function(ev, picker) {
+                $(this).val(picker.startDate.format('DD/MM/YYYY') + ' - ' + picker.endDate.format('DD/MM/YYYY'));
+            });
+
+            $('#dateRangeFilter').on('cancel.daterangepicker', function(ev, picker) {
+                $(this).val('');
+            });
+
+            // Quick Stats Filter
+            $('.quick-stat').click(function() {
+                $('.quick-stat').removeClass('active');
+                $(this).addClass('active');
+                const type = $(this).data('type');
+                $('#typeFilter').val(type);
+                $('#filterForm').submit();
+            });
+
+            // Initialize DataTable
+            <% if (utilities && utilities.length > 0) { %>
+                var table = $('#utilitiesTable').DataTable({
+                    dom: 'Bfrtip',
+                    buttons: [
+                        {
+                            extend: 'csv',
+                            text: '<i class="fas fa-file-csv mr-1"></i> CSV',
+                            className: 'btn btn-success btn-sm',
+                            title: 'My Utilities Export',
+                            exportOptions: {
+                                columns: [0, 1, 2, 3, 4, 5, 6]
+                            }
+                        },
+                        {
+                            extend: 'pdf',
+                            text: '<i class="fas fa-file-pdf mr-1"></i> PDF',
+                            className: 'btn btn-warning btn-sm',
+                            title: 'My Utilities Report',
+                            exportOptions: {
+                                columns: [0, 1, 2, 3, 4, 5, 6]
+                            },
+                            customize: function(doc) {
+                                doc.content[1].table.widths = ['*', '*', '*', '*', '*', '*', '*'];
+                                doc.content.push({
+                                    text: 'Total Monthly Bills: £<%= totalMonthlyBill.toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) %>',
+                                    bold: true,
+                                    margin: [0, 10, 0, 0]
+                                });
+                            }
+                        },
+                        {
+                            extend: 'print',
+                            text: '<i class="fas fa-print mr-1"></i> Print',
+                            className: 'btn btn-info btn-sm',
+                            title: 'My Utilities Report',
+                            exportOptions: {
+                                columns: [0, 1, 2, 3, 4, 5, 6]
+                            },
+                            customize: function(win) {
+                                $(win.document.body).find('h1').css('text-align', 'center');
+                                $(win.document.body).find('table').addClass('compact').css('font-size', '10pt');
+                            }
+                        }
+                    ],
+                    pageLength: 10,
+                    lengthMenu: [[5, 10, 25, 50, -1], [5, 10, 25, 50, "All"]],
+                    responsive: true,
+                    language: {
+                        search: "Search utilities:",
+                        lengthMenu: "Show _MENU_ utilities per page",
+                        info: "Showing _START_ to _END_ of _TOTAL_ utilities",
+                        infoEmpty: "No utilities found",
+                        infoFiltered: "(filtered from _MAX_ total utilities)",
+                        zeroRecords: "No matching utilities found"
+                    },
+                    order: [],
+                    columnDefs: [
+                        { orderable: true, targets: [0, 1, 2, 3, 4, 5, 6] },
+                        { orderable: false, targets: [7] }
+                    ],
+                    drawCallback: function(settings) {
+                        // Update filtered count
+                        $('#filteredCount').text(settings.fnRecordsDisplay());
+                        
+                        // Attach event handlers after DataTable redraw
+                        attachEventHandlers();
+                    },
+                    // Initialize event handlers on first load
+                    initComplete: function(settings, json) {
+                        attachEventHandlers();
+                    }
+                });
+            <% } else { %>
+                // If no utilities, still attach handlers to any existing buttons
+                attachEventHandlers();
+            <% } %>
+
+            // Use event delegation for dynamic content
+            function attachEventHandlers() {
+                // Delete utility confirmation - Use event delegation
+                $(document).off('click', '.delete-utility').on('click', '.delete-utility', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    
+                    const utilityId = $(this).data('id');
+                    const utilityName = $(this).data('name');
+                    
+                    Swal.fire({
+                        title: 'Delete Utility?',
+                        html: '<p>You are about to delete <strong>"' + utilityName + '"</strong>.</p><p class="text-danger">This action cannot be undone.</p>',
+                        icon: 'warning',
+                        showCancelButton: true,
+                        confirmButtonColor: '#e74a3b',
+                        cancelButtonColor: '#6c757d',
+                        confirmButtonText: 'Yes, delete it!',
+                        cancelButtonText: 'Cancel',
+                        reverseButtons: true,
+                        width: 500
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            // Show loading state
+                            $('#loadingOverlay').fadeIn();
+                            
+                            // Send delete request - Remove CSRF token for now
+                            fetch('/utilities/' + utilityId + '/delete', {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/json'
+                                }
+                            })
+                            .then(response => {
+                                if (!response.ok) {
+                                    throw new Error('Network response was not ok');
+                                }
+                                return response.json();
+                            })
+                            .then(data => {
+                                $('#loadingOverlay').fadeOut();
+                                if (data && data.success) {
+                                    // Show success message
+                                    Swal.fire({
+                                        title: 'Deleted!',
+                                        text: data.message || 'Utility has been deleted successfully.',
+                                        icon: 'success',
+                                        confirmButtonColor: '#4e73df',
+                                        timer: 2000,
+                                        timerProgressBar: true
+                                    }).then(() => {
+                                        // Reload the page to reflect changes
+                                        window.location.reload();
+                                    });
+                                } else if (data && data.redirect) {
+                                    // If server returns redirect URL
+                                    window.location.href = data.redirect;
+                                } else {
+                                    throw new Error(data ? data.message : 'Failed to delete utility');
+                                }
+                            })
+                            .catch(error => {
+                                $('#loadingOverlay').fadeOut();
+                                console.error('Delete error:', error);
+                                
+                                // If fetch fails, try traditional form submission
+                                if (error.message.includes('Network') || error.message.includes('Failed to fetch')) {
+                                    // Create and submit a form
+                                    const form = document.createElement('form');
+                                    form.method = 'POST';
+                                    form.action = '/utilities/' + utilityId + '/delete';
+                                    
+                                    document.body.appendChild(form);
+                                    form.submit();
+                                } else {
+                                    // Show error message
+                                    Swal.fire({
+                                        title: 'Error!',
+                                        text: error.message || 'Failed to delete utility. Please try again.',
+                                        icon: 'error',
+                                        confirmButtonColor: '#e74a3b'
+                                    });
+                                }
+                            });
+                        }
+                    });
+                });
+
+                // View utility details - Use event delegation
+                $(document).off('click', '.view-utility').on('click', '.view-utility', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    
+                    const utilityId = $(this).data('id');
+                    
+                    // Show loading
+                    $('#loadingOverlay').fadeIn();
+                    
+                    // Fetch utility details
+                    fetch('/api/utilities/' + utilityId)
+                        .then(response => {
+                            if (!response.ok) {
+                                throw new Error('Network response was not ok');
+                            }
+                            return response.json();
+                        })
+                        .then(data => {
+                            $('#loadingOverlay').fadeOut();
+                            if (data && data.success) {
+                                showUtilityModal(data.utility);
+                            } else {
+                                throw new Error(data ? data.message : 'Failed to load utility details');
+                            }
+                        })
+                        .catch(error => {
+                            $('#loadingOverlay').fadeOut();
+                            console.error('View error:', error);
+                            
+                            // If API fails, redirect to view page
+                            if (error.message.includes('Network') || error.message.includes('Failed to fetch')) {
+                                window.location.href = '/utilities/' + utilityId;
+                            } else {
+                                Swal.fire({
+                                    title: 'Error!',
+                                    text: error.message || 'Failed to load utility details.',
+                                    icon: 'error',
+                                    confirmButtonColor: '#e74a3b'
+                                });
+                            }
+                        });
+                });
+
+                // Download utility - Use event delegation
+                $(document).off('click', '.download-utility').on('click', '.download-utility', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    
+                    const utilityId = $(this).data('id');
+                    const utilityName = $(this).data('name');
+                    
+                    Swal.fire({
+                        title: 'Download Utility Details',
+                        text: 'Do you want to download this utility information as a PDF?',
+                        icon: 'question',
+                        showCancelButton: true,
+                        confirmButtonColor: '#1cc88a',
+                        cancelButtonColor: '#6c757d',
+                        confirmButtonText: 'Download PDF',
+                        cancelButtonText: 'Cancel'
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            $('#loadingOverlay').fadeIn();
+                            // Direct download link - no need for fetch
+                            window.location.href = '/utilities/' + utilityId + '/download';
+                            setTimeout(() => {
+                                $('#loadingOverlay').fadeOut();
+                            }, 1000);
+                        }
+                    });
+                });
+            }
+
+            // Show utility details modal
+            function showUtilityModal(utility) {
+                const typeLabels = {
+                    energy: 'Energy',
+                    water: 'Water',
+                    gas: 'Gas',
+                    internet: 'Internet',
+                    tv_license: 'TV License',
+                    council_tax: 'Council Tax',
+                    other: 'Other'
+                };
+
+                const typeIcons = {
+                    energy: 'fa-bolt',
+                    water: 'fa-tint',
+                    gas: 'fa-fire',
+                    internet: 'fa-wifi',
+                    tv_license: 'fa-tv',
+                    council_tax: 'fa-landmark',
+                    other: 'fa-box'
+                };
+
+                const metadata = utility.metadata || {};
+                const billingAddress = utility.billingAddress || {};
+
+                // Format money properly
+                const monthlyBill = utility.averageMonthlyBill ? utility.averageMonthlyBill.toLocaleString('en-GB', { 
+                    minimumFractionDigits: 2, 
+                    maximumFractionDigits: 2 
+                }) : '0.00';
+
+                // Build HTML content
+                let htmlContent = '<div class="text-left">';
+                
+                // Type and Status badges
+                htmlContent += '<div class="mb-3">';
+                htmlContent += '<span class="type-badge badge-' + (utility.utilityType || 'other') + '">';
+                htmlContent += '<i class="fas ' + (typeIcons[utility.utilityType] || 'fa-box') + ' mr-1"></i>';
+                htmlContent += typeLabels[utility.utilityType] || 'Other';
+                htmlContent += '</span>';
+                htmlContent += '<span class="status-badge status-' + (utility.isActive ? 'active' : 'inactive') + ' ml-2">';
+                htmlContent += utility.isActive ? 'Active' : 'Inactive';
+                htmlContent += '</span>';
+                htmlContent += '</div>';
+                
+                // Account details
+                htmlContent += '<div class="row mb-3">';
+                htmlContent += '<div class="col-md-6">';
+                htmlContent += '<div class="font-weight-bold text-muted">Account Number</div>';
+                htmlContent += '<div class="h6">' + (utility.accountNumber || 'N/A') + '</div>';
+                htmlContent += '</div>';
+                htmlContent += '<div class="col-md-6">';
+                htmlContent += '<div class="font-weight-bold text-muted">Account Holder</div>';
+                htmlContent += '<div>' + (utility.accountHolder || 'N/A') + '</div>';
+                htmlContent += '</div>';
+                htmlContent += '</div>';
+                
+                // Bill details
+                htmlContent += '<div class="row mb-3">';
+                htmlContent += '<div class="col-md-6">';
+                htmlContent += '<div class="font-weight-bold text-muted">Monthly Bill</div>';
+                htmlContent += '<div class="h4 text-primary">£' + monthlyBill + '</div>';
+                if (metadata.billingPeriod) {
+                    htmlContent += '<small class="text-muted">' + metadata.billingPeriod + ' billing</small>';
+                }
+                htmlContent += '</div>';
+                htmlContent += '<div class="col-md-6">';
+                htmlContent += '<div class="font-weight-bold text-muted">Billing Day</div>';
+                htmlContent += '<div class="h4">' + (utility.billingDay || 'N/A') + '</div>';
+                htmlContent += '</div>';
+                htmlContent += '</div>';
+                
+                // Billing address
+                if (billingAddress.street || billingAddress.city || billingAddress.postcode) {
+                    htmlContent += '<div class="mb-3">';
+                    htmlContent += '<div class="font-weight-bold text-muted mb-1">Billing Address</div>';
+                    htmlContent += '<div class="p-2 bg-light rounded">';
+                    if (billingAddress.street) htmlContent += billingAddress.street + '<br>';
+                    if (billingAddress.city) htmlContent += billingAddress.city + ' ';
+                    if (billingAddress.postcode) htmlContent += billingAddress.postcode + '<br>';
+                    htmlContent += billingAddress.country || 'UK';
+                    htmlContent += '</div>';
+                    htmlContent += '</div>';
+                }
+                
+                // Payment details
+                if (metadata.nextPaymentDate || metadata.paymentMethod) {
+                    htmlContent += '<div class="row mb-3">';
+                    if (metadata.nextPaymentDate) {
+                        htmlContent += '<div class="col-md-6">';
+                        htmlContent += '<div class="font-weight-bold text-muted">Next Payment Date</div>';
+                        htmlContent += '<div>' + new Date(metadata.nextPaymentDate).toLocaleDateString('en-GB') + '</div>';
+                        htmlContent += '</div>';
+                    }
+                    if (metadata.paymentMethod) {
+                        htmlContent += '<div class="col-md-6">';
+                        htmlContent += '<div class="font-weight-bold text-muted">Payment Method</div>';
+                        htmlContent += '<div>' + metadata.paymentMethod + '</div>';
+                        htmlContent += '</div>';
+                    }
+                    htmlContent += '</div>';
+                }
+                
+                // Usage details
+                if (metadata.usage || metadata.meterReading) {
+                    htmlContent += '<div class="row mb-3">';
+                    if (metadata.usage) {
+                        htmlContent += '<div class="col-md-6">';
+                        htmlContent += '<div class="font-weight-bold text-muted">Monthly Usage</div>';
+                        htmlContent += '<div>' + metadata.usage + ' ' + (metadata.usageUnit || 'units') + '</div>';
+                        htmlContent += '</div>';
+                    }
+                    if (metadata.meterReading) {
+                        htmlContent += '<div class="col-md-6">';
+                        htmlContent += '<div class="font-weight-bold text-muted">Last Meter Reading</div>';
+                        htmlContent += '<div>' + metadata.meterReading + '</div>';
+                        htmlContent += '</div>';
+                    }
+                    htmlContent += '</div>';
+                }
+                
+                // Description
+                if (metadata.description) {
+                    htmlContent += '<div class="mb-3">';
+                    htmlContent += '<div class="font-weight-bold text-muted mb-1">Description</div>';
+                    htmlContent += '<div class="p-2 bg-light rounded">' + metadata.description + '</div>';
+                    htmlContent += '</div>';
+                }
+                
+                // Utility ID
+                htmlContent += '<div class="mb-2">';
+                htmlContent += '<div class="font-weight-bold text-muted">Utility ID</div>';
+                htmlContent += '<code>' + (utility._id || 'N/A') + '</code>';
+                htmlContent += '</div>';
+                
+                // Dates
+                htmlContent += '<div class="row text-muted small">';
+                htmlContent += '<div class="col-md-6">';
+                htmlContent += 'Added: ' + (utility.addedDate ? new Date(utility.addedDate).toLocaleDateString('en-GB') : 'N/A');
+                htmlContent += '</div>';
+                htmlContent += '<div class="col-md-6">';
+                htmlContent += 'Updated: ' + (utility.updatedAt ? new Date(utility.updatedAt).toLocaleDateString('en-GB') : 'N/A');
+                htmlContent += '</div>';
+                htmlContent += '</div>';
+                
+                htmlContent += '</div>';
+
+                Swal.fire({
+                    title: utility.provider || 'Utility Details',
+                    html: htmlContent,
+                    showCloseButton: true,
+                    showConfirmButton: true,
+                    confirmButtonText: 'Edit',
+                    showDenyButton: true,
+                    denyButtonText: 'Delete',
+                    showCancelButton: true,
+                    cancelButtonText: 'Close',
+                    width: 700,
+                    preDeny: () => {
+                        // Handle delete from modal
+                        Swal.fire({
+                            title: 'Delete Utility?',
+                            text: 'Are you sure you want to delete this utility?',
+                            icon: 'warning',
+                            showCancelButton: true,
+                            confirmButtonColor: '#e74a3b',
+                            cancelButtonColor: '#6c757d',
+                            confirmButtonText: 'Yes, delete it!'
+                        }).then((result) => {
+                            if (result.isConfirmed) {
+                                window.location.href = '/utilities/' + utility._id + '/delete';
+                            }
+                        });
+                        return false; // Prevent default deny action
+                    }
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        window.location.href = '/utilities/' + utility._id + '/edit';
+                    }
+                });
+            }
+
+            // Export buttons for DataTable
+            $('#exportCSV').click(function() {
+                if (table) {
+                    table.button('.buttons-csv').trigger();
+                }
+            });
+
+            $('#exportPDF').click(function() {
+                if (table) {
+                    table.button('.buttons-pdf').trigger();
+                }
+            });
+
+            $('#printTable').click(function() {
+                if (table) {
+                    table.button('.buttons-print').trigger();
+                }
+            });
+
+            // Auto-submit filter form on select change
+            $('#typeFilter, #statusFilter, #sortFilter').change(function() {
+                $('#filterForm').submit();
+            });
+
+            // Show flash messages if any
+            <% if (success_mssg && success_mssg.length > 0) { %>
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Success',
+                    text: "<%= success_mssg[0] %>",
+                    confirmButtonColor: '#4e73df',
+                    timer: 3000,
+                    timerProgressBar: true
+                });
+            <% } %>
+            
+            <% if (error_mssg && error_mssg.length > 0) { %>
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error',
+                    text: "<%= error_mssg[0] %>",
+                    confirmButtonColor: '#e74a3b'
+                });
+            <% } %>
+            
+            <% if (warning_mssg && warning_mssg.length > 0) { %>
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Warning',
+                    text: "<%= warning_mssg[0] %>",
+                    confirmButtonColor: '#f6c23e'
+                });
+            <% } %>
+
+            // Auto-hide loading overlay
+            $('#loadingOverlay').fadeOut(500);
+        });
+    </script>
+</body>
+</html>

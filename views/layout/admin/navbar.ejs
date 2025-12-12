@@ -1,0 +1,52 @@
+<nav class="navbar navbar-expand navbar-light topbar mb-4 shadow"
+    style="background-color:#F9FAFB; border-bottom:1px solid #E5E7EB;">
+
+    <!-- Sidebar Toggle (Mobile) -->
+    <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3">
+        <i class="fa fa-bars"></i>
+    </button>
+
+    <ul class="navbar-nav ml-auto">
+
+        <!-- User Info -->
+        <li class="nav-item dropdown no-arrow">
+            <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" id="userDropdown" role="button"
+                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+
+                <!-- Avatar Placeholder -->
+                <img class="img-profile rounded-circle mr-2" src="/default-avatar.png"
+                    style="width: 35px; height: 35px; object-fit: cover;">
+
+                <!-- Username -->
+                <span class="mr-2 d-none d-lg-inline text-gray-600 small">
+                    Admin
+                </span>
+
+            </a>
+
+            <!-- Dropdown -->
+            <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in" aria-labelledby="userDropdown">
+
+                <a class="dropdown-item" href="/admin/profile">
+                    <i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i>
+                    Profile
+                </a>
+
+                <a class="dropdown-item" href="/admin/change-password">
+                    <i class="fas fa-key fa-sm fa-fw mr-2 text-gray-400"></i>
+                    Change Password
+                </a>
+
+                <div class="dropdown-divider"></div>
+
+                <a class="dropdown-item text-danger" href="/admin/logout">
+                    <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>
+                    Logout
+                </a>
+
+            </div>
+        </li>
+
+    </ul>
+
+</nav>

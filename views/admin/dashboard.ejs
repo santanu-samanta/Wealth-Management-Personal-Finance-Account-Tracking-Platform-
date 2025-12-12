@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="description" content="Finance Management Admin Dashboard" />
+    <meta name="author" content="Your Company" />
+    <title>Admin Dashboard</title>
+    
+    <!-- Custom fonts -->
+    <link href="/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css?family=Nunito:200,300,400,600,700,800,900" rel="stylesheet" />
+    
+    <!-- Custom styles -->
+    <link href="/css/sb-admin-2.min.css" rel="stylesheet" />
+    
+    <style>
+        /* Existing styles plus new ones */
+        .stat-card {
+            border-left: 4px solid #4e73df;
+            transition: all 0.3s ease;
+        }
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .stat-icon {
+            font-size: 2.5rem;
+            opacity: 0.7;
+        }
+        .growth-positive {
+            color: #1cc88a;
+        }
+        .growth-negative {
+            color: #e74a3b;
+        }
+        .chart-container {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.05);
+        }
+        .summary-card {
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .dashboard-section {
+            margin-bottom: 30px;
+        }
+        .recent-activity-item {
+            border-bottom: 1px solid #eee;
+            padding: 10px 0;
+        }
+        .recent-activity-item:last-child {
+            border-bottom: none;
+        }
+    </style>
+</head>
+<body id="page-top">
+    <!-- Page Wrapper -->
+    <div id="wrapper">
+        <!-- Sidebar -->
+        <%- include('../layout/admin/sidebar.js') %>
+        <!-- End Sidebar -->
+
+        <!-- Content Wrapper -->
+        <div id="content-wrapper" class="d-flex flex-column">
+            <!-- Main Content -->
+            <div id="content" style="background-color: #f8f9fc;">
+                <!-- Topbar -->
+                <%- include('../layout/admin/navbar') %>
+                <!-- End Topbar -->
+
+                <!-- Begin Page Content -->
+                <div class="container-fluid py-4">
+                    <!-- Page Heading -->
+                    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+                        <h1 class="h3 mb-0 text-gray-800">Dashboard</h1>
+                        <div class="btn-group">
+                            <button class="btn btn-primary" onclick="loadStats('week')">
+                                <i class="fas fa-calendar-week fa-sm"></i> Week
+                            </button>
+                            <button class="btn btn-outline-primary" onclick="loadStats('month')">
+                                <i class="fas fa-calendar-alt fa-sm"></i> Month
+                            </button>
+                            <button class="btn btn-outline-primary" onclick="loadStats('year')">
+                                <i class="fas fa-calendar fa-sm"></i> Year
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Statistics Cards -->
+                    <div class="row mb-4">
+                        <!-- Total Users Card -->
+                        <div class="col-xl-3 col-md-6 mb-4">
+                            <div class="card stat-card h-100">
+                                <div class="card-body">
+                                    <div class="row no-gutters align-items-center">
+                                        <div class="col mr-2">
+                                            <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                                                Total Users</div>
+                                            <div class="h5 mb-0 font-weight-bold text-gray-800" id="totalUsers">0</div>
+                                            <div class="mt-2 mb-0 text-muted text-xs">
+                                                <span class="text-success mr-2" id="userGrowth">
+                                                    <i class="fas fa-arrow-up"></i> 0%
+                                                </span>
+                                                <span>Since last month</span>
+                                            </div>
+                                        </div>
+                                        <div class="col-auto">
+                                            <i class="fas fa-users stat-icon text-primary"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Active Subscriptions Card -->
+                        <div class="col-xl-3 col-md-6 mb-4">
+                            <div class="card stat-card h-100">
+                                <div class="card-body">
+                                    <div class="row no-gutters align-items-center">
+                                        <div class="col mr-2">
+                                            <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                                                Active Subscriptions</div>
+                                            <div class="h5 mb-0 font-weight-bold text-gray-800" id="activeSubscriptions">0</div>
+                                            <div class="mt-2 mb-0 text-muted text-xs">
+                                                <span>Total Revenue</span>
+                                            </div>
+                                        </div>
+                                        <div class="col-auto">
+                                            <i class="fas fa-credit-card stat-icon text-success"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pending Support Card -->
+                        <div class="col-xl-3 col-md-6 mb-4">
+                            <div class="card stat-card h-100">
+                                <div class="card-body">
+                                    <div class="row no-gutters align-items-center">
+                                        <div class="col mr-2">
+                                            <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                                                Pending Support</div>
+                                            <div class="h5 mb-0 font-weight-bold text-gray-800" id="pendingSupport">0</div>
+                                            <div class="mt-2 mb-0 text-muted text-xs">
+                                                <span>Need immediate attention</span>
+                                            </div>
+                                        </div>
+                                        <div class="col-auto">
+                                            <i class="fas fa-comments stat-icon text-warning"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Total Assets Value Card -->
+                        <div class="col-xl-3 col-md-6 mb-4">
+                            <div class="card stat-card h-100">
+                                <div class="card-body">
+                                    <div class="row no-gutters align-items-center">
+                                        <div class="col mr-2">
+                                            <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
+                                                Total Assets Value</div>
+                                            <div class="h5 mb-0 font-weight-bold text-gray-800" id="totalAssetValue">$0</div>
+                                            <div class="mt-2 mb-0 text-muted text-xs">
+                                                <span>Net Worth: </span>
+                                                <span class="text-success" id="netWorth">$0</span>
+                                            </div>
+                                        </div>
+                                        <div class="col-auto">
+                                            <i class="fas fa-chart-line stat-icon text-info"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Charts Row -->
+                    <div class="row mb-4">
+                        <!-- User Growth Chart -->
+                        <div class="col-xl-8 col-lg-7">
+                            <div class="card shadow mb-4">
+                                <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                                    <h6 class="m-0 font-weight-bold text-primary">Monthly User Registration</h6>
+                                </div>
+                                <div class="card-body">
+                                    <div class="chart-container">
+                                        <canvas id="userGrowthChart"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Subscription Distribution -->
+                        <div class="col-xl-4 col-lg-5">
+                            <div class="card shadow mb-4">
+                                <div class="card-header py-3">
+                                    <h6 class="m-0 font-weight-bold text-primary">Subscription Status</h6>
+                                </div>
+                                <div class="card-body">
+                                    <div class="chart-container">
+                                        <canvas id="subscriptionChart"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activities Row -->
+                    <div class="row">
+                        <!-- Recent Users -->
+                        <div class="col-xl-6 col-lg-6">
+                            <div class="card shadow mb-4">
+                                <div class="card-header py-3">
+                                    <h6 class="m-0 font-weight-bold text-primary">Recent Users</h6>
+                                </div>
+                                <div class="card-body">
+                                    <div class="table-responsive">
+                                        <table class="table" id="recentUsersTable">
+                                            <thead>
+                                                <tr>
+                                                    <th>Name</th>
+                                                    <th>Email</th>
+                                                    <th>Joined</th>
+                                                    <th>Status</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <!-- Will be populated by JavaScript -->
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Recent Support Tickets -->
+                        <div class="col-xl-6 col-lg-6">
+                            <div class="card shadow mb-4">
+                                <div class="card-header py-3">
+                                    <h6 class="m-0 font-weight-bold text-primary">Recent Support Tickets</h6>
+                                </div>
+                                <div class="card-body">
+                                    <div class="table-responsive">
+                                        <table class="table" id="recentSupportTable">
+                                            <thead>
+                                                <tr>
+                                                    <th>Name</th>
+                                                    <th>Subject</th>
+                                                    <th>Date</th>
+                                                    <th>Status</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <!-- Will be populated by JavaScript -->
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Stats Row -->
+                    <div class="row mt-4">
+                        <div class="col-md-3">
+                            <div class="card border-left-info shadow h-100 py-2">
+                                <div class="card-body">
+                                    <div class="row no-gutters align-items-center">
+                                        <div class="col mr-2">
+                                            <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
+                                                Total Blogs</div>
+                                            <div class="h5 mb-0 font-weight-bold text-gray-800" id="totalBlogs">0</div>
+                                        </div>
+                                        <div class="col-auto">
+                                            <i class="fas fa-newspaper fa-2x text-gray-300"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <div class="card border-left-warning shadow h-100 py-2">
+                                <div class="card-body">
+                                    <div class="row no-gutters align-items-center">
+                                        <div class="col mr-2">
+                                            <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                                                Total Debts</div>
+                                            <div class="h5 mb-0 font-weight-bold text-gray-800" id="totalDebts">0</div>
+                                        </div>
+                                        <div class="col-auto">
+                                            <i class="fas fa-file-invoice-dollar fa-2x text-gray-300"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <div class="card border-left-success shadow h-100 py-2">
+                                <div class="card-body">
+                                    <div class="row no-gutters align-items-center">
+                                        <div class="col mr-2">
+                                            <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                                                Total FAQs</div>
+                                            <div class="h5 mb-0 font-weight-bold text-gray-800" id="totalFAQs">0</div>
+                                        </div>
+                                        <div class="col-auto">
+                                            <i class="fas fa-question-circle fa-2x text-gray-300"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <div class="card border-left-primary shadow h-100 py-2">
+                                <div class="card-body">
+                                    <div class="row no-gutters align-items-center">
+                                        <div class="col mr-2">
+                                            <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                                                Policies</div>
+                                            <div class="h5 mb-0 font-weight-bold text-gray-800" id="totalPolicies">0</div>
+                                        </div>
+                                        <div class="col-auto">
+                                            <i class="fas fa-file-contract fa-2x text-gray-300"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- /.container-fluid -->
+            </div>
+            <!-- End Main Content -->
+
+            <!-- Footer -->
+            <%- include('../layout/admin/footer') %>
+            <!-- End Footer -->
+        </div>
+        <!-- End Content Wrapper -->
+    </div>
+    <!-- End Page Wrapper -->
+
+    <!-- Scroll to Top Button-->
+    <a class="scroll-to-top rounded" href="#page-top">
+        <i class="fas fa-angle-up"></i>
+    </a>
+
+    <!-- Bootstrap & jQuery -->
+    <script src="/vendor/jquery/jquery.min.js"></script>
+    <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="/vendor/jquery-easing/jquery.easing.min.js"></script>
+    <script src="/js/sb-admin-2.min.js"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        // Initialize charts
+        let userGrowthChart, subscriptionChart;
+        
+        // Load dashboard statistics
+        async function loadStats(period = 'month') {
+            try {
+                const response = await fetch(`/admin/dashboard/stats?period=${period}`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    updateStats(data.stats);
+                    updateCharts(data.charts);
+                    updateRecentActivities(data.recentActivities);
+                }
+            } catch (error) {
+                console.error('Error loading stats:', error);
+                Swal.fire('Error', 'Failed to load dashboard statistics', 'error');
+            }
+        }
+        
+        // Update statistics cards
+        function updateStats(stats) {
+            document.getElementById('totalUsers').textContent = stats.totalUsers;
+            document.getElementById('activeSubscriptions').textContent = stats.activeSubscriptions;
+            document.getElementById('pendingSupport').textContent = stats.pendingSupport;
+            document.getElementById('totalAssetValue').textContent = `$${stats.totalAssetValue.toLocaleString()}`;
+            document.getElementById('netWorth').textContent = `$${stats.netWorth.toLocaleString()}`;
+            document.getElementById('totalBlogs').textContent = stats.totalBlogs;
+            document.getElementById('totalDebts').textContent = stats.totalDebts;
+            document.getElementById('totalFAQs').textContent = stats.totalFAQs;
+            document.getElementById('totalPolicies').textContent = stats.totalPrivacyPolicies;
+        }
+        
+        // Update charts
+        function updateCharts(charts) {
+            // User Growth Chart
+            const userCtx = document.getElementById('userGrowthChart').getContext('2d');
+            const userLabels = charts.monthlyUsers.map(item => item.month);
+            const userData = charts.monthlyUsers.map(item => item.count);
+            
+            if (userGrowthChart) {
+                userGrowthChart.destroy();
+            }
+            
+            userGrowthChart = new Chart(userCtx, {
+                type: 'line',
+                data: {
+                    labels: userLabels,
+                    datasets: [{
+                        label: 'New Users',
+                        data: userData,
+                        borderColor: '#4e73df',
+                        backgroundColor: 'rgba(78, 115, 223, 0.05)',
+                        borderWidth: 2,
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            display: true,
+                            position: 'top'
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return value;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+            
+            // Subscription Chart
+            const subCtx = document.getElementById('subscriptionChart').getContext('2d');
+            const subscriptionData = charts.subscriptionDistribution;
+            
+            if (subscriptionChart) {
+                subscriptionChart.destroy();
+            }
+            
+            subscriptionChart = new Chart(subCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Active', 'Inactive', 'Expired'],
+                    datasets: [{
+                        data: [
+                            subscriptionData.active,
+                            subscriptionData.inactive,
+                            subscriptionData.expired
+                        ],
+                        backgroundColor: [
+                            '#1cc88a',
+                            '#858796',
+                            '#e74a3b'
+                        ],
+                        hoverBackgroundColor: [
+                            '#17a673',
+                            '#6c757d',
+                            '#d52a1e'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+        }
+        
+        // Update recent activities
+        function updateRecentActivities(activities) {
+            // Update recent users table
+            const userTable = document.getElementById('recentUsersTable').getElementsByTagName('tbody')[0];
+            userTable.innerHTML = '';
+            
+            activities.recentUsers.forEach(user => {
+                const row = userTable.insertRow();
+                row.innerHTML = `
+                    <td>${user.firstName} ${user.lastName}</td>
+                    <td>${user.email}</td>
+                    <td>${new Date(user.createdAt).toLocaleDateString()}</td>
+                    <td>
+                        <span class="badge badge-${user.subscription?.status === 'active' ? 'success' : 'warning'}">
+                            ${user.subscription?.status || 'inactive'}
+                        </span>
+                    </td>
+                `;
+            });
+            
+            // Update recent support table
+            const supportTable = document.getElementById('recentSupportTable').getElementsByTagName('tbody')[0];
+            supportTable.innerHTML = '';
+            
+            activities.recentSupport.forEach(support => {
+                const row = supportTable.insertRow();
+                row.innerHTML = `
+                    <td>${support.name}</td>
+                    <td>${support.subject}</td>
+                    <td>${new Date(support.createdAt).toLocaleDateString()}</td>
+                    <td>
+                        <span class="badge badge-${support.status === 'pending' ? 'warning' : 'success'}">
+                            ${support.status}
+                        </span>
+                    </td>
+                `;
+            });
+        }
+        
+        // Load dashboard on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadStats();
+            
+            // Auto-refresh every 5 minutes
+            setInterval(() => {
+                loadStats();
+            }, 300000);
+        });
+        
+        // Handle period buttons
+        document.querySelectorAll('.btn-group .btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.btn-group .btn').forEach(b => {
+                    b.classList.remove('btn-primary');
+                    b.classList.add('btn-outline-primary');
+                });
+                this.classList.remove('btn-outline-primary');
+                this.classList.add('btn-primary');
+            });
+        });
+    </script>
+    
+    <!-- Error/Success Messages -->
+    <% if(success_mssg) { %>
+    <script>
+        Swal.fire({
+            icon: 'success',
+            title: 'Success',
+            text: "<%= success_mssg %>"
+        });
+    </script>
+    <% } %>
+    
+    <% if(error_mssg) { %>
+    <script>
+        Swal.fire({
+            icon: 'error',
+            title: 'Error',
+            text: "<%= error_mssg %>"
+        });
+    </script>
+    <% } %>
+    
+    <% if(warning_mssg) { %>
+    <script>
+        Swal.fire({
+            icon: 'warning',
+            title: 'Warning',
+            text: "<%= warning_mssg %>"
+        });
+    </script>
+    <% } %>
+</body>
+</html>

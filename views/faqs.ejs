@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Placerly | Frequently Asked Questions</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #1a5f7a;
+            --secondary-color: #57cc99;
+            --accent-color: #ff9a3c;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+            --text-color: #333;
+            --text-light: #6c757d;
+            --border-color: #e9ecef;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #fff;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--dark-color);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 4px;
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .btn:hover {
+            background-color: #144c63;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: #46b685;
+        }
+
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            width: 70px;
+            height: 4px;
+            background-color: var(--secondary-color);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .logo i {
+            margin-right: 10px;
+            color: var(--secondary-color);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            font-weight: 500;
+            position: relative;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary-color);
+        }
+
+        nav ul li a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary-color);
+            left: 0;
+            bottom: -5px;
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover:after {
+            width: 100%;
+        }
+
+        .auth-buttons {
+            display: flex;
+            align-items: center;
+        }
+
+        .auth-buttons .btn {
+            margin-left: 15px;
+            padding: 8px 20px;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* FAQ Banner */
+        .faq-banner {
+            background: linear-gradient(135deg, rgba(26, 95, 122, 0.9), rgba(87, 204, 153, 0.8)), url('https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 180px 0 100px;
+            text-align: center;
+        }
+
+        .faq-banner-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-banner h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .faq-banner p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        /* FAQ Search */
+        .faq-search {
+            background-color: var(--light-color);
+            padding: 40px 0;
+            margin-top: -50px;
+        }
+
+        .search-container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 20px 25px;
+            border: none;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            font-size: 1.1rem;
+            padding-left: 60px;
+        }
+
+        .search-box:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(87, 204, 153, 0.3);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 25px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+            font-size: 1.2rem;
+        }
+
+        /* FAQ Categories */
+        .faq-categories {
+            padding: 40px 0;
+        }
+
+        .category-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .category-tab {
+            padding: 12px 25px;
+            background-color: white;
+            border: 2px solid var(--border-color);
+            border-radius: 50px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .category-tab:hover {
+            border-color: var(--secondary-color);
+            color: var(--secondary-color);
+        }
+
+        .category-tab.active {
+            background-color: var(--secondary-color);
+            color: white;
+            border-color: var(--secondary-color);
+        }
+
+        /* FAQ Items */
+        .faq-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .faq-category-section {
+            margin-bottom: 60px;
+        }
+
+        .faq-category-section h3 {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .faq-item {
+            margin-bottom: 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            background-color: white;
+            transition: var(--transition);
+        }
+
+        .faq-item:hover {
+            box-shadow: var(--shadow);
+            transform: translateY(-2px);
+        }
+
+        .faq-question {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .faq-question:hover {
+            background-color: #f8f9fa;
+        }
+
+        .faq-question i {
+            transition: var(--transition);
+            color: var(--primary-color);
+        }
+
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: var(--transition);
+            line-height: 1.7;
+        }
+
+        .faq-item.active .faq-answer {
+            padding: 0 20px 20px;
+            max-height: 500px;
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        /* Still Have Questions Section */
+        .still-questions {
+            background-color: var(--light-color);
+            text-align: center;
+        }
+
+        .still-questions-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .still-questions h2 {
+            margin-bottom: 20px;
+        }
+
+        .still-questions p {
+            margin-bottom: 30px;
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 70px 0 30px;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-col {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .footer-col h3 {
+            color: white;
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .footer-col h3:after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 3px;
+            background-color: var(--secondary-color);
+            bottom: -10px;
+            left: 0;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--secondary-color);
+            padding-left: 5px;
+        }
+
+        .newsletter-form {
+            display: flex;
+            margin-top: 20px;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 4px 0 0 4px;
+        }
+
+        .newsletter-form button {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 0 20px;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        /* Animation classes */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive styles */
+        @media (max-width: 992px) {
+            .faq-banner h1 {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+                padding: 20px;
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: var(--transition);
+            }
+
+            nav.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+
+            nav ul {
+                flex-direction: column;
+            }
+
+            nav ul li {
+                margin: 0 0 15px 0;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .auth-buttons {
+                display: none;
+            }
+
+            .faq-banner {
+                padding: 150px 0 80px;
+            }
+
+            .faq-banner h1 {
+                font-size: 2.2rem;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+
+            .category-tabs {
+                justify-content: flex-start;
+                overflow-x: auto;
+                padding-bottom: 10px;
+            }
+
+            .category-tab {
+                white-space: nowrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <%- include('layout/header') %>
+
+    <!-- FAQ Banner -->
+    <section class="faq-banner">
+        <div class="container faq-banner-content" data-aos="fade-up" data-aos-duration="1000">
+            <h1>Frequently Asked Questions</h1>
+            <p>Find quick answers to common questions about Placerly's wealth management platform, features, and
+                services.</p>
+        </div>
+    </section>
+
+    <!-- FAQ Search -->
+    <section class="faq-search" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+        <div class="container">
+            <div class="search-container">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" class="search-box" id="faqSearch" placeholder="Search for questions or topics...">
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Categories -->
+    <section class="section faq-categories" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="400">
+        <div class="container">
+            <div class="category-tabs">
+                <div class="category-tab active" data-category="all">All Questions</div>
+                <!-- Dynamic categories will be generated here -->
+                <% 
+                    // Get unique section names from faqs
+                    const uniqueSections = [];
+                    faqs.forEach(faq => {
+                        if (!uniqueSections.includes(faq.section_name)) {
+                            uniqueSections.push(faq.section_name);
+                        }
+                    });
+                    
+                    uniqueSections.forEach(section => {
+                        const categoryId = section.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+                %>
+                    <div class="category-tab" data-category="<%= categoryId %>"><%= section %></div>
+                <% }); %>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Content -->
+    <section class="section">
+        <div class="container">
+            <div class="faq-container">
+                <% 
+                    // Group FAQs by section_name
+                    const faqsBySection = {};
+                    faqs.forEach(faq => {
+                        if (!faqsBySection[faq.section_name]) {
+                            faqsBySection[faq.section_name] = [];
+                        }
+                        faqsBySection[faq.section_name].push(faq);
+                    });
+
+                    // Generate HTML for each section
+                    let sectionIndex = 0;
+                    Object.keys(faqsBySection).forEach(sectionName => {
+                        const categoryId = sectionName.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+                        const sectionFaqs = faqsBySection[sectionName];
+                        const delay = sectionIndex * 100;
+                        sectionIndex++;
+                %>
+                <div class="faq-category-section" id="<%= categoryId %>" 
+                     data-aos="fade-up" 
+                     data-aos-duration="800" 
+                     data-aos-delay="<%= delay %>">
+                    <h3><i class="fas fa-folder"></i> <%= sectionName %></h3>
+
+                    <% sectionFaqs.forEach((faq, index) => { %>
+                    <div class="faq-item" 
+                         data-aos="fade-up" 
+                         data-aos-duration="600" 
+                         data-aos-delay="<%= delay + (index * 100) %>">
+                        <div class="faq-question">
+                            <span><%= faq.question %></span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p><%= faq.answer %></p>
+                        </div>
+                    </div>
+                    <% }); %>
+                </div>
+                <% }); %>
+            </div>
+        </div>
+    </section>
+
+    <!-- Still Have Questions Section -->
+    <section class="section still-questions" data-aos="fade-up" data-aos-duration="1000">
+        <div class="container">
+            <div class="still-questions-content">
+                <h2>Still Have Questions?</h2>
+                <p>Can't find the answer you're looking for? Our support team is here to help you with any questions
+                    about Placerly's features, pricing, or implementation.</p>
+                <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+                    <a href="/support" class="btn" data-aos="zoom-in" data-aos-delay="200">Contact Support</a>
+                    <a href="index.html#how-it-works" class="btn btn-secondary" data-aos="zoom-in" data-aos-delay="400">How It Works</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col" data-aos="fade-up" data-aos-delay="100">
+                    <h3>Placerly</h3>
+                    <p>Your comprehensive wealth management platform, bringing together all your assets, debts, and
+                        insurances in one secure location.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col" data-aos="fade-up" data-aos-delay="200">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="index.html#how-it-works">How It Works</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="faq.html">FAQs</a></li>
+                        <li><a href="blogs.html">Blogs</a></li>
+                        <li><a href="support.html">Support</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col" data-aos="fade-up" data-aos-delay="300">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="support.html">Contact Us</a></li>
+                        <li><a href="help-center.html">Help Center</a></li>
+                        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="terms.html">Terms & Conditions</a></li>
+                        <li><a href="data-policy.html">Data Policy</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col" data-aos="fade-up" data-aos-delay="400">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to our newsletter for the latest updates on wealth management tips and platform
+                        features.</p>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <input type="email" placeholder="Your email address" required>
+                        <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="copyright" data-aos="fade-up" data-aos-delay="500">
+                <p>&copy; 2024 Placerly. All rights reserved. | One Place For Your Wealth</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <% if(success_mssg && success_mssg.length > 0){ %>
+    <script>
+        Swal.fire({
+            icon: 'success',
+            title: 'Success',
+            text: "<%= success_mssg %>"
+        });
+    </script>
+    <% } %>
+    
+    <% if(error_mssg && error_mssg.length > 0){ %>
+    <script>
+        Swal.fire({
+            icon: 'error',
+            title: 'Error',
+            text: "<%= error_mssg %>"
+        });
+    </script>
+    <% } %>
+    
+    <% if(warning_mssg && warning_mssg.length > 0){ %>
+    <script>
+        Swal.fire({
+            icon: 'warning',
+            title: 'Warning',
+            text: "<%= warning_mssg %>"
+        });
+    </script>
+    <% } %>
+
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100,
+            easing: 'ease-in-out',
+            delay: 0
+        });
+
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function () {
+            document.querySelector('nav').classList.toggle('active');
+            this.querySelector('i').classList.toggle('fa-bars');
+            this.querySelector('i').classList.toggle('fa-times');
+        });
+
+        // FAQ accordion functionality
+        const faqQuestions = document.querySelectorAll('.faq-question');
+
+        faqQuestions.forEach(question => {
+            question.addEventListener('click', () => {
+                const faqItem = question.parentElement;
+                const isActive = faqItem.classList.contains('active');
+
+                // If the clicked item wasn't active, open it and close others
+                if (!isActive) {
+                    // Close all FAQ items
+                    document.querySelectorAll('.faq-item').forEach(item => {
+                        item.classList.remove('active');
+                    });
+                    
+                    // Open clicked item
+                    faqItem.classList.add('active');
+                    
+                    // Animate the opening
+                    const answer = faqItem.querySelector('.faq-answer');
+                    answer.style.maxHeight = answer.scrollHeight + 'px';
+                } else {
+                    // Close clicked item
+                    faqItem.classList.remove('active');
+                    faqItem.querySelector('.faq-answer').style.maxHeight = '0';
+                }
+            });
+        });
+
+        // FAQ search functionality
+        document.getElementById('faqSearch').addEventListener('input', function () {
+            const searchTerm = this.value.toLowerCase();
+            const faqItems = document.querySelectorAll('.faq-item');
+            const categorySections = document.querySelectorAll('.faq-category-section');
+
+            let hasVisibleResults = false;
+
+            // Search through all FAQ items
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question span').textContent.toLowerCase();
+                const answer = item.querySelector('.faq-answer').textContent.toLowerCase();
+                const categorySection = item.closest('.faq-category-section');
+
+                if (question.includes(searchTerm) || answer.includes(searchTerm)) {
+                    item.style.display = 'block';
+                    categorySection.style.display = 'block';
+                    hasVisibleResults = true;
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+
+            // Hide category sections that have no visible items
+            categorySections.forEach(section => {
+                const visibleItems = section.querySelectorAll('.faq-item[style="display: block"]');
+                if (visibleItems.length === 0) {
+                    section.style.display = 'none';
+                } else {
+                    section.style.display = 'block';
+                }
+            });
+
+            // Show "no results" message if needed
+            const noResultsMsg = document.getElementById('noResultsMessage');
+            if (!hasVisibleResults && searchTerm) {
+                if (!noResultsMsg) {
+                    const msg = document.createElement('div');
+                    msg.id = 'noResultsMessage';
+                    msg.innerHTML = `<p style="text-align: center; padding: 40px; color: var(--text-light);">No results found for "${searchTerm}". Try different keywords or <a href="support.html">contact support</a>.</p>`;
+                    msg.setAttribute('data-aos', 'fade-up');
+                    document.querySelector('.faq-container').appendChild(msg);
+                    AOS.refresh();
+                }
+            } else if (noResultsMsg) {
+                noResultsMsg.remove();
+            }
+        });
+
+        // Category tab filtering
+        const categoryTabs = document.querySelectorAll('.category-tab');
+        const categorySections = document.querySelectorAll('.faq-category-section');
+
+        categoryTabs.forEach(tab => {
+            tab.addEventListener('click', function () {
+                // Update active tab
+                categoryTabs.forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+
+                const category = this.getAttribute('data-category');
+
+                // Show/hide category sections with animation
+                categorySections.forEach(section => {
+                    if (category === 'all' || section.id === category) {
+                        section.style.display = 'block';
+                        // Trigger AOS animation when section becomes visible
+                        setTimeout(() => {
+                            section.setAttribute('data-aos', 'fade-up');
+                            AOS.refresh();
+                        }, 50);
+                    } else {
+                        section.style.display = 'none';
+                    }
+                });
+
+                // Clear search
+                document.getElementById('faqSearch').value = '';
+
+                // Remove any no results message
+                const noResultsMsg = document.getElementById('noResultsMessage');
+                if (noResultsMsg) {
+                    noResultsMsg.remove();
+                }
+
+                // Reset all FAQ items to visible
+                document.querySelectorAll('.faq-item').forEach(item => {
+                    item.style.display = 'block';
+                });
+                
+                // Refresh AOS for newly visible elements
+                setTimeout(() => {
+                    AOS.refresh();
+                }, 100);
+            });
+        });
+
+        // Newsletter form submission
+        document.getElementById('newsletterForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const email = this.querySelector('input').value;
+            Swal.fire({
+                icon: 'success',
+                title: 'Subscribed!',
+                text: `Thank you for subscribing with email: ${email}. You will receive our newsletter soon.`
+            });
+            this.reset();
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                if (this.getAttribute('href').startsWith('#')) {
+                    e.preventDefault();
+
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+
+                    const targetSection = document.querySelector(targetId);
+                    if (targetSection) {
+                        // Close mobile menu if open
+                        document.querySelector('nav').classList.remove('active');
+                        document.querySelector('.mobile-menu-btn i').classList.remove('fa-times');
+                        document.querySelector('.mobile-menu-btn i').classList.add('fa-bars');
+
+                        // Scroll to section
+                        window.scrollTo({
+                            top: targetSection.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(e) {
+            const nav = document.querySelector('nav');
+            const mobileBtn = document.querySelector('.mobile-menu-btn');
+            
+            if (nav.classList.contains('active') && 
+                !nav.contains(e.target) && 
+                !mobileBtn.contains(e.target)) {
+                nav.classList.remove('active');
+                mobileBtn.querySelector('i').classList.remove('fa-times');
+                mobileBtn.querySelector('i').classList.add('fa-bars');
+            }
+        });
+
+        // Add animation to FAQ items on scroll (fallback if AOS doesn't work)
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all elements with fade-in class
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+    <script>
+    // Mobile menu toggle
+    document.querySelector(".mobile-menu-btn").addEventListener("click", () => {
+        document.querySelector("nav ul").classList.toggle("open");
+    });
+
+    // Dropdown toggle
+    document.querySelector(".dropdown").addEventListener("click", function () {
+        this.classList.toggle("open");
+    });
+</script>
+
+</body>
+
+</html>

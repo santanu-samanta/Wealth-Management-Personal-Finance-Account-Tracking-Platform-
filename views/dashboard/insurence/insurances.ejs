@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <meta name="description" content="My Insurances" />
+  <meta name="author" content="Your Company" />
+
+  <title>My Insurances - Financial Dashboard</title>
+
+  <!-- Custom fonts -->
+  <link href="/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css?family=Nunito:200,300,400,600,700,800,900" rel="stylesheet" />
+
+  <!-- Custom styles -->
+  <link href="/css/sb-admin-2.min.css" rel="stylesheet" />
+
+  <!-- DataTables CSS -->
+  <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap4.min.css" rel="stylesheet" />
+  <link href="https://cdn.datatables.net/buttons/2.4.1/css/buttons.bootstrap4.min.css" rel="stylesheet" />
+
+  <style>
+    /* Custom Styles for Insurances Page */
+    .insurances-container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .page-header {
+      background: linear-gradient(135deg, #36b9cc 0%, #258391 100%);
+      color: white;
+      padding: 2rem;
+      border-radius: 10px;
+      margin-bottom: 2rem;
+    }
+
+    .page-header h1 {
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .page-header p {
+      opacity: 0.9;
+    }
+
+    .stats-card {
+      border-radius: 10px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+      transition: transform 0.3s ease;
+    }
+
+    .stats-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .coverage-card {
+      background: linear-gradient(135deg, #1cc88a 0%, #13855c 100%);
+      color: white;
+    }
+
+    .premium-card {
+      background: linear-gradient(135deg, #4e73df 0%, #224abe 100%);
+      color: white;
+    }
+
+    .count-card {
+      background: linear-gradient(135deg, #f6c23e 0%, #dda20a 100%);
+      color: white;
+    }
+
+    .stats-card h3 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .stats-card p {
+      opacity: 0.9;
+      margin-bottom: 0;
+      font-size: 0.9rem;
+    }
+
+    .stats-card .card-icon {
+      font-size: 2.5rem;
+      opacity: 0.8;
+      margin-bottom: 1rem;
+    }
+
+    .filters-card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .filter-label {
+      font-weight: 600;
+      color: #5a5c69;
+      margin-bottom: 0.5rem;
+    }
+
+    .table-container {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      margin-bottom: 2rem;
+    }
+
+    .dataTables_wrapper {
+      padding: 1.5rem;
+    }
+
+    .table th {
+      border-top: none;
+      font-weight: 700;
+      color: #5a5c69;
+      background-color: #f8f9fc;
+    }
+
+    .table td {
+      vertical-align: middle;
+    }
+
+    .type-badge {
+      padding: 0.4rem 1rem;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .badge-life_insurance { 
+      background-color: #e3f2fd; 
+      color: #1565c0; 
+      border-left: 4px solid #1565c0;
+    }
+    .badge-home_insurance { 
+      background-color: #e8f5e9; 
+      color: #2e7d32; 
+      border-left: 4px solid #2e7d32;
+    }
+    .badge-health_insurance { 
+      background-color: #ffebee; 
+      color: #c62828; 
+      border-left: 4px solid #c62828;
+    }
+    .badge-car_insurance { 
+      background-color: #fff3e0; 
+      color: #ef6c00; 
+      border-left: 4px solid #ef6c00;
+    }
+    .badge-travel_insurance { 
+      background-color: #f3e5f5; 
+      color: #7b1fa2; 
+      border-left: 4px solid #7b1fa2;
+    }
+    .badge-other { 
+      background-color: #e0f2f1; 
+      color: #00695c; 
+      border-left: 4px solid #00695c;
+    }
+
+    .value-cell {
+      font-weight: 600;
+      color: #2e59d9;
+    }
+
+    .status-badge {
+      padding: 0.3rem 0.8rem;
+      border-radius: 15px;
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
+
+    .status-active {
+      background-color: #d4edda;
+      color: #155724;
+    }
+
+    .status-expired {
+      background-color: #f8d7da;
+      color: #721c24;
+    }
+
+    .status-upcoming {
+      background-color: #fff3cd;
+      color: #856404;
+    }
+
+    .actions-cell {
+      white-space: nowrap;
+    }
+
+    .btn-action {
+      padding: 0.25rem 0.5rem;
+      font-size: 0.875rem;
+      margin: 0 0.125rem;
+      border-radius: 5px;
+    }
+
+    .btn-view {
+      background-color: #36b9cc;
+      color: white;
+      border: none;
+    }
+
+    .btn-view:hover {
+      background-color: #2c9faf;
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    .btn-edit {
+      background-color: #4e73df;
+      color: white;
+      border: none;
+    }
+
+    .btn-edit:hover {
+      background-color: #2e59d9;
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    .btn-delete {
+      background-color: #e74a3b;
+      color: white;
+      border: none;
+    }
+
+    .btn-delete:hover {
+      background-color: #d52a1a;
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    .no-insurances {
+      text-align: center;
+      padding: 4rem 2rem;
+      background: #f8f9fc;
+      border-radius: 10px;
+      border: 2px dashed #e3e6f0;
+    }
+
+    .no-insurances i {
+      font-size: 4rem;
+      color: #dddfeb;
+      margin-bottom: 1rem;
+    }
+
+    .export-buttons {
+      margin-bottom: 1rem;
+    }
+
+    .type-stats {
+      background: white;
+      border-radius: 10px;
+      padding: 1.5rem;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+      margin-bottom: 1.5rem;
+    }
+
+    .type-stats h5 {
+      color: #5a5c69;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid #f8f9fc;
+    }
+
+    .type-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid #f8f9fc;
+    }
+
+    .type-item:last-child {
+      border-bottom: none;
+    }
+
+    .type-name {
+      display: flex;
+      align-items: center;
+    }
+
+    .type-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 10px;
+    }
+
+    .dot-life_insurance { background-color: #1565c0; }
+    .dot-home_insurance { background-color: #2e7d32; }
+    .dot-health_insurance { background-color: #c62828; }
+    .dot-car_insurance { background-color: #ef6c00; }
+    .dot-travel_insurance { background-color: #7b1fa2; }
+    .dot-other { background-color: #00695c; }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .page-header {
+        padding: 1.5rem 1rem;
+      }
+      
+      .filters-card .row > div {
+        margin-bottom: 1rem;
+      }
+      
+      .stats-card h3 {
+        font-size: 1.5rem;
+      }
+    }
+
+    /* Date status colors */
+    .date-cell {
+      font-weight: 500;
+    }
+
+    .date-active {
+      color: #28a745;
+    }
+
+    .date-expired {
+      color: #dc3545;
+      text-decoration: line-through;
+    }
+
+    .date-upcoming {
+      color: #ffc107;
+    }
+  </style>
+</head>
+
+<body id="page-top">
+
+  <!-- Page Wrapper -->
+  <div id="wrapper">
+
+    <!-- Sidebar -->
+    <%- include('../../layout/user/sidebar.js') %>
+    <!-- End Sidebar -->
+
+    <!-- Content Wrapper -->
+    <div id="content-wrapper" class="d-flex flex-column">
+
+      <!-- Main Content -->
+      <div id="content" style="background-color: #f8f9fc;">
+
+        <!-- Topbar -->
+        <%- include('../../layout/user/navbar.ejs') %>
+        <!-- End Topbar -->
+
+        <!-- Begin Page Content -->
+        <div class="container-fluid py-4">
+          <div class="insurances-container">
+            
+            <!-- Page Header -->
+            <div class="page-header d-flex justify-content-between align-items-center">
+              <div>
+                <h1><i class="fas fa-shield-alt mr-2"></i>My Insurance Portfolio</h1>
+                <p>Manage and track all your insurance policies</p>
+              </div>
+              <a href="/add/insurances" class="btn btn-light">
+                <i class="fas fa-plus mr-2"></i>Add New Insurance
+              </a>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="row mb-4">
+              <div class="col-xl-4 col-md-6 mb-4">
+                <div class="stats-card coverage-card">
+                  <div class="card-icon">
+                    <i class="fas fa-pound-sign"></i>
+                  </div>
+                  <h3>£<%= totalCoverage.toLocaleString('en-GB', { minimumFractionDigits: 0, maximumFractionDigits: 0 }) %></h3>
+                  <p>Total Coverage Amount</p>
+                </div>
+              </div>
+              <div class="col-xl-4 col-md-6 mb-4">
+                <div class="stats-card premium-card">
+                  <div class="card-icon">
+                    <i class="fas fa-calendar-alt"></i>
+                  </div>
+                  <h3>£<%= totalMonthlyPremium.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) %></h3>
+                  <p>Total Monthly Premium</p>
+                </div>
+              </div>
+              <div class="col-xl-4 col-md-6 mb-4">
+                <div class="stats-card count-card">
+                  <div class="card-icon">
+                    <i class="fas fa-file-contract"></i>
+                  </div>
+                  <h3><%= insurances.length %></h3>
+                  <p>Total Insurance Policies</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="row mb-4">
+              <!-- Type Distribution -->
+              <div class="col-lg-4 mb-4">
+                <div class="type-stats">
+                  <h5><i class="fas fa-chart-pie mr-2"></i>Insurance by Type</h5>
+                  <% const typeLabels = {
+                    life_insurance: 'Life Insurance',
+                    home_insurance: 'Home Insurance',
+                    health_insurance: 'Health Insurance',
+                    car_insurance: 'Car Insurance',
+                    travel_insurance: 'Travel Insurance',
+                    other: 'Other Insurance'
+                  }; %>
+                  
+                  <% Object.keys(insuranceCountByType).forEach(type => { 
+                    if (insuranceCountByType[type] > 0) { %>
+                    <div class="type-item">
+                      <div class="type-name">
+                        <span class="type-dot dot-<%= type %>"></span>
+                        <span><%= typeLabels[type] %></span>
+                      </div>
+                      <div class="type-count">
+                        <span class="badge badge-primary"><%= insuranceCountByType[type] %></span>
+                      </div>
+                    </div>
+                  <% } }); %>
+                  
+                  <% if (insurances.length === 0) { %>
+                    <div class="text-center text-muted py-3">
+                      No insurance data available
+                    </div>
+                  <% } %>
+                </div>
+              </div>
+
+              <!-- Filters Card -->
+              <div class="col-lg-8">
+                <div class="filters-card">
+                  <form id="filterForm" method="GET" action="/insurances">
+                    <div class="row">
+                      <div class="col-md-4">
+                        <label class="filter-label">Insurance Type</label>
+                        <select class="form-control" name="type" id="typeFilter">
+                          <option value="">All Types</option>
+                          <option value="life_insurance" <%= selectedType === 'life_insurance' ? 'selected' : '' %>>Life Insurance</option>
+                          <option value="home_insurance" <%= selectedType === 'home_insurance' ? 'selected' : '' %>>Home Insurance</option>
+                          <option value="health_insurance" <%= selectedType === 'health_insurance' ? 'selected' : '' %>>Health Insurance</option>
+                          <option value="car_insurance" <%= selectedType === 'car_insurance' ? 'selected' : '' %>>Car Insurance</option>
+                          <option value="travel_insurance" <%= selectedType === 'travel_insurance' ? 'selected' : '' %>>Travel Insurance</option>
+                          <option value="other" <%= selectedType === 'other' ? 'selected' : '' %>>Other Insurance</option>
+                        </select>
+                      </div>
+                      <div class="col-md-4">
+                        <label class="filter-label">Provider</label>
+                        <input type="text" class="form-control" name="provider" id="providerFilter" 
+                               placeholder="Search provider..." value="<%= selectedProvider || '' %>">
+                      </div>
+                      <div class="col-md-4">
+                        <label class="filter-label">Search</label>
+                        <input type="text" class="form-control" name="search" id="searchFilter" 
+                               placeholder="Policy number, beneficiary, etc." value="<%= selectedSearch || '' %>">
+                      </div>
+                    </div>
+                    <div class="row mt-3">
+                      <div class="col-md-4">
+                        <div class="form-group">
+                          <label class="filter-label">Status</label>
+                          <select class="form-control" name="status" id="statusFilter">
+                            <option value="">All Status</option>
+                            <option value="active">Active</option>
+                            <option value="expired">Expired</option>
+                            <option value="upcoming">Upcoming</option>
+                          </select>
+                        </div>
+                      </div>
+                      <div class="col-md-4">
+                        <div class="form-group">
+                          <label class="filter-label">Sort By</label>
+                          <select class="form-control" name="sort" id="sortFilter">
+                            <option value="createdAt_desc" <%= selectedSort === 'createdAt_desc' ? 'selected' : '' %>>Newest First</option>
+                            <option value="createdAt_asc" <%= selectedSort === 'createdAt_asc' ? 'selected' : '' %>>Oldest First</option>
+                            <option value="coverage_desc" <%= selectedSort === 'coverage_desc' ? 'selected' : '' %>>Coverage (High to Low)</option>
+                            <option value="coverage_asc" <%= selectedSort === 'coverage_asc' ? 'selected' : '' %>>Coverage (Low to High)</option>
+                            <option value="premium_desc" <%= selectedSort === 'premium_desc' ? 'selected' : '' %>>Premium (High to Low)</option>
+                            <option value="premium_asc" <%= selectedSort === 'premium_asc' ? 'selected' : '' %>>Premium (Low to High)</option>
+                            <option value="endDate_asc" <%= selectedSort === 'endDate_asc' ? 'selected' : '' %>>End Date (Soonest)</option>
+                            <option value="endDate_desc" <%= selectedSort === 'endDate_desc' ? 'selected' : '' %>>End Date (Latest)</option>
+                          </select>
+                        </div>
+                      </div>
+                      <div class="col-md-4 d-flex align-items-end">
+                        <div class="d-flex w-100">
+                          <button type="submit" class="btn btn-primary mr-2 flex-grow-1">
+                            <i class="fas fa-filter mr-2"></i>Apply Filters
+                          </button>
+                          <a href="/insurances" class="btn btn-secondary">
+                            <i class="fas fa-redo mr-2"></i>Reset
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+
+            <!-- Insurances Table -->
+            <div class="table-container">
+              <div class="export-buttons">
+                <div class="btn-group">
+                  <button type="button" class="btn btn-success btn-sm" id="exportCSV">
+                    <i class="fas fa-file-csv mr-1"></i>Export CSV
+                  </button>
+                  <button type="button" class="btn btn-warning btn-sm" id="exportPDF">
+                    <i class="fas fa-file-pdf mr-1"></i>Export PDF
+                  </button>
+                  <button type="button" class="btn btn-info btn-sm" id="printTable">
+                    <i class="fas fa-print mr-1"></i>Print
+                  </button>
+                </div>
+              </div>
+
+              <% if (insurances && insurances.length > 0) { %>
+                <table id="insurancesTable" class="table table-hover">
+                  <thead>
+                    <tr>
+                      <th>Policy Details</th>
+                      <th>Type</th>
+                      <th>Coverage</th>
+                      <th>Premium</th>
+                      <th>Dates & Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <% insurances.forEach(insurance => { 
+                      // Calculate status
+                      const today = new Date();
+                      const startDate = new Date(insurance.startDate);
+                      const endDate = new Date(insurance.endDate);
+                      let status = '';
+                      let statusClass = '';
+                      
+                      if (today > endDate) {
+                        status = 'Expired';
+                        statusClass = 'status-expired';
+                      } else if (today >= startDate && today <= endDate) {
+                        status = 'Active';
+                        statusClass = 'status-active';
+                      } else {
+                        status = 'Upcoming';
+                        statusClass = 'status-upcoming';
+                      }
+                      
+                      // Format dates
+                      const formatDate = (date) => {
+                        return new Date(date).toLocaleDateString('en-GB', {
+                          day: '2-digit',
+                          month: 'short',
+                          year: 'numeric'
+                        });
+                      };
+                    %>
+                    <tr>
+                      <td>
+                        <div class="font-weight-bold"><%= insurance.provider %></div>
+                        <small class="text-muted d-block">Policy: <%= insurance.policyNumber %></small>
+                        <% if (insurance.beneficiary) { %>
+                          <small class="text-muted">Beneficiary: <%= insurance.beneficiary %></small>
+                        <% } else if (insurance.propertyAddress) { %>
+                          <small class="text-muted">Address: <%= insurance.propertyAddress.substring(0, 30) %>...</small>
+                        <% } %>
+                      </td>
+                      <td>
+                        <span class="type-badge badge-<%= insurance.type %>">
+                          <%= typeLabels[insurance.type] %>
+                        </span>
+                      </td>
+                      <td class="value-cell">
+                        <div class="font-weight-bold">£<%= insurance.coverageAmount.toLocaleString('en-GB', { minimumFractionDigits: 0, maximumFractionDigits: 0 }) %></div>
+                        <small class="text-muted">Coverage</small>
+                      </td>
+                      <td>
+                        <div class="font-weight-bold text-primary">£<%= insurance.monthlyPremium.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) %></div>
+                        <small class="text-muted">per month</small>
+                      </td>
+                      <td>
+                        <div class="mb-1">
+                          <small class="text-muted">Start:</small>
+                          <span class="date-cell <%= today > endDate ? 'date-expired' : (today >= startDate ? 'date-active' : 'date-upcoming') %>">
+                            <%= formatDate(insurance.startDate) %>
+                          </span>
+                        </div>
+                        <div>
+                          <small class="text-muted">End:</small>
+                          <span class="date-cell <%= today > endDate ? 'date-expired' : (today >= startDate ? 'date-active' : 'date-upcoming') %>">
+                            <%= formatDate(insurance.endDate) %>
+                          </span>
+                        </div>
+                        <div class="mt-1">
+                          <span class="status-badge <%= statusClass %>">
+                            <%= status %>
+                          </span>
+                        </div>
+                      </td>
+                      <td class="actions-cell">
+                        <button class="btn btn-view btn-action view-insurance" data-id="<%= insurance._id %>" title="View Details">
+                          <i class="fas fa-eye"></i>
+                        </button>
+                        <a href="/edit/insurance/<%= insurance._id %>" class="btn btn-edit btn-action" title="Edit">
+                          <i class="fas fa-edit"></i>
+                        </a>
+                        <button class="btn btn-delete btn-action delete-insurance" 
+                                data-id="<%= insurance._id %>" 
+                                data-name="<%= insurance.provider %>"
+                                data-policy="<%= insurance.policyNumber %>"
+                                title="Delete">
+                          <i class="fas fa-trash"></i>
+                        </button>
+                      </td>
+                    </tr>
+                    <% }); %>
+                  </tbody>
+                  <tfoot>
+                    <tr>
+                      <th colspan="2" class="text-right">Totals:</th>
+                      <th class="value-cell">£<%= totalCoverage.toLocaleString('en-GB', { minimumFractionDigits: 0, maximumFractionDigits: 0 }) %></th>
+                      <th class="text-primary">£<%= totalMonthlyPremium.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) %></th>
+                      <th colspan="2"></th>
+                    </tr>
+                  </tfoot>
+                </table>
+              <% } else { %>
+                <div class="no-insurances">
+                  <i class="fas fa-shield-alt"></i>
+                  <h3 class="mb-3">No Insurance Policies Found</h3>
+                  <p class="text-muted mb-4">
+                    <% if (selectedType || selectedProvider || selectedSearch) { %>
+                      No insurance policies match your current filters. Try adjusting your search criteria.
+                    <% } else { %>
+                      You haven't added any insurance policies yet. Protect your assets today!
+                    <% } %>
+                  </p>
+                  <% if (selectedType || selectedProvider || selectedSearch) { %>
+                    <a href="/insurances" class="btn btn-secondary mr-2">
+                      <i class="fas fa-redo mr-2"></i>Clear Filters
+                    </a>
+                  <% } %>
+                  <a href="/add/insurances" class="btn btn-primary">
+                    <i class="fas fa-plus mr-2"></i>Add Your First Insurance
+                  </a>
+                </div>
+              <% } %>
+            </div>
+
+          </div>
+        </div>
+        <!-- /.container-fluid -->
+
+      </div>
+      <!-- End Main Content -->
+
+      <!-- Footer -->
+      <%- include('../../layout/user/footer.ejs') %>
+      <!-- End Footer -->
+    </div>
+    <!-- End Content Wrapper -->
+  </div>
+  <!-- End Page Wrapper -->
+
+  <!-- Scroll to Top Button-->
+  <a class="scroll-to-top rounded" href="#page-top">
+    <i class="fas fa-angle-up"></i>
+  </a>
+
+  <!-- Bootstrap core JS -->
+  <script src="/vendor/jquery/jquery.min.js"></script>
+  <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Core plugin JavaScript -->
+  <script src="/vendor/jquery-easing/jquery.easing.min.js"></script>
+
+  <!-- DataTables & Buttons -->
+  <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap4.min.js"></script>
+  <script src="https://cdn.datatables.net/buttons/2.4.1/js/dataTables.buttons.min.js"></script>
+  <script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.bootstrap4.min.js"></script>
+  <script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.html5.min.js"></script>
+  <script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.print.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/pdfmake.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/vfs_fonts.js"></script>
+
+  <!-- Custom scripts for all pages-->
+  <script src="/js/sb-admin-2.min.js"></script>
+
+  <!-- SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+ <%if(success_mssg[0]){%>
+    <script>
+        Swal.fire({
+            icon: 'success',
+            title: 'Success',
+            text: "<%= success_mssg %>"
+        });
+    </script>
+    <!-- <h5 class="alert alert-info" style="color: rgb(83, 184, 153); background-color: rgb(51, 103, 87);">
+                <%=success_mssg%>
+            </h5> -->
+    <%}%>
+        <%if(error_mssg[0]){%>
+            <script>
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error',
+                    text: "<%=error_mssg%>"
+                });
+            </script>
+            <!-- <h5 class="alert alert-danger" style="color: black; ">
+                        <%=error_mssg%>
+                    </h5> -->
+            <%}%>
+                <%if(warning_mssg[0]){%>
+                    <script>
+                        Swal.fire({
+                            icon: 'warning',
+                            title: 'Warning',
+                            text: "<%=warning_mssg%>"
+                        });
+                    </script>
+                    <!-- <h5 class="alert alert-danger" style="color: black; ">
+                        <%=warning_mssg%>
+                    </h5> -->
+                    <%}%>
+  <script>
+    $(document).ready(function() {
+      // Initialize DataTable
+      <% if (insurances && insurances.length > 0) { %>
+        var table = $('#insurancesTable').DataTable({
+          dom: 'Bfrtip',
+          buttons: [
+            {
+              extend: 'csv',
+              text: '<i class="fas fa-file-csv mr-1"></i> CSV',
+              className: 'btn btn-success btn-sm',
+              title: 'My Insurance Portfolio',
+              exportOptions: {
+                columns: [0, 1, 2, 3, 4]
+              },
+              filename: 'insurance-portfolio_' + new Date().toISOString().split('T')[0]
+            },
+            {
+              extend: 'pdf',
+              text: '<i class="fas fa-file-pdf mr-1"></i> PDF',
+              className: 'btn btn-warning btn-sm',
+              title: 'My Insurance Portfolio',
+              exportOptions: {
+                columns: [0, 1, 2, 3, 4]
+              },
+              customize: function(doc) {
+                doc.content[1].table.widths = ['*', '*', '*', '*', '*'];
+                doc.defaultStyle.fontSize = 8;
+                doc.styles.tableHeader.fontSize = 9;
+                doc.styles.title.fontSize = 16;
+              },
+              filename: 'insurance-portfolio_' + new Date().toISOString().split('T')[0]
+            },
+            {
+              extend: 'print',
+              text: '<i class="fas fa-print mr-1"></i> Print',
+              className: 'btn btn-info btn-sm',
+              title: 'My Insurance Portfolio',
+              exportOptions: {
+                columns: [0, 1, 2, 3, 4]
+              },
+              customize: function(win) {
+                $(win.document.body).find('h1').css('text-align', 'center');
+                $(win.document.body).find('table').addClass('compact').css('font-size', '10pt');
+              }
+            }
+          ],
+          pageLength: 10,
+          lengthMenu: [[5, 10, 25, 50, -1], [5, 10, 25, 50, "All"]],
+          language: {
+            search: "Search policies:",
+            lengthMenu: "Show _MENU_ policies per page",
+            info: "Showing _START_ to _END_ of _TOTAL_ policies",
+            infoEmpty: "No policies found",
+            infoFiltered: "(filtered from _MAX_ total policies)",
+            zeroRecords: "No matching policies found"
+          },
+          order: [],
+          columnDefs: [
+            { orderable: true, targets: [0, 1, 2, 3, 4] },
+            { orderable: false, targets: [5] }
+          ],
+          drawCallback: function(settings) {
+            // Re-attach event handlers after DataTable redraw
+            attachDeleteHandlers();
+            attachViewHandlers();
+          }
+        });
+      <% } %>
+
+      // Delete insurance confirmation
+      function attachDeleteHandlers() {
+        $('.delete-insurance').off('click').on('click', function(e) {
+          e.preventDefault();
+          
+          const insuranceId = $(this).data('id');
+          const insuranceName = $(this).data('name');
+          const policyNumber = $(this).data('policy');
+          
+          Swal.fire({
+            title: 'Delete Insurance Policy?',
+            html: `<p>You are about to delete <strong>"${insuranceName}"</strong></p>
+                  <p class="text-muted">Policy: ${policyNumber}</p>
+                  <p class="text-danger"><i class="fas fa-exclamation-triangle mr-1"></i> This action cannot be undone.</p>`,
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#e74a3b',
+            cancelButtonColor: '#6c757d',
+            confirmButtonText: 'Yes, delete it!',
+            cancelButtonText: 'Cancel',
+            reverseButtons: true,
+            width: 500
+          }).then((result) => {
+            if (result.isConfirmed) {
+              // Show loading state
+              const deleteBtn = $(this);
+              const originalHtml = deleteBtn.html();
+              deleteBtn.html('<i class="fas fa-spinner fa-spin"></i>');
+              deleteBtn.prop('disabled', true);
+              
+              // Send delete request
+              fetch(`/delete/insurance/${insuranceId}`, {
+                method: 'DELETE',
+                headers: {
+                  'Content-Type': 'application/json',
+                }
+              })
+              .then(response => {
+                if (!response.ok) {
+                  throw new Error('Network response was not ok');
+                }
+                return response.json();
+              })
+              .then(data => {
+                if (data.success) {
+                  // Show success message
+                  Swal.fire({
+                    title: 'Deleted!',
+                    text: data.message || 'Insurance policy has been deleted successfully.',
+                    icon: 'success',
+                    confirmButtonColor: '#36b9cc',
+                    timer: 2000,
+                    timerProgressBar: true
+                  }).then(() => {
+                    // Reload the page to reflect changes
+                    window.location.reload();
+                  });
+                } else {
+                  throw new Error(data.message || 'Failed to delete insurance policy');
+                }
+              })
+              .catch(error => {
+                // Show error message
+                Swal.fire({
+                  title: 'Error!',
+                  text: error.message || 'Failed to delete insurance policy. Please try again.',
+                  icon: 'error',
+                  confirmButtonColor: '#e74a3b'
+                });
+                
+                // Reset button
+                deleteBtn.html(originalHtml);
+                deleteBtn.prop('disabled', false);
+              });
+            }
+          });
+        });
+      }
+
+      // View insurance details
+      function attachViewHandlers() {
+        $('.view-insurance').off('click').on('click', function(e) {
+          e.preventDefault();
+          const insuranceId = $(this).data('id');
+          
+          // Fetch insurance details
+          fetch(`/api/insurance/${insuranceId}`)
+            .then(response => response.json())
+            .then(data => {
+              if (data.success) {
+                showInsuranceModal(data.insurance);
+              } else {
+                throw new Error(data.message || 'Failed to fetch insurance details');
+              }
+            })
+            .catch(error => {
+              console.error('Error fetching insurance:', error);
+              Swal.fire({
+                title: 'Error!',
+                text: 'Failed to load insurance details. Please try again.',
+                icon: 'error',
+                confirmButtonColor: '#e74a3b'
+              });
+            });
+        });
+      }
+
+      // Show insurance details modal
+      function showInsuranceModal(insurance) {
+        const typeLabels = {
+          life_insurance: 'Life Insurance',
+          home_insurance: 'Home Insurance',
+          health_insurance: 'Health Insurance',
+          car_insurance: 'Car Insurance',
+          travel_insurance: 'Travel Insurance',
+          other: 'Other Insurance'
+        };
+
+        const typeIcons = {
+          life_insurance: 'fa-heartbeat',
+          home_insurance: 'fa-home',
+          health_insurance: 'fa-stethoscope',
+          car_insurance: 'fa-car',
+          travel_insurance: 'fa-plane',
+          other: 'fa-shield-alt'
+        };
+
+        // Calculate status
+        const today = new Date();
+        const startDate = new Date(insurance.startDate);
+        const endDate = new Date(insurance.endDate);
+        let status = '';
+        let statusClass = '';
+        
+        if (today > endDate) {
+          status = 'Expired';
+          statusClass = 'status-expired';
+        } else if (today >= startDate && today <= endDate) {
+          status = 'Active';
+          statusClass = 'status-active';
+        } else {
+          status = 'Upcoming';
+          statusClass = 'status-upcoming';
+        }
+
+        // Format date
+        const formatDate = (date) => {
+          return new Date(date).toLocaleDateString('en-GB', {
+            weekday: 'long',
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+          });
+        };
+
+        Swal.fire({
+          title: insurance.provider,
+          html: `
+            <div class="text-left">
+              <div class="mb-4">
+                <span class="type-badge badge-${insurance.type}">
+                  <i class="fas ${typeIcons[insurance.type]} mr-1"></i>
+                  ${typeLabels[insurance.type]}
+                </span>
+                <span class="status-badge ${statusClass} ml-2">
+                  ${status}
+                </span>
+              </div>
+              
+              <div class="row mb-4">
+                <div class="col-md-6 mb-3">
+                  <div class="font-weight-bold text-muted">Policy Number</div>
+                  <div class="h5">${insurance.policyNumber}</div>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <div class="font-weight-bold text-muted">Coverage Amount</div>
+                  <div class="h3 text-primary">£${insurance.coverageAmount.toLocaleString('en-GB', { minimumFractionDigits: 0, maximumFractionDigits: 0 })}</div>
+                </div>
+              </div>
+              
+              <div class="row mb-4">
+                <div class="col-md-6 mb-3">
+                  <div class="font-weight-bold text-muted">Monthly Premium</div>
+                  <div class="h4">£${insurance.monthlyPremium.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
+                  <small class="text-muted">per month</small>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <div class="font-weight-bold text-muted">Policy Duration</div>
+                  <div>${formatDate(insurance.startDate)}</div>
+                  <div class="text-muted small">to</div>
+                  <div>${formatDate(insurance.endDate)}</div>
+                </div>
+              </div>
+              
+              ${insurance.beneficiary ? `
+                <div class="mb-3">
+                  <div class="font-weight-bold text-muted">Beneficiary</div>
+                  <div class="p-2 bg-light rounded">${insurance.beneficiary}</div>
+                </div>
+              ` : ''}
+              
+              ${insurance.propertyAddress ? `
+                <div class="mb-3">
+                  <div class="font-weight-bold text-muted">Property Address</div>
+                  <div class="p-2 bg-light rounded">${insurance.propertyAddress}</div>
+                </div>
+              ` : ''}
+              
+              ${insurance.notes ? `
+                <div class="mb-3">
+                  <div class="font-weight-bold text-muted">Additional Notes</div>
+                  <div class="p-2 bg-light rounded">${insurance.notes}</div>
+                </div>
+              ` : ''}
+              
+              <div class="text-muted small">
+                Added: ${new Date(insurance.createdAt).toLocaleDateString('en-GB')}
+                <br>
+                Last updated: ${new Date(insurance.updatedAt).toLocaleDateString('en-GB')}
+              </div>
+            </div>
+          `,
+          showCloseButton: true,
+          showConfirmButton: false,
+          width: 700,
+          customClass: {
+            popup: 'border-radius-10'
+          }
+        });
+      }
+
+      // Export buttons for DataTable
+      $('#exportCSV').click(function() {
+        if (table) {
+          table.button('.buttons-csv').trigger();
+        }
+      });
+
+      $('#exportPDF').click(function() {
+        if (table) {
+          table.button('.buttons-pdf').trigger();
+        }
+      });
+
+      $('#printTable').click(function() {
+        if (table) {
+          table.button('.buttons-print').trigger();
+        }
+      });
+
+      // Auto-submit filter form on select change
+      $('#typeFilter, #statusFilter, #sortFilter').change(function() {
+        $('#filterForm').submit();
+      });
+
+      // Show flash messages if any
+     
+      // Initial attachment of handlers
+      attachDeleteHandlers();
+      attachViewHandlers();
+    });
+  </script>
+</body>
+</html>

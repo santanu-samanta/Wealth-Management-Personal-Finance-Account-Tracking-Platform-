@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="description" content="Personal Finance Dashboard" />
+    <meta name="author" content="Your Company" />
+
+    <title>Financial Dashboard</title>
+
+    <!-- Custom fonts -->
+    <link href="/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css?family=Nunito:200,300,400,600,700,800,900" rel="stylesheet" />
+
+    <!-- Custom styles -->
+    <link href="/css/sb-admin-2.min.css" rel="stylesheet" />
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        /* Custom Styles */
+        :root {
+            --primary-color: #4e73df;
+            --success-color: #1cc88a;
+            --info-color: #36b9cc;
+            --warning-color: #f6c23e;
+            --danger-color: #e74a3b;
+            --secondary-color: #858796;
+        }
+
+        .card {
+            border-radius: 0.75rem;
+            box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+            transition: transform 0.2s ease-in-out;
+            height: 100%;
+            border: none;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-header {
+            background-color: #fff;
+            border-bottom: 3px solid var(--primary-color);
+            font-weight: 700;
+            color: #4e73df;
+            padding: 1rem 1.5rem;
+        }
+
+        .stat-card {
+            border-left: 4px solid;
+            padding: 1.5rem;
+        }
+
+        .stat-card.primary {
+            border-left-color: var(--primary-color);
+        }
+
+        .stat-card.success {
+            border-left-color: var(--success-color);
+        }
+
+        .stat-card.danger {
+            border-left-color: var(--danger-color);
+        }
+
+        .stat-card.warning {
+            border-left-color: var(--warning-color);
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #858796;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .quick-action-btn {
+            padding: 1rem;
+            border-radius: 10px;
+            transition: all 0.3s;
+            text-align: center;
+            color: #333;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 120px;
+            border: 2px solid #f0f0f0;
+        }
+
+        .quick-action-btn:hover {
+            background-color: #f8f9fc;
+            border-color: var(--primary-color);
+            text-decoration: none;
+            transform: translateY(-2px);
+        }
+
+        .quick-action-btn i {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        .list-item {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #e3e6f0;
+        }
+
+        .list-item:last-child {
+            border-bottom: none;
+        }
+
+        .badge-pill {
+            padding: 0.5em 1em;
+            font-size: 0.75em;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 250px;
+            margin: 20px 0;
+        }
+
+        .progress-thin {
+            height: 8px;
+            border-radius: 4px;
+        }
+
+        .subscription-status {
+            font-size: 0.85rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 50rem;
+        }
+
+        .status-active {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .status-inactive {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        .net-worth-positive {
+            color: var(--success-color);
+        }
+
+        .net-worth-negative {
+            color: var(--danger-color);
+        }
+
+        .renewal-alert {
+            background-color: #fff3cd;
+            border-left: 4px solid var(--warning-color);
+            padding: 0.75rem;
+            margin: 0.5rem 0;
+            border-radius: 0.25rem;
+        }
+    </style>
+</head>
+
+<body id="page-top">
+
+    <!-- Page Wrapper -->
+    <div id="wrapper">
+
+        <!-- Sidebar -->
+        <%- include('../layout/user/sidebar.js') %>
+        <!-- End Sidebar -->
+
+        <!-- Content Wrapper -->
+        <div id="content-wrapper" class="d-flex flex-column" style="background-color: #f8f9fc;">
+
+            <!-- Main Content -->
+            <div id="content">
+
+                <!-- Topbar -->
+                <%- include('../layout/user/navbar.ejs') %>
+                <!-- End Topbar -->
+
+                <!-- Begin Page Content -->
+                <div class="container-fluid py-4">
+
+                    <!-- Page Heading -->
+                    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+                        <h1 class="h3 mb-0 text-gray-800">Dashboard</h1>
+                        <!-- <div class="d-flex align-items-center"> -->
+                            <!-- <span class="mr-3">Welcome, <strong><%= user.firstName %> <%= user.lastName %></strong></span>
+                            <% if(user.subscription && user.subscription.status === 'active') { %>
+                                <span class="subscription-status status-active">
+                                    <i class="fas fa-crown mr-1"></i>Premium User
+                                </span>
+                            <% } else { %>
+                                <span class="subscription-status status-inactive">
+                                    <i class="fas fa-user mr-1"></i>Free User
+                                </span>
+                            <% } %> -->
+                        <!-- </div> -->
+                    </div>
+
+                    <!-- Quick Stats Row -->
+                    <div class="row mb-4">
+                        <!-- Net Worth Card -->
+                        <div class="col-xl-3 col-md-6 mb-4">
+                            <div class="card stat-card primary">
+                                <div class="card-body">
+                                    <div class="row no-gutters align-items-center">
+                                        <div class="col mr-2">
+                                            <div class="stat-label">NET WORTH</div>
+                                            <div class="stat-value <%= netWorth >= 0 ? 'net-worth-positive' : 'net-worth-negative' %>">
+                                                £<%= netWorth.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) %>
+                                            </div>
+                                        </div>
+                                        <div class="col-auto">
+                                            <i class="fas fa-balance-scale fa-2x text-gray-300"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Total Assets Card -->
+                        <div class="col-xl-3 col-md-6 mb-4">
+                            <div class="card stat-card success">
+                                <div class="card-body">
+                                    <div class="row no-gutters align-items-center">
+                                        <div class="col mr-2">
+                                            <div class="stat-label">TOTAL ASSETS</div>
+                                            <div class="stat-value">£<%= totalAssets.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) %></div>
+                                            <div class="text-xs font-weight-bold text-success">
+                                                <%= assetCount %> items
+                                            </div>
+                                        </div>
+                                        <div class="col-auto">
+                                            <i class="fas fa-chart-line fa-2x text-gray-300"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Total Debts Card -->
+                        <div class="col-xl-3 col-md-6 mb-4">
+                            <div class="card stat-card danger">
+                                <div class="card-body">
+                                    <div class="row no-gutters align-items-center">
+                                        <div class="col mr-2">
+                                            <div class="stat-label">TOTAL DEBTS</div>
+                                            <div class="stat-value">£<%= totalDebts.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) %></div>
+                                            <div class="text-xs font-weight-bold text-danger">
+                                                <%= debtCount %> items
+                                            </div>
+                                        </div>
+                                        <div class="col-auto">
+                                            <i class="fas fa-credit-card fa-2x text-gray-300"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Insurance Coverage Card -->
+                        <div class="col-xl-3 col-md-6 mb-4">
+                            <div class="card stat-card warning">
+                                <div class="card-body">
+                                    <div class="row no-gutters align-items-center">
+                                        <div class="col mr-2">
+                                            <div class="stat-label">INSURANCE COVERAGE</div>
+                                            <div class="stat-value">£<%= totalInsurance.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) %></div>
+                                            <div class="text-xs font-weight-bold text-warning">
+                                                <%= insuranceCount %> policies
+                                            </div>
+                                        </div>
+                                        <div class="col-auto">
+                                            <i class="fas fa-shield-alt fa-2x text-gray-300"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Charts Row -->
+                    <div class="row mb-4">
+                        <!-- Asset Distribution Chart -->
+                        <div class="col-xl-6 col-lg-6">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h6 class="m-0 font-weight-bold text-primary">Asset Distribution</h6>
+                                </div>
+                                <div class="card-body">
+                                    <div class="chart-container">
+                                        <canvas id="assetChart"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Debt Distribution Chart -->
+                        <div class="col-xl-6 col-lg-6">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h6 class="m-0 font-weight-bold text-primary">Debt Breakdown</h6>
+                                </div>
+                                <div class="card-body">
+                                    <div class="chart-container">
+                                        <canvas id="debtChart"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity & Quick Actions -->
+                    <div class="row">
+                        <!-- Recent Assets -->
+                        <div class="col-xl-4 col-lg-6 mb-4">
+                            <div class="card">
+                                <div class="card-header d-flex justify-content-between align-items-center">
+                                    <h6 class="m-0 font-weight-bold text-primary">Recent Assets</h6>
+                                    <a href="/assets" class="btn btn-sm btn-primary">View All</a>
+                                </div>
+                                <div class="card-body">
+                                    <% if(assets.length > 0) { %>
+                                        <% assets.forEach(asset => { %>
+                                            <div class="list-item">
+                                                <div class="d-flex justify-content-between align-items-center">
+                                                    <div>
+                                                        <h6 class="mb-1"><%= asset.type %></h6>
+                                                        <small class="text-muted"><%= asset.provider %></small>
+                                                    </div>
+                                                    <div class="text-right">
+                                                        <strong>£<%= asset.value.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) %></strong>
+                                                        <div class="text-xs text-muted">
+                                                            <%= new Date(asset.updatedAt).toLocaleDateString() %>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        <% }) %>
+                                    <% } else { %>
+                                        <p class="text-muted text-center">No assets added yet</p>
+                                        <a href="/assets/add" class="btn btn-primary btn-block">Add Your First Asset</a>
+                                    <% } %>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Recent Debts -->
+                        <div class="col-xl-4 col-lg-6 mb-4">
+                            <div class="card">
+                                <div class="card-header d-flex justify-content-between align-items-center">
+                                    <h6 class="m-0 font-weight-bold text-primary">Recent Debts</h6>
+                                    <a href="/debts" class="btn btn-sm btn-primary">View All</a>
+                                </div>
+                                <div class="card-body">
+                                    <% if(debts.length > 0) { %>
+                                        <% debts.forEach(debt => { %>
+                                            <div class="list-item">
+                                                <div class="d-flex justify-content-between align-items-center">
+                                                    <div>
+                                                        <h6 class="mb-1"><%= debt.name %></h6>
+                                                        <small class="text-muted"><%= debt.provider %></small>
+                                                        <% if(debt.interestRate > 0) { %>
+                                                            <small class="text-danger">
+                                                                <i class="fas fa-percentage"></i> <%= debt.interestRate %>%
+                                                            </small>
+                                                        <% } %>
+                                                    </div>
+                                                    <div class="text-right">
+                                                        <strong>£<%= debt.amount.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) %></strong>
+                                                        <div class="text-xs text-muted">
+                                                            <%= new Date(debt.updatedAt).toLocaleDateString() %>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        <% }) %>
+                                    <% } else { %>
+                                        <p class="text-muted text-center">No debts recorded</p>
+                                        <a href="/debts/add" class="btn btn-primary btn-block">Add Debt</a>
+                                    <% } %>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quick Actions & Insurance Alerts -->
+                        <div class="col-xl-4 col-lg-12 mb-4">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h6 class="m-0 font-weight-bold text-primary">Quick Actions</h6>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-6 mb-3">
+                                            <a href="/assets/add" class="quick-action-btn">
+                                                <i class="fas fa-plus-circle"></i>
+                                                <span>Add Asset</span>
+                                            </a>
+                                        </div>
+                                        <div class="col-6 mb-3">
+                                            <a href="/debts/add" class="quick-action-btn">
+                                                <i class="fas fa-file-invoice-dollar"></i>
+                                                <span>Add Debt</span>
+                                            </a>
+                                        </div>
+                                        <div class="col-6 mb-3">
+                                            <a href="/insurance/add" class="quick-action-btn">
+                                                <i class="fas fa-shield-alt"></i>
+                                                <span>Add Insurance</span>
+                                            </a>
+                                        </div>
+                                        <div class="col-6 mb-3">
+                                            <% if(transitionPlan) { %>
+                                                <a href="/transition-plan" class="quick-action-btn">
+                                                    <i class="fas fa-file-contract"></i>
+                                                    <span>Transition Plan</span>
+                                                </a>
+                                            <% } else { %>
+                                                <a href="/transition-plan/create" class="quick-action-btn">
+                                                    <i class="fas fa-plus-square"></i>
+                                                    <span>Create Plan</span>
+                                                </a>
+                                            <% } %>
+                                        </div>
+                                    </div>
+
+                                    <!-- Insurance Renewal Alerts -->
+                                    <% if(insurance.length > 0) { %>
+                                        <div class="mt-4">
+                                            <h6 class="font-weight-bold text-warning mb-2">
+                                                <i class="fas fa-exclamation-triangle mr-1"></i> Upcoming Renewals
+                                            </h6>
+                                            <% insurance.forEach(ins => { %>
+                                                <div class="renewal-alert">
+                                                    <div class="d-flex justify-content-between">
+                                                        <div>
+                                                            <strong><%= ins.type.replace('_', ' ') %></strong>
+                                                            <div class="text-xs"><%= ins.provider %></div>
+                                                        </div>
+                                                        <div class="text-right">
+                                                            <div class="text-xs">Renews: <%= new Date(ins.endDate).toLocaleDateString() %></div>
+                                                            <div class="text-xs">£<%= ins.monthlyPremium %>/month</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            <% }) %>
+                                        </div>
+                                    <% } %>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Transition Plan & Subscription Status -->
+                    <div class="row">
+                        <!-- Transition Plan Status -->
+                        <div class="col-xl-6 col-lg-6 mb-4">
+                            <div class="card">
+                                <div class="card-header d-flex justify-content-between align-items-center">
+                                    <h6 class="m-0 font-weight-bold text-primary">Transition Plan</h6>
+                                    <% if(transitionPlan) { %>
+                                        <span class="badge badge-<%= transitionPlan.status === 'active' ? 'success' : 'warning' %>">
+                                            <%= transitionPlan.status.toUpperCase() %>
+                                        </span>
+                                    <% } %>
+                                </div>
+                                <div class="card-body">
+                                    <% if(transitionPlan) { %>
+                                        <div class="row">
+                                            <div class="col-6 mb-3">
+                                                <div class="text-center">
+                                                    <div class="stat-value"><%= transitionPlan.executors.length %></div>
+                                                    <div class="stat-label">Executors</div>
+                                                </div>
+                                            </div>
+                                            <div class="col-6 mb-3">
+                                                <div class="text-center">
+                                                    <div class="stat-value"><%= transitionPlan.beneficiaries.length %></div>
+                                                    <div class="stat-label">Beneficiaries</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <p class="text-muted">
+                                            Last updated: <%= new Date(transitionPlan.lastUpdated).toLocaleDateString() %>
+                                        </p>
+                                        <a href="/transition-plan" class="btn btn-primary btn-block">Manage Plan</a>
+                                    <% } else { %>
+                                        <p class="text-muted text-center mb-3">
+                                            No transition plan created yet. Create one to manage your digital legacy.
+                                        </p>
+                                        <a href="/transition-plan/create" class="btn btn-primary btn-block">
+                                            <i class="fas fa-plus mr-2"></i>Create Transition Plan
+                                        </a>
+                                    <% } %>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Subscription Status -->
+                        <div class="col-xl-6 col-lg-6 mb-4">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h6 class="m-0 font-weight-bold text-primary">Subscription Status</h6>
+                                </div>
+                                <div class="card-body">
+                                    <% if(user.subscription && subscription) { %>
+                                        <div class="row align-items-center mb-3">
+                                            <div class="col-8">
+                                                <h5><%= subscription.name %></h5>
+                                                <p class="text-muted mb-1"><%= subscription.description %></p>
+                                                <div>
+                                                    <span class="badge badge-<%= user.subscription.status === 'active' ? 'success' : 'danger' %>">
+                                                        <%= user.subscription.status.toUpperCase() %>
+                                                    </span>
+                                                    <% if(user.subscription.expiryDate) { %>
+                                                        <span class="text-xs text-muted ml-2">
+                                                            Expires: <%= new Date(user.subscription.expiryDate).toLocaleDateString() %>
+                                                        </span>
+                                                    <% } %>
+                                                </div>
+                                            </div>
+                                            <div class="col-4 text-right">
+                                                <div class="stat-value">£<%= subscription.price %></div>
+                                                <div class="text-xs text-muted">per <%= subscription.duration %> days</div>
+                                            </div>
+                                        </div>
+                                        <div class="mb-3">
+                                            <h6 class="font-weight-bold">Features:</h6>
+                                            <div class="row">
+                                                <% subscription.features.slice(0, 4).forEach(feature => { %>
+                                                    <div class="col-6 mb-1">
+                                                        <i class="fas fa-check text-success mr-1"></i>
+                                                        <small><%= feature %></small>
+                                                    </div>
+                                                <% }) %>
+                                            </div>
+                                        </div>
+                                        <% if(user.subscription.status === 'active') { %>
+                                            <a href="/subscriptions/manage" class="btn btn-primary btn-block">Manage Subscription</a>
+                                        <% } else { %>
+                                            <a href="/subscriptions/plans" class="btn btn-success btn-block">Upgrade Plan</a>
+                                        <% } %>
+                                    <% } else { %>
+                                        <p class="text-muted text-center mb-3">
+                                            You are currently on the free plan
+                                        </p>
+                                        <a href="/subscriptions/plans" class="btn btn-success btn-block">
+                                            <i class="fas fa-crown mr-2"></i>View Premium Plans
+                                        </a>
+                                    <% } %>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <!-- /.container-fluid -->
+
+            </div>
+            <!-- End Main Content -->
+
+            <!-- Footer -->
+            <%- include('../layout/user/footer.ejs') %>
+            <!-- End Footer -->
+
+        </div>
+        <!-- End Content Wrapper -->
+
+    </div>
+    <!-- End Page Wrapper -->
+
+    <!-- Scroll to Top Button-->
+    <a class="scroll-to-top rounded" href="#page-top">
+        <i class="fas fa-angle-up"></i>
+    </a>
+
+    <!-- Bootstrap & jQuery -->
+    <script src="/vendor/jquery/jquery.min.js"></script>
+    <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="/vendor/jquery-easing/jquery.easing.min.js"></script>
+    <script src="/js/sb-admin-2.min.js"></script>
+
+    <!-- SweetAlert -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- Chart.js Implementation -->
+    <script>
+        // Asset Distribution Chart
+        const assetCtx = document.getElementById('assetChart').getContext('2d');
+        const assetChart = new Chart(assetCtx, {
+            type: 'doughnut',
+            data: {
+                labels: <%= JSON.stringify(chartData.assetLabels) %>,
+                datasets: [{
+                    data: <%= JSON.stringify(chartData.assetValues) %>,
+                    backgroundColor: [
+                        '#4e73df', '#1cc88a', '#36b9cc', 
+                        '#f6c23e', '#e74a3b', '#858796'
+                    ],
+                    hoverBackgroundColor: [
+                        '#2e59d9', '#17a673', '#2c9faf',
+                        '#e0a800', '#d52a1a', '#6c757d'
+                    ],
+                    borderWidth: 2,
+                    borderColor: '#fff'
+                }]
+            },
+            options: {
+                maintainAspectRatio: false,
+                cutout: '70%',
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            padding: 20,
+                            usePointStyle: true
+                        }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                const label = context.label || '';
+                                const value = context.raw || 0;
+                                const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                const percentage = Math.round((value / total) * 100);
+                                return `${label}: £${value.toLocaleString()} (${percentage}%)`;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Debt Distribution Chart
+        const debtCtx = document.getElementById('debtChart').getContext('2d');
+        const debtChart = new Chart(debtCtx, {
+            type: 'bar',
+            data: {
+                labels: <%= JSON.stringify(chartData.debtLabels) %>,
+                datasets: [{
+                    label: 'Amount (£)',
+                    data: <%= JSON.stringify(chartData.debtValues) %>,
+                    backgroundColor: '#e74a3b',
+                    borderColor: '#d52a1a',
+                    borderWidth: 1,
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function(value) {
+                                return '£' + value.toLocaleString();
+                            }
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return `£${context.raw.toLocaleString()}`;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+
+    <!-- Alert Messages -->
+    <% if(success_mssg && success_mssg.length > 0) { %>
+        <script>
+            Swal.fire({
+                icon: 'success',
+                title: 'Success',
+                text: "<%= success_mssg %>",
+                toast: true,
+                position: 'top-end',
+                showConfirmButton: false,
+                timer: 3000
+            });
+        </script>
+    <% } %>
+
+    <% if(error_mssg && error_mssg.length > 0) { %>
+        <script>
+            Swal.fire({
+                icon: 'error',
+                title: 'Error',
+                text: "<%= error_mssg %>",
+                toast: true,
+                position: 'top-end',
+                showConfirmButton: false,
+                timer: 3000
+            });
+        </script>
+    <% } %>
+
+    <% if(warning_mssg && warning_mssg.length > 0) { %>
+        <script>
+            Swal.fire({
+                icon: 'warning',
+                title: 'Warning',
+                text: "<%= warning_mssg %>",
+                toast: true,
+                position: 'top-end',
+                showConfirmButton: false,
+                timer: 3000
+            });
+        </script>
+    <% } %>
+
+</body>
+</html>

@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <meta name="description" content="My Assets" />
+  <meta name="author" content="Your Company" />
+
+  <title>My Assets - Financial Dashboard</title>
+
+  <!-- Custom fonts -->
+  <link href="/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css?family=Nunito:200,300,400,600,700,800,900" rel="stylesheet" />
+
+  <!-- Custom styles -->
+  <link href="/css/sb-admin-2.min.css" rel="stylesheet" />
+
+  <!-- DataTables CSS -->
+  <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap4.min.css" rel="stylesheet" />
+  <link href="https://cdn.datatables.net/buttons/2.4.1/css/buttons.bootstrap4.min.css" rel="stylesheet" />
+
+  <style>
+    /* Custom Styles for Assets Page */
+    .assets-container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .page-header {
+      background: linear-gradient(135deg, #4e73df 0%, #224abe 100%);
+      color: white;
+      padding: 2rem;
+      border-radius: 10px;
+      margin-bottom: 2rem;
+    }
+
+    .page-header h1 {
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .page-header p {
+      opacity: 0.9;
+    }
+
+    .stats-card {
+      border-radius: 10px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .total-value-card {
+      background: linear-gradient(135deg, #1cc88a 0%, #13855c 100%);
+      color: white;
+    }
+
+    .count-card {
+      background: linear-gradient(135deg, #4e73df 0%, #224abe 100%);
+      color: white;
+    }
+
+    .stats-card h3 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .stats-card p {
+      opacity: 0.9;
+      margin-bottom: 0;
+    }
+
+    .filters-card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .filter-label {
+      font-weight: 600;
+      color: #5a5c69;
+      margin-bottom: 0.5rem;
+    }
+
+    .table-container {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      margin-bottom: 2rem;
+    }
+
+    .dataTables_wrapper {
+      padding: 1.5rem;
+    }
+
+    .table th {
+      border-top: none;
+      font-weight: 700;
+      color: #5a5c69;
+      background-color: #f8f9fc;
+    }
+
+    .table td {
+      vertical-align: middle;
+    }
+
+    .type-badge {
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .badge-real_estate { background-color: #e3f2fd; color: #1565c0; }
+    .badge-stocks { background-color: #e8f5e9; color: #2e7d32; }
+    .badge-crypto { background-color: #fff3e0; color: #ef6c00; }
+    .badge-savings { background-color: #f3e5f5; color: #7b1fa2; }
+    .badge-vehicle { background-color: #e0f2f1; color: #00695c; }
+    .badge-jewelry { background-color: #fff8e1; color: #ff8f00; }
+    .badge-other { background-color: #f5f5f5; color: #424242; }
+
+    .value-cell {
+      font-weight: 600;
+      color: #2e59d9;
+    }
+
+    .actions-cell {
+      white-space: nowrap;
+    }
+
+    .btn-action {
+      padding: 0.25rem 0.5rem;
+      font-size: 0.875rem;
+      margin: 0 0.125rem;
+    }
+
+    .btn-view {
+      background-color: #36b9cc;
+      color: white;
+      border: none;
+    }
+
+    .btn-view:hover {
+      background-color: #2c9faf;
+      color: white;
+    }
+
+    .btn-edit {
+      background-color: #4e73df;
+      color: white;
+      border: none;
+    }
+
+    .btn-edit:hover {
+      background-color: #2e59d9;
+      color: white;
+    }
+
+    .btn-delete {
+      background-color: #e74a3b;
+      color: white;
+      border: none;
+    }
+
+    .btn-delete:hover {
+      background-color: #d52a1a;
+      color: white;
+    }
+
+    .no-assets {
+      text-align: center;
+      padding: 4rem 2rem;
+      background: #f8f9fc;
+      border-radius: 10px;
+      border: 2px dashed #e3e6f0;
+    }
+
+    .no-assets i {
+      font-size: 4rem;
+      color: #dddfeb;
+      margin-bottom: 1rem;
+    }
+
+    .export-buttons {
+      margin-bottom: 1rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .page-header {
+        padding: 1.5rem 1rem;
+      }
+      
+      .filters-card .row > div {
+        margin-bottom: 1rem;
+      }
+    }
+  </style>
+</head>
+
+<body id="page-top">
+
+  <!-- Page Wrapper -->
+  <div id="wrapper">
+
+    <!-- Sidebar -->
+    <%- include('../layout/user/sidebar.js') %>
+    <!-- End Sidebar -->
+
+    <!-- Content Wrapper -->
+    <div id="content-wrapper" class="d-flex flex-column">
+
+      <!-- Main Content -->
+      <div id="content" style="background-color: #f8f9fc;">
+
+        <!-- Topbar -->
+        <%- include('../layout/user/navbar.ejs') %>
+        <!-- End Topbar -->
+
+        <!-- Begin Page Content -->
+        <div class="container-fluid py-4">
+          <div class="assets-container">
+            
+            <!-- Page Header -->
+            <div class="page-header d-flex justify-content-between align-items-center">
+              <div>
+                <h1><i class="fas fa-chart-pie mr-2"></i>My Assets Portfolio</h1>
+                <p>Track, filter, and manage all your financial assets</p>
+              </div>
+              <a href="/add-assets" class="btn btn-light">
+                <i class="fas fa-plus mr-2"></i>Add New Asset
+              </a>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="row">
+              <div class="col-md-6">
+                <div class="stats-card total-value-card">
+                  <h3>£<%= totalValue.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) %></h3>
+                  <p>Total Portfolio Value</p>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="stats-card count-card">
+                  <h3><%= assets.length %></h3>
+                  <p>Total Assets</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Filters Card -->
+            <div class="filters-card">
+              <form id="filterForm" method="GET" action="/assets-details">
+                <div class="row">
+                  <div class="col-md-3">
+                    <label class="filter-label">Asset Type</label>
+                    <select class="form-control" name="type" id="typeFilter">
+                      <option value="">All Types</option>
+                      <option value="real_estate" <%= selectedType === 'real_estate' ? 'selected' : '' %>>Real Estate</option>
+                      <option value="stocks" <%= selectedType === 'stocks' ? 'selected' : '' %>>Stocks/Shares</option>
+                      <option value="crypto" <%= selectedType === 'crypto' ? 'selected' : '' %>>Cryptocurrency</option>
+                      <option value="savings" <%= selectedType === 'savings' ? 'selected' : '' %>>Savings/Account</option>
+                      <option value="vehicle" <%= selectedType === 'vehicle' ? 'selected' : '' %>>Vehicle</option>
+                      <option value="jewelry" <%= selectedType === 'jewelry' ? 'selected' : '' %>>Jewelry</option>
+                      <option value="other" <%= selectedType === 'other' ? 'selected' : '' %>>Other</option>
+                    </select>
+                  </div>
+                  <div class="col-md-3">
+                    <label class="filter-label">Provider</label>
+                    <input type="text" class="form-control" name="provider" id="providerFilter" 
+                           placeholder="Search provider..." value="<%= selectedProvider || '' %>">
+                  </div>
+                  <div class="col-md-3">
+                    <label class="filter-label">Min Value (£)</label>
+                    <input type="number" class="form-control" name="minValue" id="minValueFilter" 
+                           placeholder="Minimum value" value="<%= selectedMinValue || '' %>" step="0.01" min="0">
+                  </div>
+                  <div class="col-md-3">
+                    <label class="filter-label">Max Value (£)</label>
+                    <input type="number" class="form-control" name="maxValue" id="maxValueFilter" 
+                           placeholder="Maximum value" value="<%= selectedMaxValue || '' %>" step="0.01" min="0">
+                  </div>
+                </div>
+                <div class="row mt-3">
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      <label class="filter-label">Sort By</label>
+                      <select class="form-control" name="sort" id="sortFilter">
+                        <option value="createdAt_desc" <%= selectedSort === 'createdAt_desc' ? 'selected' : '' %>>Newest First</option>
+                        <option value="createdAt_asc" <%= selectedSort === 'createdAt_asc' ? 'selected' : '' %>>Oldest First</option>
+                        <option value="value_desc" <%= selectedSort === 'value_desc' ? 'selected' : '' %>>Value (High to Low)</option>
+                        <option value="value_asc" <%= selectedSort === 'value_asc' ? 'selected' : '' %>>Value (Low to High)</option>
+                        <option value="provider_asc" <%= selectedSort === 'provider_asc' ? 'selected' : '' %>>Provider (A-Z)</option>
+                        <option value="provider_desc" <%= selectedSort === 'provider_desc' ? 'selected' : '' %>>Provider (Z-A)</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="col-md-6 d-flex align-items-end">
+                    <div class="d-flex w-100">
+                      <button type="submit" class="btn btn-primary mr-2 flex-grow-1">
+                        <i class="fas fa-filter mr-2"></i>Apply Filters
+                      </button>
+                      <a href="/assets-details" class="btn btn-secondary">
+                        <i class="fas fa-redo mr-2"></i>Reset
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </form>
+            </div>
+
+            <!-- Assets Table -->
+            <div class="table-container">
+              <div class="export-buttons">
+                <div class="btn-group">
+                  <button type="button" class="btn btn-success btn-sm" id="exportCSV">
+                    <i class="fas fa-file-csv mr-1"></i>Export CSV
+                  </button>
+                  <button type="button" class="btn btn-warning btn-sm" id="exportPDF">
+                    <i class="fas fa-file-pdf mr-1"></i>Export PDF
+                  </button>
+                  <button type="button" class="btn btn-info btn-sm" id="printTable">
+                    <i class="fas fa-print mr-1"></i>Print
+                  </button>
+                </div>
+              </div>
+
+              <% if (assets && assets.length > 0) { %>
+                <table id="assetsTable" class="table table-hover">
+                  <thead>
+                    <tr>
+                      <th>Asset Name</th>
+                      <th>Type</th>
+                      <th>Value (£)</th>
+                      <th>Description</th>
+                      <th>Added Date</th>
+                      <th>Last Updated</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <% assets.forEach(asset => { 
+                      const typeLabels = {
+                        real_estate: 'Real Estate',
+                        stocks: 'Stocks/Shares',
+                        crypto: 'Cryptocurrency',
+                        savings: 'Savings/Account',
+                        vehicle: 'Vehicle',
+                        jewelry: 'Jewelry',
+                        other: 'Other'
+                      };
+                    %>
+                    <tr>
+                      <td>
+                        <div class="font-weight-bold"><%= asset.provider %></div>
+                        <small class="text-muted">ID: <%= asset._id.toString().substring(0, 8) %>...</small>
+                      </td>
+                      <td>
+                        <span class="type-badge badge-<%= asset.type %>">
+                          <%= typeLabels[asset.type] %>
+                        </span>
+                      </td>
+                      <td class="value-cell">
+                        £<%= asset.value.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) %>
+                      </td>
+                      <td>
+                        <% if (asset.description) { %>
+                          <span title="<%= asset.description %>">
+                            <%= asset.description.length > 50 ? asset.description.substring(0, 50) + '...' : asset.description %>
+                          </span>
+                        <% } else { %>
+                          <span class="text-muted">No description</span>
+                        <% } %>
+                      </td>
+                      <td>
+                        <div><%= new Date(asset.createdAt).toLocaleDateString('en-GB') %></div>
+                        <small class="text-muted"><%= new Date(asset.createdAt).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) %></small>
+                      </td>
+                      <td>
+                        <div><%= new Date(asset.updatedAt).toLocaleDateString('en-GB') %></div>
+                        <small class="text-muted"><%= new Date(asset.updatedAt).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) %></small>
+                      </td>
+                      <td class="actions-cell">
+                        <button class="btn btn-view btn-action view-asset" data-id="<%= asset._id %>">
+                          <i class="fas fa-eye"></i>
+                        </button>
+                        <a href="/edit-asset/<%= asset._id %>" class="btn btn-edit btn-action">
+                          <i class="fas fa-edit"></i>
+                        </a>
+                        <button class="btn btn-delete btn-action delete-asset" 
+                                data-id="<%= asset._id %>" 
+                                data-name="<%= asset.provider %>">
+                          <i class="fas fa-trash"></i>
+                        </button>
+                      </td>
+                    </tr>
+                    <% }); %>
+                  </tbody>
+                  <tfoot>
+                    <tr>
+                      <th colspan="2" class="text-right">Total:</th>
+                      <th class="value-cell">£<%= totalValue.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) %></th>
+                      <th colspan="4"></th>
+                    </tr>
+                  </tfoot>
+                </table>
+              <% } else { %>
+                <div class="no-assets">
+                  <i class="fas fa-chart-pie"></i>
+                  <h3 class="mb-3">No Assets Found</h3>
+                  <p class="text-muted mb-4">
+                    <% if (selectedType || selectedProvider || selectedMinValue || selectedMaxValue) { %>
+                      No assets match your current filters. Try adjusting your search criteria.
+                    <% } else { %>
+                      You haven't added any assets yet. Start building your portfolio!
+                    <% } %>
+                  </p>
+                  <% if (selectedType || selectedProvider || selectedMinValue || selectedMaxValue) { %>
+                    <a href="/assets-details" class="btn btn-secondary mr-2">
+                      <i class="fas fa-redo mr-2"></i>Clear Filters
+                    </a>
+                  <% } %>
+                  <a href="/add-assets" class="btn btn-primary">
+                    <i class="fas fa-plus mr-2"></i>Add Your First Asset
+                  </a>
+                </div>
+              <% } %>
+            </div>
+
+          </div>
+        </div>
+        <!-- /.container-fluid -->
+
+      </div>
+      <!-- End Main Content -->
+
+      <!-- Footer -->
+      <%- include('../layout/user/footer.ejs') %>
+      <!-- End Footer -->
+    </div>
+    <!-- End Content Wrapper -->
+  </div>
+  <!-- End Page Wrapper -->
+
+  <!-- Scroll to Top Button-->
+  <a class="scroll-to-top rounded" href="#page-top">
+    <i class="fas fa-angle-up"></i>
+  </a>
+
+  <!-- Bootstrap core JS -->
+  <script src="/vendor/jquery/jquery.min.js"></script>
+  <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Core plugin JavaScript -->
+  <script src="/vendor/jquery-easing/jquery.easing.min.js"></script>
+
+  <!-- DataTables & Buttons -->
+  <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap4.min.js"></script>
+  <script src="https://cdn.datatables.net/buttons/2.4.1/js/dataTables.buttons.min.js"></script>
+  <script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.bootstrap4.min.js"></script>
+  <script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.html5.min.js"></script>
+  <script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.print.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/pdfmake.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/vfs_fonts.js"></script>
+
+  <!-- Custom scripts for all pages-->
+  <script src="/js/sb-admin-2.min.js"></script>
+
+  <!-- SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <script>
+    $(document).ready(function() {
+      // Initialize DataTable
+      <% if (assets && assets.length > 0) { %>
+        var table = $('#assetsTable').DataTable({
+          dom: 'Bfrtip',
+          buttons: [
+            {
+              extend: 'csv',
+              text: '<i class="fas fa-file-csv mr-1"></i> CSV',
+              className: 'btn btn-success btn-sm',
+              title: 'My Assets Portfolio',
+              exportOptions: {
+                columns: [0, 1, 2, 3, 4, 5]
+              }
+            },
+            {
+              extend: 'pdf',
+              text: '<i class="fas fa-file-pdf mr-1"></i> PDF',
+              className: 'btn btn-warning btn-sm',
+              title: 'My Assets Portfolio',
+              exportOptions: {
+                columns: [0, 1, 2, 3, 4, 5]
+              },
+              customize: function(doc) {
+                doc.content[1].table.widths = ['*', '*', '*', '*', '*', '*'];
+              }
+            },
+            {
+              extend: 'print',
+              text: '<i class="fas fa-print mr-1"></i> Print',
+              className: 'btn btn-info btn-sm',
+              title: 'My Assets Portfolio',
+              exportOptions: {
+                columns: [0, 1, 2, 3, 4, 5]
+              }
+            }
+          ],
+          pageLength: 10,
+          lengthMenu: [[5, 10, 25, 50, -1], [5, 10, 25, 50, "All"]],
+          language: {
+            search: "Search assets:",
+            lengthMenu: "Show _MENU_ assets per page",
+            info: "Showing _START_ to _END_ of _TOTAL_ assets",
+            infoEmpty: "No assets found",
+            infoFiltered: "(filtered from _MAX_ total assets)",
+            zeroRecords: "No matching assets found"
+          },
+          order: [],
+          columnDefs: [
+            { orderable: true, targets: [0, 1, 2, 4, 5] },
+            { orderable: false, targets: [3, 6] }
+          ],
+          drawCallback: function(settings) {
+            // Re-attach delete event handlers after DataTable redraw
+            attachDeleteHandlers();
+            attachViewHandlers();
+          }
+        });
+      <% } %>
+
+      // Delete asset confirmation
+      function attachDeleteHandlers() {
+        $('.delete-asset').off('click').on('click', function(e) {
+          e.preventDefault();
+          
+          const assetId = $(this).data('id');
+          const assetName = $(this).data('name');
+          
+          Swal.fire({
+            title: 'Delete Asset?',
+            html: `<p>You are about to delete <strong>"${assetName}"</strong>.</p><p class="text-danger">This action cannot be undone.</p>`,
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#e74a3b',
+            cancelButtonColor: '#6c757d',
+            confirmButtonText: 'Yes, delete it!',
+            cancelButtonText: 'Cancel',
+            reverseButtons: true,
+            width: 500
+          }).then((result) => {
+            if (result.isConfirmed) {
+              // Show loading state
+              const deleteBtn = $(this);
+              const originalHtml = deleteBtn.html();
+              deleteBtn.html('<i class="fas fa-spinner fa-spin"></i>');
+              deleteBtn.prop('disabled', true);
+              
+              // Send delete request
+              fetch(`/delete-asset/${assetId}`, {
+                method: 'DELETE',
+                headers: {
+                  'Content-Type': 'application/json',
+                }
+              })
+              .then(response => {
+                if (!response.ok) {
+                  throw new Error('Network response was not ok');
+                }
+                return response.json();
+              })
+              .then(data => {
+                if (data.success) {
+                  // Show success message
+                  Swal.fire({
+                    title: 'Deleted!',
+                    text: data.message || 'Asset has been deleted successfully.',
+                    icon: 'success',
+                    confirmButtonColor: '#4e73df',
+                    timer: 2000,
+                    timerProgressBar: true
+                  }).then(() => {
+                    // Reload the page to reflect changes
+                    window.location.reload();
+                  });
+                } else {
+                  throw new Error(data.message || 'Failed to delete asset');
+                }
+              })
+              .catch(error => {
+                // Show error message
+                Swal.fire({
+                  title: 'Error!',
+                  text: error.message || 'Failed to delete asset. Please try again.',
+                  icon: 'error',
+                  confirmButtonColor: '#e74a3b'
+                });
+                
+                // Reset button
+                deleteBtn.html(originalHtml);
+                deleteBtn.prop('disabled', false);
+              });
+            }
+          });
+        });
+      }
+
+      // View asset details
+      function attachViewHandlers() {
+        $('.view-asset').off('click').on('click', function(e) {
+          e.preventDefault();
+          const assetId = $(this).data('id');
+          
+          // Fetch asset details and show in modal
+          fetch(`/api/asset/${assetId}`)
+            .then(response => response.json())
+            .then(data => {
+              if (data.success) {
+                showAssetModal(data.asset);
+              }
+            })
+            .catch(error => {
+              console.error('Error fetching asset:', error);
+            });
+        });
+      }
+
+      // Show asset details modal
+      function showAssetModal(asset) {
+        const typeLabels = {
+          real_estate: 'Real Estate',
+          stocks: 'Stocks/Shares',
+          crypto: 'Cryptocurrency',
+          savings: 'Savings/Account',
+          vehicle: 'Vehicle',
+          jewelry: 'Jewelry',
+          other: 'Other'
+        };
+
+        const typeIcons = {
+          real_estate: 'fa-home',
+          stocks: 'fa-chart-line',
+          crypto: 'fa-coins',
+          savings: 'fa-piggy-bank',
+          vehicle: 'fa-car',
+          jewelry: 'fa-gem',
+          other: 'fa-box'
+        };
+
+        Swal.fire({
+          title: asset.provider,
+          html: `
+            <div class="text-left">
+              <div class="mb-3">
+                <span class="type-badge badge-${asset.type}">
+                  <i class="fas ${typeIcons[asset.type]} mr-1"></i>
+                  ${typeLabels[asset.type]}
+                </span>
+              </div>
+              
+              <div class="row mb-3">
+                <div class="col-6">
+                  <div class="font-weight-bold text-muted">Value</div>
+                  <div class="h4 text-primary">£${asset.value.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
+                </div>
+                <div class="col-6">
+                  <div class="font-weight-bold text-muted">Added</div>
+                  <div>${new Date(asset.createdAt).toLocaleDateString('en-GB')}</div>
+                  <small class="text-muted">${new Date(asset.createdAt).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}</small>
+                </div>
+              </div>
+              
+              ${asset.description ? `
+                <div class="mb-3">
+                  <div class="font-weight-bold text-muted mb-1">Description</div>
+                  <div class="p-2 bg-light rounded">${asset.description}</div>
+                </div>
+              ` : ''}
+              
+              <div class="mb-2">
+                <div class="font-weight-bold text-muted">Asset ID</div>
+                <code>${asset._id}</code>
+              </div>
+              
+              <div class="text-muted small">
+                Last updated: ${new Date(asset.updatedAt).toLocaleDateString('en-GB')}
+              </div>
+            </div>
+          `,
+          showCloseButton: true,
+          showConfirmButton: false,
+          width: 600
+        });
+      }
+
+      // Export buttons for DataTable
+      $('#exportCSV').click(function() {
+        if (table) {
+          table.button('.buttons-csv').trigger();
+        }
+      });
+
+      $('#exportPDF').click(function() {
+        if (table) {
+          table.button('.buttons-pdf').trigger();
+        }
+      });
+
+      $('#printTable').click(function() {
+        if (table) {
+          table.button('.buttons-print').trigger();
+        }
+      });
+
+      // Auto-submit filter form on select change
+      $('#typeFilter, #sortFilter').change(function() {
+        $('#filterForm').submit();
+      });
+
+      // Show flash messages if any
+      <% if (success_mssg && success_mssg.length > 0) { %>
+        Swal.fire({
+          icon: 'success',
+          title: 'Success',
+          text: "<%= success_mssg[0] %>",
+          confirmButtonColor: '#4e73df',
+          timer: 3000,
+          timerProgressBar: true
+        });
+      <% } %>
+      
+      <% if (error_mssg && error_mssg.length > 0) { %>
+        Swal.fire({
+          icon: 'error',
+          title: 'Error',
+          text: "<%= error_mssg[0] %>",
+          confirmButtonColor: '#e74a3b'
+        });
+      <% } %>
+      
+      <% if (warning_mssg && warning_mssg.length > 0) { %>
+        Swal.fire({
+          icon: 'warning',
+          title: 'Warning',
+          text: "<%= warning_mssg[0] %>",
+          confirmButtonColor: '#f6c23e'
+        });
+      <% } %>
+
+      // Initial attachment of handlers
+      attachDeleteHandlers();
+      attachViewHandlers();
+    });
+  </script>
+</body>
+</html>

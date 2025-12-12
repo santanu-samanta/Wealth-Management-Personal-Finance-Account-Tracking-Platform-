@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login - Financial Dashboard</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Arial', sans-serif;
+      padding: 20px;
+    }
+
+    .login-card {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+      overflow: hidden;
+      display: flex;
+      width: 900px;
+      max-width: 90%;
+      min-height: 500px;
+    }
+
+    .left-side {
+      flex: 1;
+      background: linear-gradient(135deg, #4e73df 0%, #224abe 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+      color: white;
+    }
+
+    .logo-container {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .logo {
+      width: 80px;
+      height: 80px;
+      margin-bottom: 20px;
+    }
+
+    .logo-icon {
+      font-size: 80px;
+      color: white;
+      margin-bottom: 20px;
+    }
+
+    .app-name {
+      font-size: 28px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .app-tagline {
+      font-size: 14px;
+      opacity: 0.9;
+      text-align: center;
+    }
+
+    .login-image {
+      width: 250px;
+      height: 250px;
+      border-radius: 50%;
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 20px 0;
+      overflow: hidden;
+      border: 5px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .login-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .right-side {
+      flex: 1;
+      padding: 50px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .login-header {
+      margin-bottom: 30px;
+    }
+
+    .login-title {
+      font-size: 32px;
+      color: #333;
+      margin-bottom: 10px;
+    }
+
+    .login-subtitle {
+      color: #666;
+      font-size: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 25px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: #555;
+      font-weight: 500;
+    }
+
+    .input-group {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-group i {
+      position: absolute;
+      left: 15px;
+      color: #999;
+      font-size: 18px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 15px 15px 15px 45px;
+      border: 2px solid #e1e5ee;
+      border-radius: 8px;
+      font-size: 16px;
+      transition: all 0.3s;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: #4e73df;
+      box-shadow: 0 0 0 3px rgba(78, 115, 223, 0.1);
+    }
+
+    .btn-login {
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(135deg, #4e73df 0%, #224abe 100%);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-top: 10px;
+    }
+
+    .btn-login:hover {
+      background: linear-gradient(135deg, #3b5bbd 0%, #1d3c8c 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(78, 115, 223, 0.3);
+    }
+
+    .btn-login:active {
+      transform: translateY(0);
+    }
+
+    .error-message {
+      background-color: #fee;
+      color: #c33;
+      padding: 12px;
+      border-radius: 6px;
+      margin-bottom: 20px;
+      border-left: 4px solid #c33;
+      display: none;
+    }
+
+    .error-message.show {
+      display: block;
+    }
+
+    .remember-forgot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 15px;
+      font-size: 14px;
+    }
+
+    .remember-me {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #666;
+    }
+
+    .forgot-password {
+      color: #4e73df;
+      text-decoration: none;
+    }
+
+    .forgot-password:hover {
+      text-decoration: underline;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .login-card {
+        flex-direction: column;
+        width: 95%;
+        max-width: 400px;
+      }
+
+      .left-side {
+        padding: 30px;
+        min-height: 300px;
+      }
+
+      .login-image {
+        width: 150px;
+        height: 150px;
+      }
+
+      .right-side {
+        padding: 30px;
+      }
+    }
+
+    /* Animation for error message */
+    @keyframes shake {
+
+      0%,
+      100% {
+        transform: translateX(0);
+      }
+
+      10%,
+      30%,
+      50%,
+      70%,
+      90% {
+        transform: translateX(-5px);
+      }
+
+      20%,
+      40%,
+      60%,
+      80% {
+        transform: translateX(5px);
+      }
+    }
+
+    .shake {
+      animation: shake 0.5s ease-in-out;
+    }
+
+    /* Custom checkbox */
+    .checkbox-container {
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .checkbox-container input {
+      display: none;
+    }
+
+    .checkmark {
+      width: 18px;
+      height: 18px;
+      border: 2px solid #ddd;
+      border-radius: 4px;
+      display: inline-block;
+      position: relative;
+      margin-right: 8px;
+      transition: all 0.3s;
+    }
+
+    .checkbox-container input:checked~.checkmark {
+      background-color: #4e73df;
+      border-color: #4e73df;
+    }
+
+    .checkmark:after {
+      content: "";
+      position: absolute;
+      display: none;
+      left: 5px;
+      top: 2px;
+      width: 5px;
+      height: 10px;
+      border: solid white;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+
+    .checkbox-container input:checked~.checkmark:after {
+      display: block;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="login-card">
+    <!-- Left Side with Image -->
+    <div class="left-side">
+      <div class="logo-container">
+        <div class="logo-icon">
+          <i class="fas fa-chart-line"></i>
+        </div>
+        <div class="app-name">FINANCIAL DASHBOARD</div>
+        <div class="app-tagline">Secure Admin Panel<br>Manage your financial system</div>
+      </div>
+
+      <div class="login-image">
+        <!-- You can replace this with your own image -->
+        <img
+          src="https://images.unsplash.com/photo-1550525811-e5869dd03032?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80"
+          alt="Admin Access">
+      </div>
+
+      <div style="text-align: center; margin-top: 20px;">
+        <h3><i class="fas fa-shield-alt"></i> Secure Access</h3>
+        <p style="font-size: 12px; opacity: 0.8; margin-top: 5px;">
+          Restricted to authorized personnel only
+        </p>
+      </div>
+    </div>
+
+    <!-- Right Side with Login Form -->
+    <div class="right-side">
+
+
+      <div class="login-header">
+        <h1 class="login-title">Admin Login</h1>
+        <p class="login-subtitle">Enter your credentials to access the admin panel</p>
+      </div>
+
+      <form id="adminLoginForm" method="POST" action="/admin/login">
+        <div class="form-group">
+          <label for="email"><i class="fas fa-envelope"></i> Email Address</label>
+          <div class="input-group">
+            <i class="fas fa-user"></i>
+            <input type="email" id="email" name="email" class="form-control" placeholder="admin@example.com" required
+              value="">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="password"><i class="fas fa-lock"></i> Password</label>
+          <div class="input-group">
+            <i class="fas fa-key"></i>
+            <input type="password" id="password" name="password" class="form-control" placeholder="Enter your password"
+              required>
+          </div>
+        </div>
+
+        <div class="remember-forgot">
+          <label class="checkbox-container">
+            <input type="checkbox" name="remember">
+            <span class="checkmark"></span>
+            Remember me
+          </label>
+          <a href="/admin/forgot-password" class="forgot-password">
+            Forgot Password?
+          </a>
+        </div>
+
+        <button type="submit" class="btn-login">
+          <i class="fas fa-sign-in-alt"></i> Login to Dashboard
+        </button>
+      </form>
+
+      <div style="margin-top: 30px; text-align: center; font-size: 12px; color: #888;">
+        <p><i class="fas fa-info-circle"></i> Need help? Contact system administrator</p>
+      </div>
+    </div>
+  </div>
+  <!-- SweetAlert2 -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+ <%if(success_mssg[0]){%>
+    <script>
+        Swal.fire({
+            icon: 'success',
+            title: 'Success',
+            text: "<%= success_mssg %>"
+        });
+    </script>
+    <!-- <h5 class="alert alert-info" style="color: rgb(83, 184, 153); background-color: rgb(51, 103, 87);">
+                <%=success_mssg%>
+            </h5> -->
+    <%}%>
+        <%if(error_mssg[0]){%>
+            <script>
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error',
+                    text: "<%=error_mssg%>"
+                });
+            </script>
+            <!-- <h5 class="alert alert-danger" style="color: black; ">
+                        <%=error_mssg%>
+                    </h5> -->
+            <%}%>
+                <%if(warning_mssg[0]){%>
+                    <script>
+                        Swal.fire({
+                            icon: 'warning',
+                            title: 'Warning',
+                            text: "<%=warning_mssg%>"
+                        });
+                    </script>
+                    <!-- <h5 class="alert alert-danger" style="color: black; ">
+                        <%=warning_mssg%>
+                    </h5> -->
+                    <%}%>
+  <%if(success_mssg[0]){%>
+    <script>
+      Swal.fire({
+        icon: 'success',
+        title: 'Success',
+        text: "<%= success_mssg %>"
+      });
+    </script>
+    <!-- <h5 class="alert alert-info" style="color: rgb(83, 184, 153); background-color: rgb(51, 103, 87);">
+                <%=success_mssg%>
+            </h5> -->
+    <%}%>
+      <%if(error_mssg[0]){%>
+        <script>
+          Swal.fire({
+            icon: 'error',
+            title: 'Error',
+            text: "<%=error_mssg%>"
+          });
+        </script>
+        <!-- <h5 class="alert alert-danger" style="color: black; ">
+                        <%=error_mssg%>
+                    </h5> -->
+        <%}%>
+          <%if(warning_mssg[0]){%>
+            <script>
+              Swal.fire({
+                icon: 'warning',
+                title: 'Warning',
+                text: "<%=warning_mssg%>"
+              });
+            </script>
+            <!-- <h5 class="alert alert-danger" style="color: black; ">
+                        <%=warning_mssg%>
+                    </h5> -->
+            <%}%>
+              <script>
+                // Simple client-side validation
+                document.getElementById('adminLoginForm').addEventListener('submit', function (e) {
+                  const email = document.getElementById('email').value;
+                  const password = document.getElementById('password').value;
+                  const errorMessage = document.getElementById('errorMessage');
+
+                  // Reset error
+                  errorMessage.classList.remove('show');
+
+                  // Basic validation
+                  if (!email || !password) {
+                    e.preventDefault();
+                    errorMessage.innerHTML = '<i class="fas fa-exclamation-circle"></i> Please fill in all fields';
+                    errorMessage.classList.add('show');
+                    errorMessage.classList.add('shake');
+                    setTimeout(() => errorMessage.classList.remove('shake'), 500);
+                    return false;
+                  }
+
+                  // Email format validation
+                  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                  if (!emailRegex.test(email)) {
+                    e.preventDefault();
+                    errorMessage.innerHTML = '<i class="fas fa-exclamation-circle"></i> Please enter a valid email address';
+                    errorMessage.classList.add('show');
+                    errorMessage.classList.add('shake');
+                    setTimeout(() => errorMessage.classList.remove('shake'), 500);
+                    return false;
+                  }
+
+                  // Form will submit normally if validation passes
+                  return true;
+                });
+
+                // Add visual feedback on form focus
+                document.querySelectorAll('.form-control').forEach(input => {
+                  input.addEventListener('focus', function () {
+                    this.parentElement.parentElement.style.transform = 'scale(1.02)';
+                    this.parentElement.parentElement.style.transition = 'transform 0.2s';
+                  });
+
+                  input.addEventListener('blur', function () {
+                    this.parentElement.parentElement.style.transform = 'scale(1)';
+                  });
+                });
+
+                // Password visibility toggle (optional feature)
+                const passwordInput = document.getElementById('password');
+                const keyIcon = document.querySelector('.fa-key');
+
+                keyIcon.addEventListener('click', function () {
+                  const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                  passwordInput.setAttribute('type', type);
+                  this.classList.toggle('fa-eye');
+                  this.classList.toggle('fa-eye-slash');
+                });
+              </script>
+</body>
+
+</html>

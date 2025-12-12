@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="description" content="Debt Management Dashboard" />
+    <title>My Debts - Financial Dashboard</title>
+
+    <!-- Custom fonts -->
+    <link href="/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css?family=Nunito:200,300,400,600,700,800,900" rel="stylesheet" />
+
+    <!-- Custom styles -->
+    <link href="/css/sb-admin-2.min.css" rel="stylesheet" />
+
+    <!-- DataTables CSS -->
+    <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap4.min.css" rel="stylesheet" />
+    <link href="https://cdn.datatables.net/buttons/2.4.1/css/buttons.bootstrap4.min.css" rel="stylesheet" />
+    <link href="https://cdn.datatables.net/responsive/2.2.9/css/responsive.bootstrap4.min.css" rel="stylesheet" />
+
+    <!-- Date Range Picker -->
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.css" />
+
+    <style>
+        :root {
+            --mortgage-color: #4e73df;
+            --credit-card-color: #f6c23e;
+            --personal-loan-color: #36b9cc;
+            --car-loan-color: #e74a3b;
+            --student-loan-color: #6f42c1;
+            --medical-debt-color: #1cc88a;
+            --other-debt-color: #858796;
+        }
+
+        .debts-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, #4e73df 0%, #224abe 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+
+        .page-header h1 {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            opacity: 0.9;
+        }
+
+        .stats-card {
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .stats-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .total-debt-card {
+            background: linear-gradient(135deg, #e74a3b 0%, #c23b2d 100%);
+            color: white;
+        }
+
+        .count-card {
+            background: linear-gradient(135deg, #4e73df 0%, #224abe 100%);
+            color: white;
+        }
+
+        .interest-card {
+            background: linear-gradient(135deg, #f6c23e 0%, #dda20a 100%);
+            color: white;
+        }
+
+        .stats-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .stats-card p {
+            opacity: 0.9;
+            margin-bottom: 0;
+            font-size: 0.9rem;
+        }
+
+        .stats-card i {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            opacity: 0.8;
+        }
+
+        .filters-card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .filter-label {
+            font-weight: 600;
+            color: #5a5c69;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .table-container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .dataTables_wrapper {
+            padding: 1.5rem;
+        }
+
+        .table th {
+            border-top: none;
+            font-weight: 700;
+            color: #5a5c69;
+            background-color: #f8f9fc;
+            white-space: nowrap;
+        }
+
+        .table td {
+            vertical-align: middle;
+            padding: 0.75rem;
+        }
+
+        .type-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .badge-mortgage {
+            background-color: rgba(78, 115, 223, 0.1);
+            color: #4e73df;
+            border: 1px solid rgba(78, 115, 223, 0.3);
+        }
+
+        .badge-credit_card {
+            background-color: rgba(246, 194, 62, 0.1);
+            color: #d39e00;
+            border: 1px solid rgba(246, 194, 62, 0.3);
+        }
+
+        .badge-personal_loan {
+            background-color: rgba(54, 185, 204, 0.1);
+            color: #17a2b8;
+            border: 1px solid rgba(54, 185, 204, 0.3);
+        }
+
+        .badge-car_loan {
+            background-color: rgba(231, 74, 59, 0.1);
+            color: #e74a3b;
+            border: 1px solid rgba(231, 74, 59, 0.3);
+        }
+
+        .badge-student_loan {
+            background-color: rgba(111, 66, 193, 0.1);
+            color: #6f42c1;
+            border: 1px solid rgba(111, 66, 193, 0.3);
+        }
+
+        .badge-medical {
+            background-color: rgba(28, 200, 138, 0.1);
+            color: #1cc88a;
+            border: 1px solid rgba(28, 200, 138, 0.3);
+        }
+
+        .badge-other {
+            background-color: rgba(133, 135, 150, 0.1);
+            color: #858796;
+            border: 1px solid rgba(133, 135, 150, 0.3);
+        }
+
+        .amount-cell {
+            font-weight: 600;
+        }
+
+        .interest-cell {
+            font-weight: 600;
+            color: #f6c23e;
+        }
+
+        .debt-high {
+            color: #e74a3b;
+            font-weight: 700;
+        }
+
+        .debt-medium {
+            color: #f6c23e;
+            font-weight: 600;
+        }
+
+        .debt-low {
+            color: #1cc88a;
+            font-weight: 600;
+        }
+
+        .actions-cell {
+            white-space: nowrap;
+            min-width: 150px;
+        }
+
+        .btn-action {
+            padding: 0.25rem 0.5rem;
+            font-size: 0.875rem;
+            margin: 0 0.125rem;
+            border-radius: 5px;
+        }
+
+        .btn-view {
+            background-color: #36b9cc;
+            color: white;
+            border: none;
+        }
+
+        .btn-view:hover {
+            background-color: #2c9faf;
+            color: white;
+        }
+
+        .btn-edit {
+            background-color: #4e73df;
+            color: white;
+            border: none;
+        }
+
+        .btn-edit:hover {
+            background-color: #2e59d9;
+            color: white;
+        }
+
+        .btn-delete {
+            background-color: #e74a3b;
+            color: white;
+            border: none;
+        }
+
+        .btn-delete:hover {
+            background-color: #d52a1a;
+            color: white;
+        }
+
+        .btn-payment {
+            background-color: #1cc88a;
+            color: white;
+            border: none;
+        }
+
+        .btn-payment:hover {
+            background-color: #17a673;
+            color: white;
+        }
+
+        .no-debts {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: #f8f9fc;
+            border-radius: 10px;
+            border: 2px dashed #e3e6f0;
+        }
+
+        .no-debts i {
+            font-size: 4rem;
+            color: #dddfeb;
+            margin-bottom: 1rem;
+        }
+
+        .export-buttons {
+            margin-bottom: 1rem;
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .date-range-input {
+            width: 200px;
+        }
+
+        /* Quick Stats */
+        .quick-stats {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+
+        .quick-stat {
+            padding: 0.5rem 1rem;
+            background: #f8f9fc;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid #e3e6f0;
+        }
+
+        .quick-stat:hover {
+            background: #4e73df;
+            color: white;
+            border-color: #4e73df;
+        }
+
+        .quick-stat.active {
+            background: #4e73df;
+            color: white;
+            border-color: #4e73df;
+        }
+
+        /* Progress Bar for Debt Management */
+        .debt-progress {
+            background: #f8f9fc;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .progress-bar-custom {
+            height: 25px;
+            border-radius: 12px;
+            overflow: hidden;
+            background-color: #e3e6f0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4e73df 0%, #224abe 100%);
+            transition: width 0.3s ease;
+            border-radius: 12px;
+        }
+
+        /* Horizontal Scrollbar for Table */
+        .table-responsive-horizontal {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .table-responsive-horizontal table {
+            min-width: 1200px;
+            margin-bottom: 0;
+        }
+
+        /* Custom scrollbar styling */
+        .table-responsive-horizontal::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .table-responsive-horizontal::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 4px;
+        }
+
+        .table-responsive-horizontal::-webkit-scrollbar-thumb {
+            background: #4e73df;
+            border-radius: 4px;
+        }
+
+        .table-responsive-horizontal::-webkit-scrollbar-thumb:hover {
+            background: #2e59d9;
+        }
+
+        /* Scroll indicator for mobile */
+        .scroll-indicator {
+            display: none;
+            text-align: center;
+            color: #6c757d;
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                opacity: 0.6;
+            }
+
+            50% {
+                opacity: 1;
+            }
+
+            100% {
+                opacity: 0.6;
+            }
+        }
+
+        /* Fixed columns for better scrolling */
+        .fixed-column-left {
+            position: sticky;
+            left: 0;
+            z-index: 2;
+            background-color: white;
+            box-shadow: 2px 0 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .fixed-column-right {
+            position: sticky;
+            right: 0;
+            z-index: 2;
+            background-color: white;
+            box-shadow: -2px 0 5px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .page-header {
+                padding: 1.5rem 1rem;
+            }
+
+            .filters-card .row>div {
+                margin-bottom: 1rem;
+            }
+
+            .filter-group {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .date-range-input {
+                width: 100%;
+            }
+
+            .scroll-indicator {
+                display: block;
+            }
+
+            .table-responsive-horizontal {
+                border: 1px solid #e3e6f0;
+                border-radius: 8px;
+            }
+        }
+
+        /* Hover effects */
+        tr:hover {
+            background-color: #f8f9fc !important;
+        }
+
+        /* Loading overlay */
+        .loading-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.8);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .loading-spinner {
+            font-size: 3rem;
+            color: #4e73df;
+        }
+
+        /* Interest rate indicator */
+        .interest-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 5px;
+        }
+
+        .interest-high {
+            background-color: #e74a3b;
+        }
+
+        .interest-medium {
+            background-color: #f6c23e;
+        }
+
+        .interest-low {
+            background-color: #1cc88a;
+        }
+    </style>
+</head>
+
+<body id="page-top">
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+        </div>
+    </div>
+
+    <!-- Page Wrapper -->
+    <div id="wrapper">
+
+        <!-- Sidebar -->
+        <%- include('../../layout/user/sidebar.js') %>
+            <!-- End Sidebar -->
+
+            <!-- Content Wrapper -->
+            <div id="content-wrapper" class="d-flex flex-column">
+
+                <!-- Main Content -->
+                <div id="content" style="background-color: #f8f9fc;">
+
+                    <!-- Topbar -->
+                    <%- include('../../layout/user/navbar.ejs') %>
+                        <!-- End Topbar -->
+
+                        <!-- Begin Page Content -->
+                        <div class="container-fluid py-4">
+                            <div class="debts-container">
+
+                                <!-- Page Header -->
+                                <div class="page-header d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h1><i class="fas fa-money-check-alt mr-2"></i>My Debts Dashboard</h1>
+                                        <p>Track, manage, and pay off all your debts in one place</p>
+                                    </div>
+                                    <a href="/debts/add" class="btn btn-light">
+                                        <i class="fas fa-plus mr-2"></i>Add New Debt
+                                    </a>
+                                </div>
+
+                                <!-- Stats Cards -->
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="stats-card total-debt-card">
+                                            <i class="fas fa-money-bill-wave"></i>
+                                            <h3>£<%= totalDebt.toLocaleString('en-GB', { minimumFractionDigits: 2,
+                                                    maximumFractionDigits: 2 }) %>
+                                            </h3>
+                                            <p>Total Debt Amount</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="stats-card count-card">
+                                            <i class="fas fa-list"></i>
+                                            <h3>
+                                                <%= debts.length %>
+                                            </h3>
+                                            <p>Total Debts</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="stats-card interest-card">
+                                            <i class="fas fa-percentage"></i>
+                                            <% let avgInterest=0; if (debts.length> 0) {
+                                                const totalInterest = debts.reduce((sum, debt) => sum +
+                                                (debt.interestRate || 0), 0);
+                                                avgInterest = totalInterest / debts.length;
+                                                }
+                                                %>
+                                                <h3>
+                                                    <%= avgInterest.toFixed(1) %>%
+                                                </h3>
+                                                <p>Average Interest Rate</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Debt Progress Bar -->
+                                <!-- <% if (debts.length> 0) {
+                                    // Example: Calculate progress based on some criteria (you can customize this)
+                                    const highPriorityDebts = debts.filter(d => d.amount > 10000).length;
+                                    const progressPercent = (highPriorityDebts / debts.length) * 100;
+                                    %> -->
+                                    <!-- <div class="debt-progress">
+                                        <div class="d-flex justify-content-between mb-2">
+                                            <span class="font-weight-bold">High Priority Debts</span>
+                                            <span class="font-weight-bold">
+                                                <%= highPriorityDebts %>/<%= debts.length %> debts
+                                            </span>
+                                        </div>
+                                        <div class="progress-bar-custom mb-3">
+                                            <div class="progress-fill" style="width: <%= progressPercent %>%"></div>
+                                        </div>
+                                        <div class="d-flex justify-content-between text-muted small">
+                                            <span>Low Priority</span>
+                                            <span>High Priority</span>
+                                        </div>
+                                    </div> -->
+                                    <!-- <% } %> -->
+
+                                        <!-- Quick Stats Filter -->
+                                        <div class="quick-stats mb-3">
+                                            <span class="quick-stat active" data-type="">All Debts</span>
+                                            <span class="quick-stat" data-type="mortgage">
+                                                <i class="fas fa-home mr-1"></i>Mortgages
+                                            </span>
+                                            <span class="quick-stat" data-type="credit_card">
+                                                <i class="fas fa-credit-card mr-1"></i>Credit Cards
+                                            </span>
+                                            <span class="quick-stat" data-type="personal_loan">
+                                                <i class="fas fa-hand-holding-usd mr-1"></i>Personal Loans
+                                            </span>
+                                            <span class="quick-stat" data-type="car_loan">
+                                                <i class="fas fa-car mr-1"></i>Car Loans
+                                            </span>
+                                        </div>
+
+                                        <!-- Filters Card -->
+                                        <div class="filters-card">
+                                            <form id="filterForm" method="GET" action="/debts">
+                                                <div class="row">
+                                                    <div class="col-md-3">
+                                                        <label class="filter-label">Debt Type</label>
+                                                        <select class="form-control" name="type" id="typeFilter">
+                                                            <option value="">All Types</option>
+                                                            <option value="mortgage">Mortgage</option>
+                                                            <option value="credit_card">Credit Card</option>
+                                                            <option value="personal_loan">Personal Loan</option>
+                                                            <option value="car_loan">Car Loan</option>
+                                                            <option value="student_loan">Student Loan</option>
+                                                            <option value="medical">Medical Debt</option>
+                                                            <option value="other">Other</option>
+                                                        </select>
+                                                    </div>
+                                                    <div class="col-md-3">
+                                                        <label class="filter-label">Provider/Lender</label>
+                                                        <input type="text" class="form-control" name="provider"
+                                                            id="providerFilter" placeholder="Search provider...">
+                                                    </div>
+                                                    <div class="col-md-3">
+                                                        <label class="filter-label">Interest Rate</label>
+                                                        <select class="form-control" name="interestRange"
+                                                            id="interestFilter">
+                                                            <option value="">All Rates</option>
+                                                            <option value="low">Low (0-5%)</option>
+                                                            <option value="medium">Medium (6-10%)</option>
+                                                            <option value="high">High (11%+)</option>
+                                                        </select>
+                                                    </div>
+                                                    <div class="col-md-3">
+                                                        <label class="filter-label">Date Added</label>
+                                                        <div class="filter-group">
+                                                            <input type="text" class="form-control date-range-input"
+                                                                name="dateRange" id="dateRangeFilter"
+                                                                placeholder="Select date range">
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row mt-3">
+                                                    <div class="col-md-3">
+                                                        <div class="form-group">
+                                                            <label class="filter-label">Min Amount (£)</label>
+                                                            <input type="number" class="form-control" name="minAmount"
+                                                                id="minAmountFilter" placeholder="Min amount"
+                                                                step="0.01" min="0">
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3">
+                                                        <div class="form-group">
+                                                            <label class="filter-label">Max Amount (£)</label>
+                                                            <input type="number" class="form-control" name="maxAmount"
+                                                                id="maxAmountFilter" placeholder="Max amount"
+                                                                step="0.01" min="0">
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3">
+                                                        <div class="form-group">
+                                                            <label class="filter-label">Sort By</label>
+                                                            <select class="form-control" name="sort" id="sortFilter">
+                                                                <option value="createdAt_desc">Newest First</option>
+                                                                <option value="createdAt_asc">Oldest First</option>
+                                                                <option value="amount_desc">Amount (High to Low)
+                                                                </option>
+                                                                <option value="amount_asc">Amount (Low to High)</option>
+                                                                <option value="interestRate_desc">Interest Rate (High to
+                                                                    Low)</option>
+                                                                <option value="interestRate_asc">Interest Rate (Low to
+                                                                    High)</option>
+                                                                <option value="provider_asc">Provider (A-Z)</option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3 d-flex align-items-end">
+                                                        <div class="d-flex w-100">
+                                                            <button type="submit"
+                                                                class="btn btn-primary mr-2 flex-grow-1">
+                                                                <i class="fas fa-filter mr-2"></i>Apply Filters
+                                                            </button>
+                                                            <a href="/debts" class="btn btn-secondary">
+                                                                <i class="fas fa-redo mr-2"></i>Reset
+                                                            </a>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </form>
+                                        </div>
+
+                                        <!-- Debts Table -->
+                                        <div class="table-container">
+                                            <div
+                                                class="export-buttons d-flex justify-content-between align-items-center mb-3">
+                                                <div>
+                                                    <button type="button" class="btn btn-success btn-sm mr-2"
+                                                        id="exportCSV">
+                                                        <i class="fas fa-file-csv mr-1"></i>Export CSV
+                                                    </button>
+                                                    <button type="button" class="btn btn-warning btn-sm mr-2"
+                                                        id="exportPDF">
+                                                        <i class="fas fa-file-pdf mr-1"></i>Export PDF
+                                                    </button>
+                                                    <button type="button" class="btn btn-info btn-sm" id="printTable">
+                                                        <i class="fas fa-print mr-1"></i>Print
+                                                    </button>
+                                                </div>
+                                                <div>
+                                                    <span class="text-muted">
+                                                        Showing <span id="filteredCount">
+                                                            <%= debts.length %>
+                                                        </span> of
+                                                        <span id="totalCount">
+                                                            <%= debts.length %>
+                                                        </span> debts
+                                                    </span>
+                                                </div>
+                                            </div>
+
+                                            <% if (debts && debts.length> 0) { %>
+                                                <div class="table-responsive-horizontal" id="tableScroller">
+                                                    <table id="debtsTable" class="table table-hover">
+                                                        <thead>
+                                                            <tr>
+                                                                <th class="fixed-column-left">Provider</th>
+                                                                <th>Type</th>
+                                                                <th>Account Number</th>
+                                                                <th>Amount (£)</th>
+                                                                <th>Interest Rate</th>
+                                                                <th>Description</th>
+                                                                <th>Added Date</th>
+                                                                <th class="fixed-column-right">Actions</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            <% debts.forEach(debt=> {
+                                                                const typeLabels = {
+                                                                mortgage: 'Mortgage',
+                                                                credit_card: 'Credit Card',
+                                                                personal_loan: 'Personal Loan',
+                                                                car_loan: 'Car Loan',
+                                                                student_loan: 'Student Loan',
+                                                                medical: 'Medical',
+                                                                other: 'Other'
+                                                                };
+
+                                                                const typeIcons = {
+                                                                mortgage: 'fa-home',
+                                                                credit_card: 'fa-credit-card',
+                                                                personal_loan: 'fa-hand-holding-usd',
+                                                                car_loan: 'fa-car',
+                                                                student_loan: 'fa-graduation-cap',
+                                                                medical: 'fa-heartbeat',
+                                                                other: 'fa-file-invoice-dollar'
+                                                                };
+
+                                                                // Determine amount class
+                                                                let amountClass = 'debt-high';
+                                                                if (debt.amount <= 1000) amountClass='debt-low' ; else
+                                                                    if (debt.amount <=10000) amountClass='debt-medium' ;
+                                                                    // Determine interest indicator let
+                                                                    interestClass='interest-medium' ; if
+                                                                    (debt.interestRate <=5) interestClass='interest-low'
+                                                                    ; else if (debt.interestRate>= 11) interestClass =
+                                                                    'interest-high';
+                                                                    %>
+                                                                    <tr>
+                                                                        <td class="fixed-column-left">
+                                                                            <div class="font-weight-bold">
+                                                                                <%= debt.provider %>
+                                                                            </div>
+                                                                            <small class="text-muted">
+                                                                                <%= typeLabels[debt.type] || 'Debt' %>
+                                                                            </small>
+                                                                        </td>
+                                                                        <td>
+                                                                            <span
+                                                                                class="type-badge badge-<%= debt.type || 'other' %>">
+                                                                                <i
+                                                                                    class="fas <%= typeIcons[debt.type] || 'fa-file-invoice-dollar' %>"></i>
+                                                                                <%= typeLabels[debt.type] || 'Other' %>
+                                                                            </span>
+                                                                        </td>
+                                                                        <td>
+                                                                            <div>
+                                                                                <%= debt.accountNumber || 'N/A' %>
+                                                                            </div>
+                                                                        </td>
+                                                                        <td class="amount-cell <%= amountClass %>">
+                                                                            £<%= debt.amount.toLocaleString('en-GB', {
+                                                                                minimumFractionDigits: 2,
+                                                                                maximumFractionDigits: 2 }) %>
+                                                                        </td>
+                                                                        <td class="interest-cell">
+                                                                            <span
+                                                                                class="interest-indicator <%= interestClass %>"></span>
+                                                                            <%= debt.interestRate %>% per year
+                                                                        </td>
+                                                                        <td>
+                                                                            <div>
+                                                                                <%= debt.description || 'No description'
+                                                                                    %>
+                                                                            </div>
+                                                                        </td>
+                                                                        <td>
+                                                                            <div>
+                                                                                <%= new
+                                                                                    Date(debt.createdAt).toLocaleDateString('en-GB')
+                                                                                    %>
+                                                                            </div>
+                                                                            <small class="text-muted">
+                                                                                <%= new
+                                                                                    Date(debt.createdAt).toLocaleTimeString('en-GB',
+                                                                                    { hour: '2-digit' ,
+                                                                                    minute: '2-digit' }) %>
+                                                                            </small>
+                                                                        </td>
+                                                                        <td class="actions-cell fixed-column-right">
+                                                                            <button
+                                                                                class="btn btn-view btn-action view-debt"
+                                                                                data-id="<%= debt._id %>"
+                                                                                title="View Details">
+                                                                                <i class="fas fa-eye"></i>
+                                                                            </button>
+                                                                            <a href="/debts/<%= debt._id %>/edit"
+                                                                                class="btn btn-edit btn-action"
+                                                                                title="Edit">
+                                                                                <i class="fas fa-edit"></i>
+                                                                            </a>
+                                                                            <!-- <button class="btn btn-payment btn-action" 
+                                                            data-id="<%= debt._id %>"
+                                                            data-name="<%= debt.provider %>" 
+                                                            title="Make Payment">
+                                                        <i class="fas fa-money-check"></i>
+                                                    </button> -->
+                                                                            <button
+                                                                                class="btn btn-delete btn-action delete-debt"
+                                                                                data-id="<%= debt._id %>"
+                                                                                data-name="<%= debt.provider %>"
+                                                                                title="Delete">
+                                                                                <i class="fas fa-trash"></i>
+                                                                            </button>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <% }); %>
+                                                        </tbody>
+                                                        <!-- FIXED: Remove or simplify the tfoot to match column count -->
+                                                        <tfoot>
+                                                            <tr>
+                                                                <th class="fixed-column-left text-right">Total:</th>
+                                                                <th></th>
+                                                                <th></th>
+                                                                <th class="amount-cell debt-high">£<%=
+                                                                        totalDebt.toLocaleString('en-GB', {
+                                                                        minimumFractionDigits: 2, maximumFractionDigits:
+                                                                        2 }) %>
+                                                                </th>
+                                                                <th></th>
+                                                                <th></th>
+                                                                <th></th>
+                                                                <th class="fixed-column-right"></th>
+                                                            </tr>
+                                                        </tfoot>
+                                                    </table>
+                                                </div>
+
+                                                <!-- Scroll indicator for mobile -->
+                                                <div class="scroll-indicator">
+                                                    <i class="fas fa-arrows-alt-h mr-2"></i>Scroll horizontally to view
+                                                    all columns
+                                                </div>
+                                                <% } else { %>
+                                                    <div class="no-debts">
+                                                        <i class="fas fa-money-check-alt"></i>
+                                                        <h3 class="mb-3">No Debts Found</h3>
+                                                        <p class="text-muted mb-4">
+                                                            You haven't added any debts yet. Start tracking your
+                                                            liabilities!
+                                                        </p>
+                                                        <a href="/debts/add" class="btn btn-primary">
+                                                            <i class="fas fa-plus mr-2"></i>Add Your First Debt
+                                                        </a>
+                                                    </div>
+                                                    <% } %>
+                                        </div>
+
+                            </div>
+                        </div>
+                        <!-- /.container-fluid -->
+
+                </div>
+                <!-- End Main Content -->
+
+                <!-- Footer -->
+                <%- include('../../layout/user/footer.ejs') %>
+                    <!-- End Footer -->
+            </div>
+            <!-- End Content Wrapper -->
+    </div>
+    <!-- End Page Wrapper -->
+
+    <!-- Scroll to Top Button-->
+    <a class="scroll-to-top rounded" href="#page-top">
+        <i class="fas fa-angle-up"></i>
+    </a>
+
+    <!-- Bootstrap core JS -->
+    <script src="/vendor/jquery/jquery.min.js"></script>
+    <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Core plugin JavaScript -->
+    <script src="/vendor/jquery-easing/jquery.easing.min.js"></script>
+
+    <!-- DataTables & Buttons -->
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap4.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.4.1/js/dataTables.buttons.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.bootstrap4.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.html5.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.print.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/pdfmake.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/vfs_fonts.js"></script>
+
+    <!-- Date Range Picker -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/momentjs/latest/moment.min.js"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.min.js"></script>
+
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- Custom scripts for all pages-->
+    <script src="/js/sb-admin-2.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            // Initialize Date Range Picker
+            $('#dateRangeFilter').daterangepicker({
+                autoUpdateInput: false,
+                locale: {
+                    cancelLabel: 'Clear',
+                    format: 'DD/MM/YYYY'
+                },
+                ranges: {
+                    'Last 30 Days': [moment().subtract(29, 'days'), moment()],
+                    'Last 60 Days': [moment().subtract(59, 'days'), moment()],
+                    'Last 90 Days': [moment().subtract(89, 'days'), moment()],
+                    'This Year': [moment().startOf('year'), moment().endOf('year')],
+                    'Last Year': [moment().subtract(1, 'year').startOf('year'), moment().subtract(1, 'year').endOf('year')]
+                }
+            });
+
+            $('#dateRangeFilter').on('apply.daterangepicker', function (ev, picker) {
+                $(this).val(picker.startDate.format('DD/MM/YYYY') + ' - ' + picker.endDate.format('DD/MM/YYYY'));
+            });
+
+            $('#dateRangeFilter').on('cancel.daterangepicker', function (ev, picker) {
+                $(this).val('');
+            });
+
+            // Quick Stats Filter
+            $('.quick-stat').click(function () {
+                $('.quick-stat').removeClass('active');
+                $(this).addClass('active');
+                const type = $(this).data('type');
+                $('#typeFilter').val(type);
+                $('#filterForm').submit();
+            });
+
+            // Initialize DataTable if there are debts
+            <% if (debts && debts.length > 0) { %>
+                var table = $('#debtsTable').DataTable({
+                dom: 'Bfrtip',
+                buttons: [
+                    {
+                        extend: 'csv',
+                        text: '<i class="fas fa-file-csv mr-1"></i> CSV',
+                        className: 'btn btn-success btn-sm',
+                        title: 'My Debts Export',
+                        exportOptions: {
+                            columns: [0, 1, 2, 3, 4, 5, 6]
+                        }
+                    },
+                    {
+                        extend: 'pdf',
+                        text: '<i class="fas fa-file-pdf mr-1"></i> PDF',
+                        className: 'btn btn-warning btn-sm',
+                        title: 'My Debts Report',
+                        exportOptions: {
+                            columns: [0, 1, 2, 3, 4, 5, 6]
+                        },
+                        customize: function (doc) {
+                            doc.content.push({
+                                text: 'Total Debt Amount: £<%= totalDebt.toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) %>',
+                                bold: true,
+                                margin: [0, 10, 0, 0]
+                            });
+                        }
+                    },
+                    {
+                        extend: 'print',
+                        text: '<i class="fas fa-print mr-1"></i> Print',
+                        className: 'btn btn-info btn-sm',
+                        title: 'My Debts Report',
+                        exportOptions: {
+                            columns: [0, 1, 2, 3, 4, 5, 6]
+                        }
+                    }
+                ],
+                pageLength: 10,
+                lengthMenu: [[5, 10, 25, 50, -1], [5, 10, 25, 50, "All"]],
+                language: {
+                    search: "Search debts:",
+                    lengthMenu: "Show _MENU_ debts per page",
+                    info: "Showing _START_ to _END_ of _TOTAL_ debts",
+                    infoEmpty: "No debts found",
+                    infoFiltered: "(filtered from _MAX_ total debts)",
+                    zeroRecords: "No matching debts found"
+                },
+                order: [],
+                drawCallback: function (settings) {
+                    $('#filteredCount').text(settings.fnRecordsDisplay());
+                    attachEventHandlers();
+                },
+                initComplete: function (settings, json) {
+                    attachEventHandlers();
+                }
+            });
+            <% } else { %>
+                attachEventHandlers();
+            <% } %>
+
+                // Attach event handlers
+                function attachEventHandlers() {
+                    // Delete debt confirmation
+                    $(document).off('click', '.delete-debt').on('click', '.delete-debt', function (e) {
+                        e.preventDefault();
+                        const debtId = $(this).data('id');
+                        const debtName = $(this).data('name');
+
+                        Swal.fire({
+                            title: 'Delete Debt?',
+                            html: '<p>You are about to delete <strong>"' + debtName + '"</strong>.</p><p class="text-danger">This action cannot be undone.</p>',
+                            icon: 'warning',
+                            showCancelButton: true,
+                            confirmButtonColor: '#e74a3b',
+                            cancelButtonColor: '#6c757d',
+                            confirmButtonText: 'Yes, delete it!',
+                            cancelButtonText: 'Cancel',
+                            reverseButtons: true,
+                            width: 500
+                        }).then((result) => {
+                            if (result.isConfirmed) {
+                                $('#loadingOverlay').fadeIn();
+                                fetch('/debts/' + debtId + '/delete', {
+                                    method: 'POST',
+                                    headers: {
+                                        'Content-Type': 'application/json'
+                                    }
+                                })
+                                    .then(response => response.json())
+                                    .then(data => {
+                                        $('#loadingOverlay').fadeOut();
+                                        if (data && data.success) {
+                                            Swal.fire({
+                                                title: 'Deleted!',
+                                                text: 'Debt has been deleted successfully.',
+                                                icon: 'success',
+                                                confirmButtonColor: '#4e73df',
+                                                timer: 2000
+                                            }).then(() => {
+                                                window.location.reload();
+                                            });
+                                        } else {
+                                            Swal.fire({
+                                                title: 'Error!',
+                                                text: data.message || 'Failed to delete debt.',
+                                                icon: 'error',
+                                                confirmButtonColor: '#e74a3b'
+                                            });
+                                        }
+                                    })
+                                    .catch(error => {
+                                        $('#loadingOverlay').fadeOut();
+                                        console.error('Delete error:', error);
+                                        Swal.fire({
+                                            title: 'Error!',
+                                            text: 'Failed to delete debt. Please try again.',
+                                            icon: 'error',
+                                            confirmButtonColor: '#e74a3b'
+                                        });
+                                    });
+                            }
+                        });
+                    });
+
+                    // View debt details - FIXED VERSION
+                    $(document).off('click', '.view-debt').on('click', '.view-debt', function (e) {
+                        e.preventDefault();
+                        const debtId = $(this).data('id');
+
+                        // Get debt data from the table row instead of API call
+                        const row = $(this).closest('tr');
+                        const debtData = {
+                            _id: debtId,
+                            provider: row.find('td:eq(0) .font-weight-bold').text().trim(),
+                            type: row.find('.type-badge').attr('class').match(/badge-(\w+)/)?.[1] || 'other',
+                            accountNumber: row.find('td:eq(2) div').first().text().trim(),
+                            amount: parseFloat(row.find('.amount-cell').text().replace(/[£,]/g, '')),
+                            interestRate: parseFloat(row.find('.interest-cell').text().match(/[\d.]+/)?.[0] || 0),
+                            description: row.find('td:eq(5) div').first().text().trim(),
+                            createdAt: row.find('td:eq(6) div').first().text().trim(),
+                            updatedAt: row.find('td:eq(6) small').text().trim()
+                        };
+
+                        showDebtModal(debtData);
+                    });
+
+                    // Make payment
+                    $(document).off('click', '.btn-payment').on('click', '.btn-payment', function (e) {
+                        e.preventDefault();
+                        const debtId = $(this).data('id');
+                        const debtName = $(this).data('name');
+
+                        Swal.fire({
+                            title: 'Make Payment',
+                            html: '<p>Make a payment for <strong>' + debtName + '</strong></p>' +
+                                '<input type="number" id="paymentAmount" class="swal2-input" placeholder="Amount (£)" min="0.01" step="0.01">' +
+                                '<input type="date" id="paymentDate" class="swal2-input" placeholder="Payment Date" value="' + new Date().toISOString().split('T')[0] + '">',
+                            showCancelButton: true,
+                            confirmButtonText: 'Submit Payment',
+                            cancelButtonText: 'Cancel',
+                            preConfirm: () => {
+                                const amount = $('#paymentAmount').val();
+                                const date = $('#paymentDate').val();
+
+                                if (!amount || amount <= 0) {
+                                    Swal.showValidationMessage('Please enter a valid amount');
+                                    return false;
+                                }
+                                if (!date) {
+                                    Swal.showValidationMessage('Please select a date');
+                                    return false;
+                                }
+
+                                return { amount: parseFloat(amount), date: date };
+                            }
+                        }).then((result) => {
+                            if (result.isConfirmed) {
+                                $('#loadingOverlay').fadeIn();
+                                // Here you would typically send the payment data to your backend
+                                setTimeout(() => {
+                                    $('#loadingOverlay').fadeOut();
+                                    Swal.fire({
+                                        title: 'Success!',
+                                        text: 'Payment of £' + result.value.amount + ' submitted successfully.',
+                                        icon: 'success',
+                                        confirmButtonColor: '#1cc88a'
+                                    });
+                                }, 1000);
+                            }
+                        });
+                    });
+                }
+
+            // Show debt details modal
+            function showDebtModal(debt) {
+                const typeLabels = {
+                    mortgage: 'Mortgage',
+                    credit_card: 'Credit Card',
+                    personal_loan: 'Personal Loan',
+                    car_loan: 'Car Loan',
+                    student_loan: 'Student Loan',
+                    medical: 'Medical',
+                    other: 'Other'
+                };
+
+                const typeIcons = {
+                    mortgage: 'fa-home',
+                    credit_card: 'fa-credit-card',
+                    personal_loan: 'fa-hand-holding-usd',
+                    car_loan: 'fa-car',
+                    student_loan: 'fa-graduation-cap',
+                    medical: 'fa-heartbeat',
+                    other: 'fa-file-invoice-dollar'
+                };
+
+                // Determine amount class
+                let amountClass = 'debt-high';
+                if (debt.amount <= 1000) amountClass = 'debt-low';
+                else if (debt.amount <= 10000) amountClass = 'debt-medium';
+
+                // Determine interest indicator
+                let interestClass = 'interest-medium';
+                if (debt.interestRate <= 5) interestClass = 'interest-low';
+                else if (debt.interestRate >= 11) interestClass = 'interest-high';
+
+                let htmlContent = '<div class="text-left">';
+
+                // Type badge
+                htmlContent += '<div class="mb-3">';
+                htmlContent += '<span class="type-badge badge-' + (debt.type || 'other') + '">';
+                htmlContent += '<i class="fas ' + (typeIcons[debt.type] || 'fa-file-invoice-dollar') + ' mr-1"></i>';
+                htmlContent += typeLabels[debt.type] || 'Other';
+                htmlContent += '</span>';
+                htmlContent += '</div>';
+
+                // Provider and Account
+                htmlContent += '<div class="row mb-3">';
+                htmlContent += '<div class="col-md-6">';
+                htmlContent += '<div class="font-weight-bold text-muted">Provider</div>';
+                htmlContent += '<div class="h6">' + (debt.provider || 'N/A') + '</div>';
+                htmlContent += '</div>';
+                htmlContent += '<div class="col-md-6">';
+                htmlContent += '<div class="font-weight-bold text-muted">Account Number</div>';
+                htmlContent += '<div>' + (debt.accountNumber || 'N/A') + '</div>';
+                htmlContent += '</div>';
+                htmlContent += '</div>';
+
+                // Amount and Interest
+                htmlContent += '<div class="row mb-3">';
+                htmlContent += '<div class="col-md-6">';
+                htmlContent += '<div class="font-weight-bold text-muted">Amount Owed</div>';
+                htmlContent += '<div class="h4 ' + amountClass + '">£' + debt.amount.toLocaleString('en-GB', {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2
+                }) + '</div>';
+                htmlContent += '</div>';
+                htmlContent += '<div class="col-md-6">';
+                htmlContent += '<div class="font-weight-bold text-muted">Interest Rate</div>';
+                htmlContent += '<div class="h4 text-warning">' + (debt.interestRate || 0) + '% per year</div>';
+                htmlContent += '</div>';
+                htmlContent += '</div>';
+
+                // Description
+                if (debt.description && debt.description !== 'No description') {
+                    htmlContent += '<div class="mb-3">';
+                    htmlContent += '<div class="font-weight-bold text-muted mb-1">Description</div>';
+                    htmlContent += '<div class="p-2 bg-light rounded">' + debt.description + '</div>';
+                    htmlContent += '</div>';
+                }
+
+                // Dates
+                htmlContent += '<div class="row text-muted small">';
+                htmlContent += '<div class="col-md-6">';
+                htmlContent += '<div class="font-weight-bold text-muted">Created Date</div>';
+                htmlContent += '<div>' + (debt.createdAt || 'N/A') + '</div>';
+                htmlContent += '</div>';
+                htmlContent += '<div class="col-md-6">';
+                htmlContent += '<div class="font-weight-bold text-muted">Created Time</div>';
+                htmlContent += '<div>' + (debt.updatedAt || 'N/A') + '</div>';
+                htmlContent += '</div>';
+                htmlContent += '</div>';
+
+                htmlContent += '</div>';
+
+                Swal.fire({
+                    title: 'Debt Details',
+                    html: htmlContent,
+                    showCloseButton: true,
+                    showConfirmButton: true,
+                    confirmButtonText: 'Edit',
+                    showDenyButton: true,
+                    denyButtonText: 'Delete',
+                    showCancelButton: true,
+                    cancelButtonText: 'Close',
+                    width: 600
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        window.location.href = '/debts/' + debt._id + '/edit';
+                    } else if (result.isDenied) {
+                        // Trigger delete from modal
+                        $('.delete-debt[data-id="' + debt._id + '"]').click();
+                    }
+                });
+            }
+
+            // Export buttons
+            $('#exportCSV').click(function () {
+                if (typeof table !== 'undefined') {
+                    table.button('.buttons-csv').trigger();
+                }
+            });
+
+            $('#exportPDF').click(function () {
+                if (typeof table !== 'undefined') {
+                    table.button('.buttons-pdf').trigger();
+                }
+            });
+
+            $('#printTable').click(function () {
+                if (typeof table !== 'undefined') {
+                    table.button('.buttons-print').trigger();
+                }
+            });
+
+            // Auto-submit filter form
+            $('#typeFilter, #interestFilter, #sortFilter').change(function () {
+                $('#filterForm').submit();
+            });
+
+            // Show flash messages
+            <% if (success_mssg && success_mssg.length > 0) { %>
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Success',
+                    text: '<%= success_mssg[0] %>',
+                    confirmButtonColor: '#4e73df',
+                    timer: 3000
+                });
+            <% } %>
+            
+            <% if (error_mssg && error_mssg.length > 0) { %>
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error',
+                    text: '<%= error_mssg[0] %>',
+                    confirmButtonColor: '#e74a3b'
+                });
+            <% } %>
+
+                // Initialize horizontal scrolling features
+                function initHorizontalScrolling() {
+                    const scroller = document.getElementById('tableScroller');
+                    if (!scroller) return;
+
+                    // Add shadow effect when scrolling
+                    scroller.addEventListener('scroll', function () {
+                        const maxScrollLeft = this.scrollWidth - this.clientWidth;
+                        const scrollLeft = this.scrollLeft;
+
+                        // Add/remove shadow classes based on scroll position
+                        if (scrollLeft > 0) {
+                            this.classList.add('scrolling-left');
+                        } else {
+                            this.classList.remove('scrolling-left');
+                        }
+
+                        if (scrollLeft < maxScrollLeft) {
+                            this.classList.add('scrolling-right');
+                        } else {
+                            this.classList.remove('scrolling-right');
+                        }
+                    });
+
+                    // Add CSS for shadow effects
+                    const style = document.createElement('style');
+                    style.textContent = `
+                    .table-responsive-horizontal.scrolling-left {
+                        box-shadow: inset 5px 0 10px -5px rgba(0,0,0,0.1);
+                    }
+                    .table-responsive-horizontal.scrolling-right {
+                        box-shadow: inset -5px 0 10px -5px rgba(0,0,0,0.1);
+                    }
+                `;
+                    document.head.appendChild(style);
+                }
+
+            // Call the initialization function
+            initHorizontalScrolling();
+
+            // Auto-hide loading overlay
+            $('#loadingOverlay').fadeOut(500);
+        });
+    </script>
+</body>
+
+</html>

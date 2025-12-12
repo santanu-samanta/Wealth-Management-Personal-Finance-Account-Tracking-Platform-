@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="description" content="Edit Utility" />
+    <meta name="author" content="Your Company" />
+
+    <title>Edit Utility - Financial Dashboard</title>
+
+    <!-- Custom fonts -->
+    <link href="/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css?family=Nunito:200,300,400,600,700,800,900" rel="stylesheet" />
+
+    <!-- Custom styles -->
+    <link href="/css/sb-admin-2.min.css" rel="stylesheet" />
+
+    <!-- Select2 CSS for better dropdowns -->
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <style>
+        /* Custom Styles for Edit Utility Page */
+        .utility-form-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .form-header {
+            background: linear-gradient(135deg, #4e73df 0%, #224abe 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 10px 10px 0 0;
+            margin-bottom: 2rem;
+        }
+
+        .form-header h1 {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-header p {
+            opacity: 0.9;
+        }
+
+        .utility-form-card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #5a5c69;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-control,
+        .form-select {
+            border: 2px solid #e3e6f0;
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #4e73df;
+            box-shadow: 0 0 0 0.2rem rgba(78, 115, 223, 0.25);
+        }
+
+        .required::after {
+            content: " *";
+            color: #e74a3b;
+        }
+
+        .form-text {
+            font-size: 0.875rem;
+            color: #858796;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #4e73df 0%, #224abe 100%);
+            border: none;
+            padding: 0.75rem 2rem;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(78, 115, 223, 0.4);
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        .char-count {
+            text-align: right;
+            font-size: 0.875rem;
+            color: #858796;
+            margin-top: 0.25rem;
+        }
+
+        /* Select2 Customization */
+        .select2-container--default .select2-selection--single {
+            border: 2px solid #e3e6f0 !important;
+            border-radius: 8px !important;
+            height: 46px !important;
+            display: flex !important;
+            align-items: center !important;
+            padding: 0 !important;
+        }
+
+        .select2-container--default .select2-selection--single .select2-selection__rendered {
+            line-height: 1.5 !important;
+            padding-left: 12px !important;
+            padding-right: 30px !important;
+            height: 100% !important;
+            display: flex !important;
+            align-items: center !important;
+        }
+
+        .select2-container--default .select2-selection--single .select2-selection__arrow {
+            height: 46px !important;
+            right: 8px !important;
+            top: 50% !important;
+            transform: translateY(-50%) !important;
+        }
+
+        .select2-container--default.select2-container--focus .select2-selection--single {
+            border-color: #4e73df !important;
+            box-shadow: 0 0 0 0.2rem rgba(78, 115, 223, 0.25) !important;
+            outline: none !important;
+        }
+
+        /* Fix for Select2 dropdown container */
+        .select2-container {
+            width: 100% !important;
+            height: auto !important;
+        }
+
+        .select2-container .select2-selection--single {
+            height: 46px !important;
+            min-height: 46px !important;
+            max-height: 46px !important;
+        }
+
+        /* Fix the dropdown options */
+        .select2-results__option {
+            padding: 8px 12px !important;
+            line-height: 1.5 !important;
+        }
+
+        .select2-dropdown {
+            border: 2px solid #e3e6f0 !important;
+            border-radius: 8px !important;
+            margin-top: 4px !important;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1) !important;
+        }
+
+        /* Smart suggestions section */
+        .smart-suggestions {
+            background: #f8f9fc;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
+            display: none;
+        }
+
+        .smart-suggestions.show {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .suggestion-pill {
+            display: inline-block;
+            background: white;
+            border: 1px solid #e3e6f0;
+            border-radius: 20px;
+            padding: 0.5rem 1rem;
+            margin: 0.25rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.9rem;
+        }
+
+        .suggestion-pill:hover {
+            background: #4e73df;
+            color: white;
+            border-color: #4e73df;
+            transform: translateY(-2px);
+        }
+
+        .suggestions-header {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #5a5c69;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .suggestions-header i {
+            margin-right: 0.5rem;
+        }
+
+        /* Utility specific styles */
+        .cost-input {
+            position: relative;
+        }
+
+        .cost-input .input-group-text {
+            border-right: 0;
+        }
+
+        .cost-input .form-control {
+            border-left: 0;
+            padding-left: 0.5rem;
+        }
+
+        .usage-amount {
+            font-size: 0.8rem;
+            color: #858796;
+            margin-top: 0.25rem;
+        }
+
+        /* Provider badges */
+        .provider-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin: 0.1rem;
+        }
+
+        .energy-badge {
+            background-color: rgba(255, 193, 7, 0.1);
+            color: #d39e00;
+            border: 1px solid rgba(255, 193, 7, 0.3);
+        }
+
+        .water-badge {
+            background-color: rgba(0, 123, 255, 0.1);
+            color: #0069d9;
+            border: 1px solid rgba(0, 123, 255, 0.3);
+        }
+
+        .internet-badge {
+            background-color: rgba(111, 66, 193, 0.1);
+            color: #6f42c1;
+            border: 1px solid rgba(111, 66, 193, 0.3);
+        }
+
+        .gas-badge {
+            background-color: rgba(220, 53, 69, 0.1);
+            color: #dc3545;
+            border: 1px solid rgba(220, 53, 69, 0.3);
+        }
+
+        /* Status toggle */
+        .status-toggle {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .status-option {
+            flex: 1;
+            text-align: center;
+            padding: 0.75rem;
+            border: 2px solid #e3e6f0;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .status-option.active {
+            border-color: #1cc88a;
+            background-color: rgba(28, 200, 138, 0.1);
+            color: #13855c;
+            font-weight: 600;
+        }
+
+        .status-option:hover:not(.active) {
+            border-color: #4e73df;
+        }
+
+        /* Bill period toggle */
+        .bill-period-toggle {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .period-option {
+            flex: 1;
+            text-align: center;
+            padding: 0.5rem;
+            border: 2px solid #e3e6f0;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .period-option.active {
+            border-color: #4e73df;
+            background-color: rgba(78, 115, 223, 0.1);
+            color: #224abe;
+            font-weight: 600;
+        }
+
+        .period-option:hover:not(.active) {
+            border-color: #4e73df;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .form-header {
+                padding: 1.5rem 1rem;
+            }
+            .utility-form-card {
+                padding: 1.5rem;
+            }
+            .status-toggle,
+            .bill-period-toggle {
+                flex-direction: column;
+            }
+        }
+
+        /* Alert for form validation */
+        .error-message {
+            color: #e74a3b;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+            display: none;
+        }
+
+        .form-control.error,
+        .form-select.error {
+            border-color: #e74a3b;
+        }
+
+        .form-control.valid,
+        .form-select.valid {
+            border-color: #1cc88a;
+        }
+
+        /* Usage details section */
+        .usage-details {
+            background: #f8f9fc;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .usage-details h6 {
+            color: #5a5c69;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        /* Current info badge */
+        .current-info {
+            background: #f8f9fc;
+            border-left: 4px solid #4e73df;
+            padding: 0.75rem;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .current-info strong {
+            color: #5a5c69;
+        }
+
+        .utility-id {
+            background: #f8f9fc;
+            padding: 0.5rem;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 0.85rem;
+            color: #6c757d;
+        }
+    </style>
+</head>
+
+<body id="page-top">
+
+    <!-- Page Wrapper -->
+    <div id="wrapper">
+
+        <!-- Sidebar -->
+        <%- include('../../layout/user/sidebar.js') %>
+        <!-- End Sidebar -->
+
+        <!-- Content Wrapper -->
+        <div id="content-wrapper" class="d-flex flex-column">
+
+            <!-- Main Content -->
+            <div id="content" style="background-color: #f8f9fc;">
+
+                <!-- Topbar -->
+                <%- include('../../layout/user/navbar.ejs') %>
+                <!-- End Topbar -->
+
+                <!-- Begin Page Content -->
+                <div class="container-fluid py-4">
+                    <div class="utility-form-container">
+
+                        <!-- Form Header -->
+                        <div class="form-header">
+                            <h1><i class="fas fa-edit mr-2"></i>Edit Utility</h1>
+                            <p>Update the details of your utility bill</p>
+                            <div class="utility-id mt-2">
+                                ID: <%= utility._id.toString() %>
+                            </div>
+                        </div>
+
+                        <!-- Current Information -->
+                        <div class="current-info mb-4">
+                            <i class="fas fa-info-circle mr-2"></i>
+                            <strong>Current Status:</strong> 
+                            <span class="<%= utility.isActive ? 'text-success' : 'text-danger' %>">
+                                <%= utility.isActive ? 'Active' : 'Inactive' %>
+                            </span> | 
+                            <strong>Added:</strong> <%= new Date(utility.addedDate).toLocaleDateString('en-GB') %> | 
+                            <strong>Last Updated:</strong> <%= new Date(utility.updatedAt).toLocaleDateString('en-GB') %>
+                        </div>
+
+                        <!-- Utility Form -->
+                        <div class="utility-form-card">
+                            <form action="/utilities/<%= utility._id %>/edit" method="POST" id="utilityForm" novalidate>
+                                <input type="hidden" name="_method" value="PUT">
+
+                                <!-- Utility Type Selection -->
+                                <div class="mb-4">
+                                    <label class="form-label required">Utility Type</label>
+                                    <select class="form-select" id="type" name="type" required>
+                                        <option value="">Select Utility Type</option>
+                                        <option value="energy" <%= utility.metadata && utility.metadata.get('type') === 'energy' ? 'selected' : '' %>>Energy (Electricity)</option>
+                                        <option value="gas" <%= utility.metadata && utility.metadata.get('type') === 'gas' ? 'selected' : '' %>>Gas</option>
+                                        <option value="water" <%= utility.utilityType === 'water' ? 'selected' : '' %>>Water</option>
+                                        <option value="internet" <%= utility.metadata && utility.metadata.get('type') === 'internet' ? 'selected' : '' %>>Internet/Broadband</option>
+                                        <option value="tv_license" <%= utility.metadata && utility.metadata.get('type') === 'tv_license' ? 'selected' : '' %>>TV License</option>
+                                        <option value="council_tax" <%= utility.metadata && utility.metadata.get('type') === 'council_tax' ? 'selected' : '' %>>Council Tax</option>
+                                        <option value="other" <%= utility.metadata && utility.metadata.get('type') === 'other' ? 'selected' : '' %>>Other Utility</option>
+                                    </select>
+                                    <div class="form-text">Select the type of utility</div>
+                                    <div class="error-message" id="typeError"></div>
+                                </div>
+
+                                <!-- Smart Suggestions Section -->
+                                <div class="smart-suggestions" id="smartSuggestions">
+                                    <div class="suggestions-header">
+                                        <i class="fas fa-lightbulb"></i> Popular Utility Providers
+                                    </div>
+                                    <div id="suggestionsContainer">
+                                        <!-- Suggestions will be dynamically populated here -->
+                                    </div>
+                                </div>
+
+                                <!-- Utility Provider Name -->
+                                <div class="mb-4">
+                                    <label class="form-label required" for="provider">Utility Provider</label>
+                                    <select class="form-control provider-select" id="provider" name="provider" required>
+                                        <option value="">Select or type provider name</option>
+                                    </select>
+                                    <div class="form-text" id="providerHelp">
+                                        Type to search or select from popular providers
+                                    </div>
+                                    <div class="error-message" id="providerError"></div>
+                                </div>
+
+                                <!-- Account Name/Number -->
+                                <div class="mb-4">
+                                    <label class="form-label required" for="accountNumber">Account Number / Name</label>
+                                    <input type="text" class="form-control" id="accountNumber" name="accountNumber"
+                                        placeholder="e.g., Account #12345678, Home Electricity" minlength="2"
+                                        maxlength="50" value="<%= utility.accountNumber %>" required>
+                                    <div class="form-text">Enter your utility account number or a descriptive name</div>
+                                    <div class="error-message" id="accountNumberError"></div>
+                                </div>
+
+                                <!-- Account Holder -->
+                                <div class="mb-4">
+                                    <label class="form-label required" for="accountHolder">Account Holder Name</label>
+                                    <input type="text" class="form-control" id="accountHolder" name="accountHolder"
+                                        placeholder="e.g., John Doe" minlength="2"
+                                        maxlength="50" value="<%= utility.accountHolder %>" required>
+                                    <div class="form-text">Name of the person/entity on the utility account</div>
+                                    <div class="error-message" id="accountHolderError"></div>
+                                </div>
+
+                                <!-- Bill Amount -->
+                                <div class="mb-4">
+                                    <label class="form-label required">Monthly Bill Amount (£)</label>
+                                    <div class="input-group cost-input">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text">£</span>
+                                        </div>
+                                        <input type="number" class="form-control" id="amount" name="amount"
+                                            step="0.01" min="0.01" placeholder="0.00" 
+                                            value="<%= utility.averageMonthlyBill %>" required>
+                                    </div>
+                                    <div class="form-text">Enter your typical monthly bill amount</div>
+                                    <div class="error-message" id="amountError"></div>
+                                </div>
+
+                                <!-- Bill Period Toggle -->
+                                <div class="mb-4">
+                                    <label class="form-label">Billing Period</label>
+                                    <div class="bill-period-toggle">
+                                        <span class="period-option <%= (utility.metadata && utility.metadata.get('billingPeriod') === 'monthly') || !utility.metadata || !utility.metadata.get('billingPeriod') ? 'active' : '' %>" 
+                                              data-period="monthly">Monthly</span>
+                                        <span class="period-option <%= utility.metadata && utility.metadata.get('billingPeriod') === 'quarterly' ? 'active' : '' %>" 
+                                              data-period="quarterly">Quarterly</span>
+                                        <span class="period-option <%= utility.metadata && utility.metadata.get('billingPeriod') === 'annually' ? 'active' : '' %>" 
+                                              data-period="annually">Annually</span>
+                                    </div>
+                                    <input type="hidden" id="billingPeriod" name="billingPeriod" 
+                                           value="<%= utility.metadata && utility.metadata.get('billingPeriod') ? utility.metadata.get('billingPeriod') : 'monthly' %>">
+                                    <div class="form-text">Select how often you receive bills</div>
+                                </div>
+
+                                <!-- Billing Address -->
+                                <div class="mb-4">
+                                    <h6 class="form-label"><i class="fas fa-home mr-2"></i>Billing Address</h6>
+                                    <div class="row">
+                                        <div class="col-md-8 mb-3">
+                                            <label class="form-label">Street Address</label>
+                                            <input type="text" class="form-control" id="street" name="billingAddress[street]"
+                                                   placeholder="123 Main Street" 
+                                                   value="<%= utility.billingAddress && utility.billingAddress.street ? utility.billingAddress.street : '' %>">
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label class="form-label">City</label>
+                                            <input type="text" class="form-control" id="city" name="billingAddress[city]"
+                                                   placeholder="London" 
+                                                   value="<%= utility.billingAddress && utility.billingAddress.city ? utility.billingAddress.city : '' %>">
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-4 mb-3">
+                                            <label class="form-label">Postcode</label>
+                                            <input type="text" class="form-control" id="postcode" name="billingAddress[postcode]"
+                                                   placeholder="SW1A 1AA" 
+                                                   value="<%= utility.billingAddress && utility.billingAddress.postcode ? utility.billingAddress.postcode : '' %>">
+                                        </div>
+                                        <div class="col-md-8 mb-3">
+                                            <label class="form-label">Country</label>
+                                            <select class="form-select" id="country" name="billingAddress[country]">
+                                                <option value="UK" <%= utility.billingAddress && utility.billingAddress.country === 'UK' ? 'selected' : '' %>>United Kingdom</option>
+                                                <option value="Other">Other</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Usage Details -->
+                                <div class="usage-details mb-4">
+                                    <h6><i class="fas fa-chart-line mr-2"></i>Usage Information (Optional)</h6>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label class="form-label">Average Monthly Usage</label>
+                                                <div class="input-group">
+                                                    <input type="number" class="form-control" id="usage" name="usage" 
+                                                           min="0" placeholder="e.g., 300"
+                                                           value="<%= utility.metadata && utility.metadata.get('usage') ? utility.metadata.get('usage') : '' %>">
+                                                    <div class="input-group-append">
+                                                        <span class="input-group-text" id="usageUnit">kWh</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label class="form-label">Last Meter Reading</label>
+                                                <input type="text" class="form-control" id="meterReading" name="meterReading" 
+                                                       placeholder="e.g., 12345"
+                                                       value="<%= utility.metadata && utility.metadata.get('meterReading') ? utility.metadata.get('meterReading') : '' %>">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Payment Information -->
+                                <div class="mb-4">
+                                    <h6 class="form-label"><i class="fas fa-credit-card mr-2"></i>Payment Information</h6>
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label required">Next Payment Date</label>
+                                            <input type="date" class="form-control" id="paymentDate" name="paymentDate"
+                                                   value="<%= utility.metadata && utility.metadata.get('nextPaymentDate') ? utility.metadata.get('nextPaymentDate') : '' %>" required>
+                                            <div class="form-text">When is your next utility payment due?</div>
+                                            <div class="error-message" id="paymentDateError"></div>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">Payment Method</label>
+                                            <select class="form-select" id="paymentMethod" name="paymentMethod">
+                                                <option value="">Select payment method</option>
+                                                <option value="direct_debit" <%= utility.metadata && utility.metadata.get('paymentMethod') === 'direct_debit' ? 'selected' : '' %>>Direct Debit</option>
+                                                <option value="card" <%= utility.metadata && utility.metadata.get('paymentMethod') === 'card' ? 'selected' : '' %>>Credit/Debit Card</option>
+                                                <option value="bank_transfer" <%= utility.metadata && utility.metadata.get('paymentMethod') === 'bank_transfer' ? 'selected' : '' %>>Bank Transfer</option>
+                                                <option value="cash" <%= utility.metadata && utility.metadata.get('paymentMethod') === 'cash' ? 'selected' : '' %>>Cash</option>
+                                                <option value="other" <%= utility.metadata && utility.metadata.get('paymentMethod') === 'other' ? 'selected' : '' %>>Other</option>
+                                            </select>
+                                            <div class="form-text">How do you pay this utility bill?</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Status Toggle -->
+                                <div class="mb-4">
+                                    <label class="form-label">Utility Status</label>
+                                    <div class="status-toggle">
+                                        <span class="status-option <%= utility.isActive ? 'active' : '' %>" 
+                                              data-status="active">Active</span>
+                                        <span class="status-option <%= !utility.isActive ? 'active' : '' %>" 
+                                              data-status="inactive">Inactive</span>
+                                    </div>
+                                    <input type="hidden" id="isActive" name="isActive" value="<%= utility.isActive %>">
+                                    <div class="form-text">Active utilities will be included in your monthly calculations</div>
+                                </div>
+
+                                <!-- Billing Day -->
+                                <div class="mb-4">
+                                    <label class="form-label">Billing Day of Month</label>
+                                    <select class="form-select" id="billingDay" name="billingDay">
+                                        <option value="">Select day</option>
+                                        <% for(let i = 1; i <= 31; i++) { %>
+                                            <option value="<%= i %>" <%= utility.billingDay === i ? 'selected' : '' %>>
+                                                <%= i %><%= i === 1 || i === 21 || i === 31 ? 'st' : i === 2 || i === 22 ? 'nd' : i === 3 || i === 23 ? 'rd' : 'th' %>
+                                            </option>
+                                        <% } %>
+                                    </select>
+                                    <div class="form-text">Select the day of month when bills are typically generated</div>
+                                </div>
+
+                                <!-- Description -->
+                                <div class="mb-4">
+                                    <label class="form-label">Additional Notes (Optional)</label>
+                                    <textarea class="form-control" id="description" name="description" rows="3"
+                                        placeholder="Add any additional details about this utility..."
+                                        maxlength="500"><%= utility.metadata && utility.metadata.get('description') ? utility.metadata.get('description') : '' %></textarea>
+                                    <div class="char-count"><%= (utility.metadata && utility.metadata.get('description') ? utility.metadata.get('description').length : 0) %>/500 characters</div>
+                                    <div class="error-message" id="descriptionError"></div>
+                                </div>
+
+                                <!-- Form Actions -->
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <a href="/utilities" class="btn btn-secondary">
+                                        <i class="fas fa-arrow-left mr-2"></i>Back to Utilities
+                                    </a>
+                                    <div>
+                                        <button type="button" class="btn btn-danger mr-2" id="deleteBtn">
+                                            <i class="fas fa-trash mr-2"></i>Delete
+                                        </button>
+                                        <button type="submit" class="btn btn-submit" id="submitBtn">
+                                            <i class="fas fa-save mr-2"></i>Update Utility
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+
+                    </div>
+                </div>
+                <!-- /.container-fluid -->
+
+            </div>
+            <!-- End Main Content -->
+
+            <!-- Footer -->
+            <%- include('../../layout/user/footer.ejs') %>
+            <!-- End Footer -->
+        </div>
+        <!-- End Content Wrapper -->
+    </div>
+    <!-- End Page Wrapper -->
+
+    <!-- Scroll to Top Button-->
+    <a class="scroll-to-top rounded" href="#page-top">
+        <i class="fas fa-angle-up"></i>
+    </a>
+
+    <!-- Bootstrap core JS -->
+    <script src="/vendor/jquery/jquery.min.js"></script>
+    <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Core plugin JavaScript -->
+    <script src="/vendor/jquery-easing/jquery.easing.min.js"></script>
+
+    <!-- Select2 JS for better dropdowns -->
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+    <!-- Custom scripts for all pages-->
+    <script src="/js/sb-admin-2.min.js"></script>
+
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- Flash Messages -->
+    <% if(success_mssg && success_mssg[0]) { %>
+        <script>
+            Swal.fire({
+                icon: 'success',
+                title: 'Success',
+                text: "<%= success_mssg[0] %>"
+            });
+        </script>
+    <% } %>
+
+    <% if(error_mssg && error_mssg[0]) { %>
+        <script>
+            Swal.fire({
+                icon: 'error',
+                title: 'Error',
+                text: "<%= error_mssg[0] %>"
+            });
+        </script>
+    <% } %>
+
+    <% if(warning_mssg && warning_mssg[0]) { %>
+        <script>
+            Swal.fire({
+                icon: 'warning',
+                title: 'Warning',
+                text: "<%= warning_mssg[0] %>"
+            });
+        </script>
+    <% } %>
+
+    <script>
+        // Utility suggestions database
+        const utilitySuggestions = {
+            energy: [
+                "British Gas Electricity",
+                "EDF Energy",
+                "Octopus Energy",
+                "Scottish Power",
+                "SSE Energy",
+                "Shell Energy",
+                "Bulb Energy",
+                "Ovo Energy",
+                "E.ON Next",
+                "Utility Warehouse",
+                "So Energy",
+                "Outfox the Market"
+            ],
+            gas: [
+                "British Gas",
+                "EDF Energy Gas",
+                "Scottish Power Gas",
+                "Shell Energy Gas",
+                "Bulb Energy Gas",
+                "Ovo Energy Gas",
+                "Utility Warehouse Gas",
+                "So Energy Gas"
+            ],
+            water: [
+                "Thames Water",
+                "Severn Trent Water",
+                "Yorkshire Water",
+                "Scottish Water",
+                "Southern Water",
+                "United Utilities",
+                "Welsh Water (Dŵr Cymru)",
+                "Anglian Water",
+                "South West Water",
+                "Affinity Water",
+                "South East Water",
+                "Portsmouth Water"
+            ],
+            internet: [
+                "BT Broadband",
+                "Virgin Media",
+                "Sky Broadband",
+                "TalkTalk",
+                "Plusnet",
+                "EE Broadband",
+                "Vodafone Broadband",
+                "Hyperoptic",
+                "Now Broadband",
+                "Zen Internet"
+            ],
+            tv_license: [
+                "TV Licensing (BBC)",
+                "Annual TV License"
+            ],
+            council_tax: [
+                "Local Council Tax",
+                "Council Tax Band A",
+                "Council Tax Band B",
+                "Council Tax Band C",
+                "Council Tax Band D",
+                "Council Tax Band E",
+                "Council Tax Band F",
+                "Council Tax Band G",
+                "Council Tax Band H"
+            ],
+            other: [
+                "Mobile Phone Contract",
+                "Landline Phone",
+                "Home Security",
+                "Waste Collection",
+                "Parking Permit",
+                "Service Charge",
+                "Ground Rent"
+            ]
+        };
+
+        // Common utility providers
+        const commonProviders = [
+            "British Gas", "EDF Energy", "Octopus Energy", "Scottish Power", "SSE",
+            "Shell Energy", "Bulb", "Ovo Energy", "E.ON", "Thames Water",
+            "Severn Trent Water", "Yorkshire Water", "Scottish Water", "Southern Water",
+            "BT", "Virgin Media", "Sky", "TalkTalk", "Plusnet", "EE"
+        ];
+
+        // Usage units by utility type
+        const usageUnits = {
+            energy: "kWh",
+            gas: "kWh",
+            water: "m³",
+            internet: "GB",
+            tv_license: "",
+            council_tax: "",
+            other: ""
+        };
+
+        $(document).ready(function () {
+            // Set min date to today for payment date
+            const today = new Date();
+            const formattedDate = today.toISOString().split('T')[0];
+            $('#paymentDate').attr('min', formattedDate);
+
+            // Get current utility data from EJS
+            const currentUtility = {
+                type: '<%= utility.metadata && utility.metadata.get("type") ? utility.metadata.get("type") : (utility.utilityType === "water" ? "water" : "energy") %>',
+                provider: '<%= utility.provider %>',
+                accountNumber: '<%= utility.accountNumber %>',
+                accountHolder: '<%= utility.accountHolder %>',
+                amount: <%= utility.averageMonthlyBill %>,
+                billingPeriod: '<%= utility.metadata && utility.metadata.get("billingPeriod") ? utility.metadata.get("billingPeriod") : "monthly" %>',
+                paymentDate: '<%= utility.metadata && utility.metadata.get("nextPaymentDate") ? utility.metadata.get("nextPaymentDate") : "" %>',
+                paymentMethod: '<%= utility.metadata && utility.metadata.get("paymentMethod") ? utility.metadata.get("paymentMethod") : "" %>',
+                usage: '<%= utility.metadata && utility.metadata.get("usage") ? utility.metadata.get("usage") : "" %>',
+                meterReading: '<%= utility.metadata && utility.metadata.get("meterReading") ? utility.metadata.get("meterReading") : "" %>',
+                description: '<%= utility.metadata && utility.metadata.get("description") ? utility.metadata.get("description") : "" %>',
+                isActive: <%= utility.isActive %>
+            };
+
+            // Initialize Select2 for provider dropdown with current value
+            $('#provider').select2({
+                placeholder: "Select or type provider name",
+                allowClear: false,
+                width: '100%',
+                minimumResultsForSearch: 3,
+                tags: true,
+                dropdownParent: $('#provider').parent(),
+                createTag: function (params) {
+                    var term = $.trim(params.term);
+                    if (term === '') {
+                        return null;
+                    }
+                    return {
+                        id: term,
+                        text: term,
+                        newTag: true
+                    };
+                },
+                templateResult: function (data) {
+                    var $result = $("<span></span>");
+                    $result.text(data.text);
+                    if (data.newTag) {
+                        $result.append(" <span class='badge badge-info'>Custom</span>");
+                    }
+                    return $result;
+                }
+            });
+
+            // Set initial type and populate provider
+            initializeForm(currentUtility.type, currentUtility.provider);
+
+            // Status toggle functionality
+            $('.status-option').click(function () {
+                $('.status-option').removeClass('active');
+                $(this).addClass('active');
+                const status = $(this).data('status');
+                $('#isActive').val(status === 'active');
+            });
+
+            // Bill period toggle functionality
+            $('.period-option').click(function () {
+                $('.period-option').removeClass('active');
+                $(this).addClass('active');
+                const period = $(this).data('period');
+                $('#billingPeriod').val(period);
+
+                // Update amount label based on period
+                let labelText = "Monthly Bill Amount (£)";
+                switch (period) {
+                    case 'quarterly':
+                        labelText = "Quarterly Bill Amount (£)";
+                        break;
+                    case 'annually':
+                        labelText = "Annual Bill Amount (£)";
+                        break;
+                }
+                $('label[for="amount"]').html(labelText + '<span class="required"> *</span>');
+            });
+
+            // When utility type changes
+            $('#type').on('change', function () {
+                const selectedType = $(this).val();
+                initializeForm(selectedType, null);
+            });
+
+            // Character count for description
+            $('#description').on('input', function () {
+                const charCount = $(this).val().length;
+                $('.char-count').text(charCount + '/500 characters');
+            });
+
+            // Delete button handler
+            $('#deleteBtn').click(function() {
+                Swal.fire({
+                    title: 'Delete Utility?',
+                    html: '<p>You are about to delete <strong>"<%= utility.provider %>"</strong>.</p><p class="text-danger">This action cannot be undone.</p>',
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#e74a3b',
+                    cancelButtonColor: '#6c757d',
+                    confirmButtonText: 'Yes, delete it!',
+                    cancelButtonText: 'Cancel',
+                    reverseButtons: true,
+                    width: 500
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        // Redirect to delete endpoint
+                        window.location.href = '/utilities/<%= utility._id %>/delete';
+                    }
+                });
+            });
+
+            // Form validation
+            function validateForm() {
+                let isValid = true;
+
+                // Reset errors
+                $('.error-message').hide();
+                $('.form-control, .form-select').removeClass('error valid');
+
+                // Validate type
+                const type = $('#type').val();
+                if (!type) {
+                    showError('type', 'Utility type is required');
+                    isValid = false;
+                } else {
+                    showValid('type');
+                }
+
+                // Validate provider
+                const provider = $('#provider').val();
+                if (!provider || provider.trim() === '') {
+                    showError('provider', 'Utility provider is required');
+                    isValid = false;
+                } else {
+                    showValid('provider');
+                }
+
+                // Validate account number
+                const accountNumber = $('#accountNumber').val();
+                if (!accountNumber || accountNumber.trim() === '') {
+                    showError('accountNumber', 'Account number/name is required');
+                    isValid = false;
+                } else if (accountNumber.trim().length < 2) {
+                    showError('accountNumber', 'Account name must be at least 2 characters');
+                    isValid = false;
+                } else if (accountNumber.trim().length > 50) {
+                    showError('accountNumber', 'Account name cannot exceed 50 characters');
+                    isValid = false;
+                } else {
+                    showValid('accountNumber');
+                }
+
+                // Validate account holder
+                const accountHolder = $('#accountHolder').val();
+                if (!accountHolder || accountHolder.trim() === '') {
+                    showError('accountHolder', 'Account holder name is required');
+                    isValid = false;
+                } else if (accountHolder.trim().length < 2) {
+                    showError('accountHolder', 'Account holder name must be at least 2 characters');
+                    isValid = false;
+                } else if (accountHolder.trim().length > 50) {
+                    showError('accountHolder', 'Account holder name cannot exceed 50 characters');
+                    isValid = false;
+                } else {
+                    showValid('accountHolder');
+                }
+
+                // Validate amount
+                const amount = parseFloat($('#amount').val());
+                if (!amount || isNaN(amount)) {
+                    showError('amount', 'Bill amount is required');
+                    isValid = false;
+                } else if (amount <= 0) {
+                    showError('amount', 'Bill amount must be a positive number');
+                    isValid = false;
+                } else {
+                    showValid('amount');
+                }
+
+                // Validate payment date
+                const paymentDate = $('#paymentDate').val();
+                if (!paymentDate) {
+                    showError('paymentDate', 'Payment date is required');
+                    isValid = false;
+                } else {
+                    showValid('paymentDate');
+                }
+
+                // Validate description length
+                const description = $('#description').val();
+                if (description.length > 500) {
+                    showError('description', 'Description cannot exceed 500 characters');
+                    isValid = false;
+                }
+
+                // Update submit button state
+                $('#submitBtn').prop('disabled', !isValid);
+
+                return isValid;
+            }
+
+            function showError(fieldId, message) {
+                $('#' + fieldId).addClass('error').removeClass('valid');
+                $('#' + fieldId + 'Error').text(message).show();
+            }
+
+            function showValid(fieldId) {
+                $('#' + fieldId).addClass('valid').removeClass('error');
+                $('#' + fieldId + 'Error').hide();
+            }
+
+            // Real-time validation on input
+            $('input, select').on('input change', validateForm);
+
+            // Form submission
+            $('#utilityForm').on('submit', function (e) {
+                e.preventDefault();
+
+                if (validateForm()) {
+                    const submitBtn = $('#submitBtn');
+                    submitBtn.html('<i class="fas fa-spinner fa-spin mr-2"></i>Updating...');
+                    submitBtn.prop('disabled', true);
+
+                    // Submit the form
+                    this.submit();
+                } else {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Validation Error',
+                        text: 'Please fix the errors in the form before submitting.'
+                    });
+                }
+            });
+
+            // Auto-format amount
+            $('#amount').on('blur', function () {
+                const value = parseFloat($(this).val());
+                if (!isNaN(value)) {
+                    $(this).val(value.toFixed(2));
+                }
+            });
+
+            // Initialize form with current values
+            function initializeForm(type, provider) {
+                const providerField = $('#provider');
+                const suggestionsBox = $('#smartSuggestions');
+                const suggestionsContainer = $('#suggestionsContainer');
+
+                // Clear existing suggestions
+                suggestionsContainer.empty();
+                providerField.select2('destroy');
+
+                // Update usage unit
+                const usageUnit = usageUnits[type] || '';
+                $('#usageUnit').text(usageUnit);
+
+                if (type && utilitySuggestions[type]) {
+                    // Show suggestions box
+                    suggestionsBox.addClass('show');
+
+                    // Update help text based on type
+                    let helpText = 'Type to search or select from popular providers';
+                    switch (type) {
+                        case 'energy':
+                            helpText = 'Select from major energy suppliers in the UK';
+                            break;
+                        case 'water':
+                            helpText = 'Select from regional water companies';
+                            break;
+                        case 'gas':
+                            helpText = 'Select from natural gas suppliers';
+                            break;
+                        case 'internet':
+                            helpText = 'Select from broadband and internet providers';
+                            break;
+                    }
+                    $('#providerHelp').text(helpText);
+
+                    // Populate suggestions pills
+                    utilitySuggestions[type].forEach(suggestion => {
+                        const providerName = suggestion.split(' ')[0];
+                        const pill = $('<span>')
+                            .addClass('suggestion-pill')
+                            .text(providerName)
+                            .click(function () {
+                                providerField.val(providerName).trigger('change');
+                            });
+                        suggestionsContainer.append(pill);
+                    });
+
+                    // Update Select2 options with suggestions
+                    const select2Options = utilitySuggestions[type].map(option => ({
+                        id: option,
+                        text: option
+                    }));
+
+                    // Clear and add new options
+                    providerField.empty();
+                    providerField.append('<option value="">Select or type provider name</option>');
+                    select2Options.forEach(option => {
+                        providerField.append(new Option(option.text, option.id));
+                    });
+
+                    // Also add common providers as options
+                    commonProviders.forEach(providerOpt => {
+                        if (!select2Options.find(opt => opt.text.includes(providerOpt))) {
+                            providerField.append(new Option(providerOpt, providerOpt));
+                        }
+                    });
+
+                } else {
+                    // Hide suggestions if no type selected
+                    suggestionsBox.removeClass('show');
+                    $('#providerHelp').text('Type to search or enter custom provider name');
+
+                    // Clear Select2 options and add common providers
+                    providerField.empty();
+                    providerField.append('<option value="">Select or type provider name</option>');
+                    commonProviders.forEach(providerOpt => {
+                        providerField.append(new Option(providerOpt, providerOpt));
+                    });
+                }
+
+                // Reinitialize Select2
+                providerField.select2({
+                    placeholder: "Select or type provider name",
+                    allowClear: false,
+                    width: '100%',
+                    minimumResultsForSearch: 3,
+                    tags: true,
+                    dropdownParent: $('#provider').parent(),
+                    createTag: function (params) {
+                        var term = $.trim(params.term);
+                        if (term === '') {
+                            return null;
+                        }
+                        return {
+                            id: term,
+                            text: term,
+                            newTag: true
+                        };
+                    },
+                    templateResult: function (data) {
+                        var $result = $("<span></span>");
+                        $result.text(data.text);
+                        if (data.newTag) {
+                            $result.append(" <span class='badge badge-info'>Custom</span>");
+                        }
+                        return $result;
+                    }
+                });
+
+                // Set provider value if provided
+                if (provider) {
+                    // Check if provider exists in options
+                    let found = false;
+                    providerField.find('option').each(function() {
+                        if ($(this).text() === provider || $(this).val() === provider) {
+                            found = true;
+                            providerField.val($(this).val()).trigger('change');
+                            return false;
+                        }
+                    });
+                    
+                    // If not found, add as new option
+                    if (!found && provider.trim() !== '') {
+                        const newOption = new Option(provider, provider, true, true);
+                        providerField.append(newOption).trigger('change');
+                    }
+                }
+
+                // Update account number placeholder based on type
+                updateAccountPlaceholder(type);
+
+                // Trigger form validation
+                validateForm();
+            }
+
+            // Update account number placeholder based on type
+            function updateAccountPlaceholder(type) {
+                let placeholder = "e.g., Account Number or Name";
+                switch (type) {
+                    case 'energy':
+                    case 'gas':
+                        placeholder = "e.g., Account #12345678, Home Electricity";
+                        break;
+                    case 'water':
+                        placeholder = "e.g., Water Account #W12345, Household Water";
+                        break;
+                    case 'internet':
+                        placeholder = "e.g., Broadband Account #B789, Home Internet";
+                        break;
+                    case 'tv_license':
+                        placeholder = "e.g., TV License #TVL123, Annual License";
+                        break;
+                    case 'council_tax':
+                        placeholder = "e.g., Council Tax Ref #CT123, Band D";
+                        break;
+                }
+                $('#accountNumber').attr('placeholder', placeholder);
+            }
+
+            // Initialize form validation
+            validateForm();
+        });
+    </script>
+</body>
+</html>

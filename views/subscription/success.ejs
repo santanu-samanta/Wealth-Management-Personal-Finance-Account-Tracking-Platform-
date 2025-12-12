@@ -1,0 +1,57 @@
+<%- include('../layout/header') %>
+
+<div class="container" style="padding: 3rem 1rem; text-align: center;">
+    <div class="card" style="max-width: 600px; margin: 0 auto; padding: 3rem;">
+        <div style="width: 80px; height: 80px; background: var(--success-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 2rem;">
+            <i class="fas fa-check" style="font-size: 2.5rem; color: white;"></i>
+        </div>
+
+        <h1 style="color: var(--primary-color); margin-bottom: 1rem;">
+            Payment Successful!
+        </h1>
+        
+        <p style="color: var(--text-light); font-size: 1.1rem; margin-bottom: 2rem;">
+            Your subscription to <strong><%= plan.toUpperCase() %> Plan</strong> has been activated successfully.
+        </p>
+        
+        <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem; text-align: left;">
+            <h3 style="margin-bottom: 1rem;">Payment Details</h3>
+            <% if(paymentId) { %>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                <span>Payment ID:</span>
+                <span style="font-family: monospace; color: var(--text-light);"><%= paymentId %></span>
+            </div>
+            <% } %>
+            <% if(orderId) { %>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                <span>Order ID:</span>
+                <span style="font-family: monospace; color: var(--text-light);"><%= orderId %></span>
+            </div>
+            <% } %>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                <span>Activated Date:</span>
+                <span style="font-weight: bold;"><%= date %></span>
+            </div>
+            <div style="display: flex; justify-content: space-between;">
+                <span>Status:</span>
+                <span style="color: var(--success-color); font-weight: bold;">ACTIVE</span>
+            </div>
+        </div>
+
+        <div style="display: flex; gap: 1rem; justify-content: center;">
+            <button onclick="window.location.href='/dashboard'" class="btn">
+                <i class="fas fa-tachometer-alt"></i> Go to Dashboard
+            </button>
+            
+            <button onclick="window.print()" class="btn btn-secondary">
+                <i class="fas fa-print"></i> Print Receipt
+            </button>
+        </div>
+        
+        <p style="margin-top: 2rem; color: var(--text-light); font-size: 0.9rem;">
+            A confirmation email has been sent to your registered email address.
+        </p>
+    </div>
+</div>
+
+<%- include('../layout/footer') %>

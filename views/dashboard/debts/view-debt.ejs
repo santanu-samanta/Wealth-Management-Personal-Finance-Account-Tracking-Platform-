@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= debt.name %> - Debt Details</title>
+    <link href="/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css?family=Nunito:200,300,400,600,700,800,900" rel="stylesheet" />
+    <link href="/css/sb-admin-2.min.css" rel="stylesheet" />
+    
+    <!-- SweetAlert2 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    
+    <style>
+        :root {
+            --mortgage-color: #4e73df;
+            --credit-card-color: #f6c23e;
+            --personal-loan-color: #36b9cc;
+            --car-loan-color: #e74a3b;
+            --student-loan-color: #6f42c1;
+            --medical-debt-color: #1cc88a;
+            --other-debt-color: #858796;
+        }
+        
+        .debt-details-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .page-header {
+            background: linear-gradient(135deg, #4e73df 0%, #224abe 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+        
+        .info-card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .info-card h3 {
+            color: #5a5c69;
+            border-bottom: 2px solid #f8f9fc;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+        
+        .info-label {
+            font-weight: 600;
+            color: #5a5c69;
+            margin-bottom: 0.25rem;
+            font-size: 0.9rem;
+        }
+        
+        .info-value {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .type-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+        
+        .badge-mortgage { 
+            background-color: rgba(78, 115, 223, 0.1); 
+            color: #4e73df; 
+            border: 1px solid rgba(78, 115, 223, 0.3); 
+        }
+        .badge-credit_card { 
+            background-color: rgba(246, 194, 62, 0.1); 
+            color: #d39e00; 
+            border: 1px solid rgba(246, 194, 62, 0.3); 
+        }
+        .badge-personal_loan { 
+            background-color: rgba(54, 185, 204, 0.1); 
+            color: #17a2b8; 
+            border: 1px solid rgba(54, 185, 204, 0.3); 
+        }
+        .badge-car_loan { 
+            background-color: rgba(231, 74, 59, 0.1); 
+            color: #e74a3b; 
+            border: 1px solid rgba(231, 74, 59, 0.3); 
+        }
+        .badge-student_loan { 
+            background-color: rgba(111, 66, 193, 0.1); 
+            color: #6f42c1; 
+            border: 1px solid rgba(111, 66, 193, 0.3); 
+        }
+        .badge-medical { 
+            background-color: rgba(28, 200, 138, 0.1); 
+            color: #1cc88a; 
+            border: 1px solid rgba(28, 200, 138, 0.3); 
+        }
+        .badge-other { 
+            background-color: rgba(133, 135, 150, 0.1); 
+            color: #858796; 
+            border: 1px solid rgba(133, 135, 150, 0.3); 
+        }
+        
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .status-active { background-color: #d4edda; color: #155724; }
+        .status-paid { background-color: #cce5ff; color: #004085; }
+        .status-defaulted { background-color: #f8d7da; color: #721c24; }
+        .status-settled { background-color: #d1ecf1; color: #0c5460; }
+        
+        .amount-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #e74a3b;
+        }
+        
+        .interest-value {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #f6c23e;
+        }
+        
+        .payment-table {
+            font-size: 0.9rem;
+        }
+        
+        .payment-table th {
+            background-color: #f8f9fc;
+            font-weight: 600;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .btn-action {
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+        }
+        
+        .payment-method-badge {
+            padding: 0.2rem 0.5rem;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .method-cash { background-color: #d4edda; color: #155724; }
+        .method-bank_transfer { background-color: #cce5ff; color: #004085; }
+        .method-credit_card { background-color: #f8d7da; color: #721c24; }
+        .method-check { background-color: #fff3cd; color: #856404; }
+        .method-other { background-color: #e2e3e5; color: #383d41; }
+        
+        .no-payments {
+            text-align: center;
+            padding: 2rem;
+            background: #f8f9fc;
+            border-radius: 8px;
+            border: 2px dashed #e3e6f0;
+        }
+        
+        .no-payments i {
+            font-size: 3rem;
+            color: #dddfeb;
+            margin-bottom: 1rem;
+        }
+        
+        .interest-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 5px;
+        }
+        
+        .interest-high { background-color: #e74a3b; }
+        .interest-medium { background-color: #f6c23e; }
+        .interest-low { background-color: #1cc88a; }
+        
+        @media (max-width: 768px) {
+            .page-header {
+                padding: 1.5rem;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .btn-action {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body id="page-top">
+    <!-- Page Wrapper -->
+    <div id="wrapper">
+        <!-- Sidebar -->
+        <%- include('../../layout/user/sidebar.js') %>
+        <!-- End Sidebar -->
+
+        <!-- Content Wrapper -->
+        <div id="content-wrapper" class="d-flex flex-column">
+            <!-- Main Content -->
+            <div id="content" style="background-color: #f8f9fc;">
+                <!-- Topbar -->
+                <%- include('../../layout/user/navbar.ejs') %>
+                <!-- End Topbar -->
+
+                <!-- Begin Page Content -->
+                <div class="container-fluid py-4">
+                    <div class="debt-details-container">
+                        <!-- Page Header -->
+                        <div class="page-header d-flex justify-content-between align-items-center">
+                            <div>
+                                <h1><i class="fas fa-money-check-alt mr-2"></i><%= debt.name %></h1>
+                                <p>Debt Details and Payment History</p>
+                            </div>
+                            <div class="action-buttons">
+                                <a href="/debts/<%= debt._id %>/edit" class="btn btn-primary">
+                                    <i class="fas fa-edit mr-2"></i>Edit Debt
+                                </a>
+                                <button class="btn btn-success" id="recordPaymentBtn">
+                                    <i class="fas fa-money-check mr-2"></i>Record Payment
+                                </button>
+                                <a href="/debts" class="btn btn-secondary">
+                                    <i class="fas fa-arrow-left mr-2"></i>Back to Debts
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Flash Messages -->
+                        <% if (success_mssg && success_mssg.length > 0) { %>
+                            <div class="alert alert-success alert-dismissible fade show mb-4" role="alert">
+                                <%= success_mssg[0] %>
+                                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                            </div>
+                        <% } %>
+                        
+                        <% if (error_mssg && error_mssg.length > 0) { %>
+                            <div class="alert alert-danger alert-dismissible fade show mb-4" role="alert">
+                                <%= error_mssg[0] %>
+                                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                            </div>
+                        <% } %>
+
+                        <div class="row">
+                            <!-- Left Column - Debt Information -->
+                            <div class="col-lg-8">
+                                <!-- Basic Information Card -->
+                                <div class="info-card">
+                                    <h3><i class="fas fa-info-circle mr-2"></i>Basic Information</h3>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="info-label">Debt Type</div>
+                                            <div class="info-value">
+                                                <% 
+                                                    const typeLabels = {
+                                                        mortgage: 'Mortgage',
+                                                        credit_card: 'Credit Card',
+                                                        personal_loan: 'Personal Loan',
+                                                        car_loan: 'Car Loan',
+                                                        student_loan: 'Student Loan',
+                                                        medical: 'Medical',
+                                                        other: 'Other'
+                                                    };
+                                                    
+                                                    const typeIcons = {
+                                                        mortgage: 'fa-home',
+                                                        credit_card: 'fa-credit-card',
+                                                        personal_loan: 'fa-hand-holding-usd',
+                                                        car_loan: 'fa-car',
+                                                        student_loan: 'fa-graduation-cap',
+                                                        medical: 'fa-heartbeat',
+                                                        other: 'fa-file-invoice-dollar'
+                                                    };
+                                                %>
+                                                <span class="type-badge badge-<%= debt.type || 'other' %>">
+                                                    <i class="fas <%= typeIcons[debt.type] || 'fa-file-invoice-dollar' %>"></i>
+                                                    <%= typeLabels[debt.type] || 'Other' %>
+                                                </span>
+                                            </div>
+                                            
+                                            <div class="info-label">Provider/Lender</div>
+                                            <div class="info-value"><%= debt.provider %></div>
+                                            
+                                            <div class="info-label">Account Number</div>
+                                            <div class="info-value"><%= debt.accountNumber || 'Not specified' %></div>
+                                            
+                                            <div class="info-label">Status</div>
+                                            <div class="info-value">
+                                                <span class="status-badge status-<%= debt.status || 'active' %>">
+                                                    <%= debt.status ? debt.status.charAt(0).toUpperCase() + debt.status.slice(1) : 'Active' %>
+                                                </span>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="col-md-6">
+                                            <div class="info-label">Description</div>
+                                            <div class="info-value">
+                                                <% if (debt.description) { %>
+                                                    <%= debt.description %>
+                                                <% } else { %>
+                                                    <span class="text-muted">No description provided</span>
+                                                <% } %>
+                                            </div>
+                                            
+                                            <div class="info-label">Created</div>
+                                            <div class="info-value"><%= new Date(debt.createdAt).toLocaleDateString('en-GB', { 
+                                                weekday: 'long', 
+                                                year: 'numeric', 
+                                                month: 'long', 
+                                                day: 'numeric' 
+                                            }) %></div>
+                                            
+                                            <div class="info-label">Last Updated</div>
+                                            <div class="info-value"><%= new Date(debt.updatedAt).toLocaleDateString('en-GB', { 
+                                                weekday: 'long', 
+                                                year: 'numeric', 
+                                                month: 'long', 
+                                                day: 'numeric' 
+                                            }) %></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Financial Details Card -->
+                                <div class="info-card">
+                                    <h3><i class="fas fa-money-bill-wave mr-2"></i>Financial Details</h3>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="info-label">Total Amount Owed</div>
+                                            <div class="amount-value">
+                                                £<%= debt.amount.toLocaleString('en-GB', { 
+                                                    minimumFractionDigits: 2, 
+                                                    maximumFractionDigits: 2 
+                                                }) %>
+                                            </div>
+                                            
+                                            <div class="info-label">Interest Rate</div>
+                                            <div class="interest-value">
+                                                <% 
+                                                    let interestClass = 'interest-medium';
+                                                    if (debt.interestRate <= 5) interestClass = 'interest-low';
+                                                    else if (debt.interestRate >= 11) interestClass = 'interest-high';
+                                                %>
+                                                <span class="interest-indicator <%= interestClass %>"></span>
+                                                <%= debt.interestRate %>% per year
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="col-md-6">
+                                            <div class="info-label">Minimum Payment</div>
+                                            <div class="info-value" style="font-size: 1.5rem; color: #36b9cc;">
+                                                £<%= (debt.minimumPayment || 0).toLocaleString('en-GB', { 
+                                                    minimumFractionDigits: 2, 
+                                                    maximumFractionDigits: 2 
+                                                }) %>
+                                            </div>
+                                            
+                                            <div class="info-label">Payment Frequency</div>
+                                            <div class="info-value" style="text-transform: capitalize;">
+                                                <%= debt.paymentFrequency || 'Monthly' %>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Payment History Card -->
+                                <div class="info-card">
+                                    <h3><i class="fas fa-history mr-2"></i>Payment History</h3>
+                                    <% if (debt.payments && debt.payments.length > 0) { 
+                                        // Sort payments by date (newest first)
+                                        const sortedPayments = [...debt.payments].sort((a, b) => new Date(b.date) - new Date(a.date));
+                                    %>
+                                        <div class="table-responsive">
+                                            <table class="table payment-table">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Date</th>
+                                                        <th>Amount</th>
+                                                        <th>Payment Method</th>
+                                                        <th>Notes</th>
+                                                        <th>Recorded</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <% sortedPayments.forEach(payment => { 
+                                                        const methodClasses = {
+                                                            cash: 'method-cash',
+                                                            bank_transfer: 'method-bank_transfer',
+                                                            credit_card: 'method-credit_card',
+                                                            check: 'method-check',
+                                                            other: 'method-other'
+                                                        };
+                                                    %>
+                                                    <tr>
+                                                        <td><%= new Date(payment.date).toLocaleDateString('en-GB') %></td>
+                                                        <td class="font-weight-bold" style="color: #1cc88a;">
+                                                            £<%= payment.amount.toLocaleString('en-GB', { 
+                                                                minimumFractionDigits: 2, 
+                                                                maximumFractionDigits: 2 
+                                                            }) %>
+                                                        </td>
+                                                        <td>
+                                                            <span class="payment-method-badge <%= methodClasses[payment.method] || 'method-other' %>">
+                                                                <%= payment.method ? payment.method.replace('_', ' ').toUpperCase() : 'OTHER' %>
+                                                            </span>
+                                                        </td>
+                                                        <td><%= payment.notes || '-' %></td>
+                                                        <td><%= new Date(payment.recordedAt).toLocaleDateString('en-GB') %></td>
+                                                    </tr>
+                                                    <% }); %>
+                                                </tbody>
+                                                <tfoot>
+                                                    <tr>
+                                                        <th colspan="5" class="text-right">
+                                                            Total Payments: £<%= sortedPayments.reduce((sum, payment) => sum + payment.amount, 0).toLocaleString('en-GB', { 
+                                                                minimumFractionDigits: 2, 
+                                                                maximumFractionDigits: 2 
+                                                            }) %>
+                                                        </th>
+                                                    </tr>
+                                                </tfoot>
+                                            </table>
+                                        </div>
+                                    <% } else { %>
+                                        <div class="no-payments">
+                                            <i class="fas fa-money-bill-wave"></i>
+                                            <h4 class="mb-2">No Payment History</h4>
+                                            <p class="text-muted">No payments have been recorded for this debt yet.</p>
+                                            <button class="btn btn-success mt-2" id="recordFirstPaymentBtn">
+                                                <i class="fas fa-plus mr-2"></i>Record First Payment
+                                            </button>
+                                        </div>
+                                    <% } %>
+                                </div>
+                            </div>
+
+                            <!-- Right Column - Dates & Actions -->
+                            <div class="col-lg-4">
+                                <!-- Dates Card -->
+                                <div class="info-card">
+                                    <h3><i class="fas fa-calendar-alt mr-2"></i>Important Dates</h3>
+                                    
+                                    <div class="info-label">Start Date</div>
+                                    <div class="info-value">
+                                        <%= debt.startDate ? new Date(debt.startDate).toLocaleDateString('en-GB') : 'Not specified' %>
+                                    </div>
+                                    
+                                    <div class="info-label">Due Date</div>
+                                    <div class="info-value">
+                                        <% if (debt.dueDate) { 
+                                            const dueDate = new Date(debt.dueDate);
+                                            const today = new Date();
+                                            const daysUntilDue = Math.ceil((dueDate - today) / (1000 * 60 * 60 * 24));
+                                            
+                                            let dueClass = 'text-success';
+                                            let dueText = '';
+                                            
+                                            if (daysUntilDue < 0) {
+                                                dueClass = 'text-danger';
+                                                dueText = ` (${Math.abs(daysUntilDue)} days overdue)`;
+                                            } else if (daysUntilDue <= 7) {
+                                                dueClass = 'text-warning';
+                                                dueText = ` (in ${daysUntilDue} days)`;
+                                            } else if (daysUntilDue <= 30) {
+                                                dueClass = 'text-info';
+                                                dueText = ` (in ${daysUntilDue} days)`;
+                                            } else {
+                                                dueText = ` (in ${daysUntilDue} days)`;
+                                            }
+                                        %>
+                                            <span class="<%= dueClass %>">
+                                                <%= dueDate.toLocaleDateString('en-GB') %><%= dueText %>
+                                            </span>
+                                        <% } else { %>
+                                            Not specified
+                                        <% } %>
+                                    </div>
+                                    
+                                    <div class="info-label">End Date</div>
+                                    <div class="info-value">
+                                        <%= debt.endDate ? new Date(debt.endDate).toLocaleDateString('en-GB') : 'Not specified' %>
+                                    </div>
+                                    
+                                    <div class="info-label">Days Active</div>
+                                    <div class="info-value">
+                                        <% 
+                                            const startDate = new Date(debt.startDate || debt.createdAt);
+                                            const today = new Date();
+                                            const daysActive = Math.ceil((today - startDate) / (1000 * 60 * 60 * 24));
+                                        %>
+                                        <%= daysActive %> days
+                                    </div>
+                                </div>
+
+                                <!-- Quick Actions Card -->
+                                <div class="info-card">
+                                    <h3><i class="fas fa-bolt mr-2"></i>Quick Actions</h3>
+                                    <div class="d-grid gap-2">
+                                        <button class="btn btn-success btn-block btn-action" id="quickPaymentBtn">
+                                            <i class="fas fa-money-check mr-2"></i>Record Quick Payment
+                                        </button>
+                                        <a href="/debts/<%= debt._id %>/edit" class="btn btn-primary btn-block btn-action">
+                                            <i class="fas fa-edit mr-2"></i>Edit Debt Details
+                                        </a>
+                                        <button class="btn btn-info btn-block btn-action" id="viewScheduleBtn">
+                                            <i class="fas fa-calendar mr-2"></i>View Payment Schedule
+                                        </button>
+                                        <button class="btn btn-warning btn-block btn-action" id="exportDebtBtn">
+                                            <i class="fas fa-download mr-2"></i>Export Details
+                                        </button>
+                                        <button class="btn btn-danger btn-block btn-action" id="deleteDebtBtn" 
+                                                data-id="<%= debt._id %>" 
+                                                data-name="<%= debt.name %>">
+                                            <i class="fas fa-trash mr-2"></i>Delete This Debt
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Debt Summary Card -->
+                                <div class="info-card">
+                                    <h3><i class="fas fa-chart-pie mr-2"></i>Debt Summary</h3>
+                                    <div class="mb-3">
+                                        <div class="info-label">Remaining Balance</div>
+                                        <div class="amount-value">
+                                            <% 
+                                                const totalPayments = debt.payments ? debt.payments.reduce((sum, payment) => sum + payment.amount, 0) : 0;
+                                                const remainingBalance = Math.max(0, debt.amount - totalPayments);
+                                            %>
+                                            £<%= remainingBalance.toLocaleString('en-GB', { 
+                                                minimumFractionDigits: 2, 
+                                                maximumFractionDigits: 2 
+                                            }) %>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <div class="info-label">Total Paid</div>
+                                        <div class="info-value" style="color: #1cc88a; font-size: 1.2rem;">
+                                            £<%= totalPayments.toLocaleString('en-GB', { 
+                                                minimumFractionDigits: 2, 
+                                                maximumFractionDigits: 2 
+                                            }) %>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <div class="info-label">Progress</div>
+                                        <div class="progress mb-2" style="height: 10px;">
+                                            <% 
+                                                const progressPercent = debt.amount > 0 ? (totalPayments / debt.amount) * 100 : 0;
+                                            %>
+                                            <div class="progress-bar bg-success" role="progressbar" 
+                                                 style="width: <%= progressPercent %>%" 
+                                                 aria-valuenow="<%= progressPercent %>" 
+                                                 aria-valuemin="0" 
+                                                 aria-valuemax="100"></div>
+                                        </div>
+                                        <div class="text-center" style="font-size: 0.9rem;">
+                                            <%= progressPercent.toFixed(1) %>% Paid
+                                        </div>
+                                    </div>
+                                    
+                                    <% if (debt.interestRate > 0 && debt.amount > 0) { %>
+                                        <div class="mb-3">
+                                            <div class="info-label">Monthly Interest</div>
+                                            <div class="info-value" style="color: #f6c23e;">
+                                                £<%= ((debt.amount * debt.interestRate) / 1200).toLocaleString('en-GB', { 
+                                                    minimumFractionDigits: 2, 
+                                                    maximumFractionDigits: 2 
+                                                }) %>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="mb-3">
+                                            <div class="info-label">Years to Payoff</div>
+                                            <div class="info-value">
+                                                <% 
+                                                    const monthlyPayment = debt.minimumPayment || ((debt.amount * debt.interestRate) / 1200) * 2;
+                                                    const monthsToPayoff = monthlyPayment > 0 ? remainingBalance / monthlyPayment : 0;
+                                                    const yearsToPayoff = monthsToPayoff / 12;
+                                                %>
+                                                <%= yearsToPayoff.toFixed(1) %> years
+                                            </div>
+                                        </div>
+                                    <% } %>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- /.container-fluid -->
+            </div>
+            <!-- End Main Content -->
+
+            <!-- Footer -->
+            <%- include('../../layout/user/footer.ejs') %>
+            <!-- End Footer -->
+        </div>
+        <!-- End Content Wrapper -->
+    </div>
+    <!-- End Page Wrapper -->
+
+    <!-- Scroll to Top Button-->
+    <a class="scroll-to-top rounded" href="#page-top">
+        <i class="fas fa-angle-up"></i>
+    </a>
+
+    <!-- Bootstrap core JS -->
+    <script src="/vendor/jquery/jquery.min.js"></script>
+    <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="/vendor/jquery-easing/jquery.easing.min.js"></script>
+    <script src="/js/sb-admin-2.min.js"></script>
+    
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        $(document).ready(function() {
+            // Record Payment Button
+            $('#recordPaymentBtn, #recordFirstPaymentBtn, #quickPaymentBtn').click(function() {
+                Swal.fire({
+                    title: 'Record Payment',
+                    html: `
+                        <form id="paymentForm">
+                            <div class="form-group text-left">
+                                <label for="paymentAmount" class="form-label">Payment Amount (£)</label>
+                                <input type="number" id="paymentAmount" class="form-control" 
+                                       placeholder="0.00" step="0.01" min="0.01" required>
+                            </div>
+                            <div class="form-group text-left">
+                                <label for="paymentDate" class="form-label">Payment Date</label>
+                                <input type="date" id="paymentDate" class="form-control" 
+                                       value="${new Date().toISOString().split('T')[0]}" required>
+                            </div>
+                            <div class="form-group text-left">
+                                <label for="paymentMethod" class="form-label">Payment Method</label>
+                                <select id="paymentMethod" class="form-control" required>
+                                    <option value="bank_transfer">Bank Transfer</option>
+                                    <option value="credit_card">Credit Card</option>
+                                    <option value="cash">Cash</option>
+                                    <option value="check">Check</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group text-left">
+                                <label for="paymentNotes" class="form-label">Notes (Optional)</label>
+                                <textarea id="paymentNotes" class="form-control" 
+                                          placeholder="Add any notes about this payment..." 
+                                          rows="3"></textarea>
+                            </div>
+                        </form>
+                    `,
+                    showCancelButton: true,
+                    confirmButtonText: 'Record Payment',
+                    cancelButtonText: 'Cancel',
+                    confirmButtonColor: '#1cc88a',
+                    preConfirm: () => {
+                        const amount = $('#paymentAmount').val();
+                        const date = $('#paymentDate').val();
+                        const method = $('#paymentMethod').val();
+                        
+                        if (!amount || parseFloat(amount) <= 0) {
+                            Swal.showValidationMessage('Please enter a valid payment amount');
+                            return false;
+                        }
+                        
+                        if (!date) {
+                            Swal.showValidationMessage('Please select a payment date');
+                            return false;
+                        }
+                        
+                        return {
+                            paymentAmount: amount,
+                            paymentDate: date,
+                            paymentMethod: method,
+                            notes: $('#paymentNotes').val()
+                        };
+                    }
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        // Submit the payment form
+                        const form = document.createElement('form');
+                        form.method = 'POST';
+                        form.action = '/debts/<%= debt._id %>/payment';
+                        
+                        const csrfToken = document.createElement('input');
+                        csrfToken.type = 'hidden';
+                        csrfToken.name = '_csrf';
+                        csrfToken.value = '<%= csrfToken || "" %>';
+                        
+                        const amountInput = document.createElement('input');
+                        amountInput.type = 'hidden';
+                        amountInput.name = 'paymentAmount';
+                        amountInput.value = result.value.paymentAmount;
+                        
+                        const dateInput = document.createElement('input');
+                        dateInput.type = 'hidden';
+                        dateInput.name = 'paymentDate';
+                        dateInput.value = result.value.paymentDate;
+                        
+                        const methodInput = document.createElement('input');
+                        methodInput.type = 'hidden';
+                        methodInput.name = 'paymentMethod';
+                        methodInput.value = result.value.paymentMethod;
+                        
+                        const notesInput = document.createElement('input');
+                        notesInput.type = 'hidden';
+                        notesInput.name = 'notes';
+                        notesInput.value = result.value.notes || '';
+                        
+                        form.appendChild(csrfToken);
+                        form.appendChild(amountInput);
+                        form.appendChild(dateInput);
+                        form.appendChild(methodInput);
+                        form.appendChild(notesInput);
+                        
+                        document.body.appendChild(form);
+                        form.submit();
+                    }
+                });
+            });
+            
+            // View Payment Schedule
+            $('#viewScheduleBtn').click(function() {
+                Swal.fire({
+                    title: 'Payment Schedule',
+                    html: `
+                        <div class="text-left">
+                            <div class="alert alert-info">
+                                <i class="fas fa-info-circle mr-2"></i>
+                                This feature is under development. Future updates will include:
+                            </div>
+                            <ul class="list-group">
+                                <li class="list-group-item">Amortization schedule</li>
+                                <li class="list-group-item">Payment calendar view</li>
+                                <li class="list-group-item">Early payoff calculator</li>
+                                <li class="list-group-item">Interest savings projections</li>
+                            </ul>
+                        </div>
+                    `,
+                    confirmButtonText: 'Got it!',
+                    confirmButtonColor: '#4e73df',
+                    width: 600
+                });
+            });
+            
+            // Export Debt Details
+            $('#exportDebtBtn').click(function() {
+                Swal.fire({
+                    title: 'Export Debt Details',
+                    text: 'Choose export format:',
+                    icon: 'question',
+                    showCancelButton: true,
+                    confirmButtonText: 'PDF',
+                    cancelButtonText: 'CSV',
+                    showDenyButton: true,
+                    denyButtonText: 'Cancel',
+                    confirmButtonColor: '#f6c23e',
+                    cancelButtonColor: '#1cc88a'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        // Export as PDF
+                        window.location.href = '/debts/export/pdf?id=<%= debt._id %>';
+                    } else if (result.dismiss === Swal.DismissReason.cancel) {
+                        // Export as CSV
+                        window.location.href = '/debts/export/csv?id=<%= debt._id %>';
+                    }
+                });
+            });
+            
+            // Delete Debt
+            $('#deleteDebtBtn').click(function() {
+                const debtId = $(this).data('id');
+                const debtName = $(this).data('name');
+                
+                Swal.fire({
+                    title: 'Delete Debt?',
+                    html: `<p>You are about to delete <strong>"${debtName}"</strong>.</p>
+                          <p class="text-danger">This action cannot be undone. All payment history will be lost.</p>`,
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#e74a3b',
+                    cancelButtonColor: '#6c757d',
+                    confirmButtonText: 'Yes, delete it!',
+                    cancelButtonText: 'Cancel',
+                    reverseButtons: true,
+                    width: 500
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        // Create and submit delete form
+                        const form = document.createElement('form');
+                        form.method = 'POST';
+                        form.action = '/debts/' + debtId + '/delete';
+                        
+                        const csrfToken = document.createElement('input');
+                        csrfToken.type = 'hidden';
+                        csrfToken.name = '_csrf';
+                        csrfToken.value = '<%= csrfToken || "" %>';
+                        
+                        form.appendChild(csrfToken);
+                        document.body.appendChild(form);
+                        form.submit();
+                    }
+                });
+            });
+            
+            // Auto-fill payment amount based on minimum payment
+            $(document).on('show', function() {
+                const minPayment = <%= debt.minimumPayment || 0 %>;
+                if (minPayment > 0) {
+                    $('#paymentAmount').val(minPayment.toFixed(2));
+                }
+            });
+            
+            // Format currency display
+            $('.amount-value, .interest-value').each(function() {
+                const text = $(this).text();
+                if (text.includes('£')) {
+                    // Already formatted by EJS
+                }
+            });
+            
+            // Add hover effects to payment rows
+            $('.payment-table tbody tr').hover(
+                function() {
+                    $(this).css('background-color', '#f8f9fc');
+                },
+                function() {
+                    $(this).css('background-color', '');
+                }
+            );
+        });
+    </script>
+</body>
+</html>

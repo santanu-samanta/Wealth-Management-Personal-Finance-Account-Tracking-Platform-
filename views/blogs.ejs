@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog | Wealth Management | Wealth Management Insights</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #1a5f7a;
+            --secondary-color: #57cc99;
+            --accent-color: #ff9a3c;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+            --text-color: #333;
+            --text-light: #6c757d;
+            --border-color: #e9ecef;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #fff;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--dark-color);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 4px;
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .btn:hover {
+            background-color: #144c63;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: #46b685;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            width: 70px;
+            height: 4px;
+            background-color: var(--secondary-color);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .logo i {
+            margin-right: 10px;
+            color: var(--secondary-color);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            font-weight: 500;
+            position: relative;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary-color);
+        }
+
+        nav ul li a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary-color);
+            left: 0;
+            bottom: -5px;
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover:after {
+            width: 100%;
+        }
+
+        .auth-buttons {
+            display: flex;
+            align-items: center;
+        }
+
+        .auth-buttons .btn {
+            margin-left: 15px;
+            padding: 8px 20px;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Blog Hero */
+        .blog-hero {
+            background: linear-gradient(135deg, rgba(26, 95, 122, 0.9), rgba(87, 204, 153, 0.8)), url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 180px 0 100px;
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        .blog-hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .blog-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .blog-hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .search-box {
+            max-width: 600px;
+            margin: 40px auto 0;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 15px 20px;
+            border-radius: 50px;
+            border: none;
+            font-size: 1rem;
+            box-shadow: var(--shadow);
+        }
+
+        .search-box button {
+            position: absolute;
+            right: 5px;
+            top: 5px;
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .search-box button:hover {
+            background-color: #46b685;
+        }
+
+        /* Blog Layout */
+        .blog-layout {
+            display: flex;
+            gap: 40px;
+            padding: 80px 0;
+        }
+
+        .blog-main {
+            flex: 3;
+        }
+
+        .blog-sidebar {
+            flex: 1;
+        }
+
+        /* Blog Posts Grid */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .blog-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .blog-image {
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .blog-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .blog-card:hover .blog-image img {
+            transform: scale(1.1);
+        }
+
+        .blog-category {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .blog-content {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .blog-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            line-height: 1.4;
+            flex-grow: 1;
+        }
+
+        .blog-content h3 a:hover {
+            color: var(--primary-color);
+        }
+
+        .blog-excerpt {
+            color: var(--text-light);
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .blog-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-light);
+            font-size: 0.85rem;
+            margin-top: auto;
+            padding-top: 15px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .blog-author {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .author-avatar {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            overflow: hidden;
+        }
+
+        .author-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .read-more {
+            margin-top: 15px;
+            color: var(--primary-color);
+            font-weight: 500;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .read-more:hover {
+            color: var(--secondary-color);
+        }
+
+        /* No Blogs Message */
+        .no-blogs {
+            text-align: center;
+            padding: 60px;
+            background-color: var(--light-color);
+            border-radius: 8px;
+            margin: 40px 0;
+        }
+
+        .no-blogs i {
+            font-size: 4rem;
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+
+        .no-blogs h3 {
+            color: var(--text-light);
+            margin-bottom: 15px;
+        }
+
+        /* Loading Spinner */
+        .loading-spinner {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--primary-color);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+
+        .page-numbers {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .page-numbers a, .pagination a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 40px;
+            height: 40px;
+            border-radius: 4px;
+            background-color: var(--light-color);
+            color: var(--text-color);
+            padding: 0 10px;
+        }
+
+        .page-numbers a:hover, .pagination a:hover {
+            background-color: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .page-numbers a.active {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 600;
+        }
+
+        .pagination-info {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            text-align: center;
+            margin-top: 10px;
+            width: 100%;
+        }
+
+        /* Sidebar */
+        .sidebar-widget {
+            background-color: var(--light-color);
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        .sidebar-widget h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--secondary-color);
+        }
+
+        .categories-list {
+            list-style: none;
+        }
+
+        .categories-list li {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .categories-list li:last-child {
+            border-bottom: none;
+        }
+
+        .categories-list a {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .categories-list a:hover {
+            color: var(--primary-color);
+        }
+
+        .cat-count {
+            background-color: var(--secondary-color);
+            color: white;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+        }
+
+        .popular-posts {
+            list-style: none;
+        }
+
+        .popular-post {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .popular-post:last-child {
+            border-bottom: none;
+        }
+
+        .popular-post-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 4px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .popular-post-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .popular-post-content h4 {
+            font-size: 0.95rem;
+            margin-bottom: 5px;
+            line-height: 1.4;
+        }
+
+        .popular-post-content h4 a:hover {
+            color: var(--primary-color);
+        }
+
+        .popular-post-meta {
+            color: var(--text-light);
+            font-size: 0.8rem;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tag {
+            background-color: white;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .tag:hover {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        /* Featured Blog Section */
+        .featured-blog {
+            background-color: var(--light-color);
+        }
+
+        .featured-blog-card {
+            display: flex;
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .featured-blog-image {
+            flex: 1;
+            min-height: 400px;
+            overflow: hidden;
+        }
+
+        .featured-blog-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .featured-blog-card:hover .featured-blog-image img {
+            transform: scale(1.05);
+        }
+
+        .featured-blog-content {
+            flex: 1;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .featured-tag {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 6px 20px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .featured-blog-content h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        .featured-blog-content h2 a:hover {
+            color: var(--primary-color);
+        }
+
+        .featured-excerpt {
+            color: var(--text-light);
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 70px 0 30px;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-col {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .footer-col h3 {
+            color: white;
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .footer-col h3:after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 3px;
+            background-color: var(--secondary-color);
+            bottom: -10px;
+            left: 0;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--secondary-color);
+            padding-left: 5px;
+        }
+
+        .newsletter-form {
+            display: flex;
+            margin-top: 20px;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 4px 0 0 4px;
+        }
+
+        .newsletter-form button {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 0 20px;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive styles */
+        @media (max-width: 992px) {
+            .blog-layout {
+                flex-direction: column;
+            }
+            
+            .featured-blog-card {
+                flex-direction: column;
+            }
+            
+            .featured-blog-image {
+                min-height: 300px;
+            }
+            
+            .blog-hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .blog-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+                padding: 20px;
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: var(--transition);
+            }
+            
+            nav.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+            
+            nav ul {
+                flex-direction: column;
+            }
+            
+            nav ul li {
+                margin: 0 0 15px 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .auth-buttons {
+                display: none;
+            }
+            
+            .blog-hero {
+                padding: 150px 0 80px;
+            }
+            
+            .blog-hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .featured-blog-content h2 {
+                font-size: 1.6rem;
+            }
+            
+            .pagination {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .page-numbers {
+                order: 2;
+            }
+            
+            .pagination a.btn-outline {
+                order: 1;
+                width: 100%;
+                max-width: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <%- include('layout/header') %>
+
+    <!-- Blog Hero Section -->
+    <section class="blog-hero" data-aos="fade-up" data-aos-duration="1000">
+        <div class="container blog-hero-content">
+            <h1>Placerly Blog</h1>
+            <p>Insights, tips, and strategies for effective wealth management. Stay informed with our latest articles on personal finance, investments, and financial planning.</p>
+            
+            <!-- <div class="search-box" data-aos="fade-up" data-aos-delay="200">
+                <input type="text" id="searchInput" placeholder="Search for articles, topics, or keywords...">
+                <button type="submit" id="searchBtn"><i class="fas fa-search"></i></button>
+            </div> -->
+        </div>
+    </section>
+
+    <!-- Featured Blog Section -->
+    <% if(blogs && blogs.length > 0) { %>
+    <section class="section featured-blog">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Featured Article</h2>
+                <p>Our most popular and insightful blog post</p>
+            </div>
+            
+            <% const featuredBlog = blogs[0]; %>
+            <div class="featured-blog-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="featured-blog-image">
+                    <img src="<%= featuredBlog.coverImage.replace('/uploads', '') || 'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80' %>" alt="<%= featuredBlog.title %>">
+                </div>
+                <div class="featured-blog-content">
+                    <span class="featured-tag"><%= featuredBlog.subject %></span>
+                    <h2><a href="/blog/<%= featuredBlog._id %>"><%= featuredBlog.title %></a></h2>
+                    <p class="featured-excerpt"><%= featuredBlog.description.length > 150 ? featuredBlog.description.substring(0, 150) + '...' : featuredBlog.description %></p>
+                    <div class="blog-meta">
+                        <div class="blog-author">
+                            <div class="author-avatar">
+                                <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Placerly Author">
+                            </div>
+                            <span>Placerly Team</span>
+                        </div>
+                        <span><i class="far fa-calendar"></i> <%= new Date(featuredBlog.createdAt).toLocaleDateString('en-US', { 
+                            year: 'numeric', 
+                            month: 'long', 
+                            day: 'numeric' 
+                        }) %></span>
+                    </div>
+                    <a href="/blog/<%= featuredBlog._id %>" class="btn" style="margin-top: 20px;">Read Full Article</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <% } %>
+
+    <!-- Blog Listing Section -->
+    <section class="blog-layout">
+        <div class="container">
+            <div class="blog-main">
+                <h2 style="margin-bottom: 30px;" data-aos="fade-up">Latest Articles</h2>
+                
+                <!-- Loading Spinner -->
+                <div class="loading-spinner" id="loadingSpinner">
+                    <div class="spinner"></div>
+                    <p>Loading articles...</p>
+                </div>
+                
+                <!-- No Blogs Message -->
+                <% if(!blogs || blogs.length === 0) { %>
+                <div class="no-blogs" data-aos="fade-up">
+                    <i class="fas fa-newspaper"></i>
+                    <h3>No blog articles available at the moment.</h3>
+                    <p>Check back soon for new articles on wealth management and financial planning.</p>
+                </div>
+                <% } else { %>
+                <!-- Blog Grid -->
+                <div class="blog-grid" id="blogGrid">
+                    <% 
+                        // Display all active blogs
+                        const displayBlogs = blogs.filter(blog => blog.status === "active");
+                        
+                        displayBlogs.forEach((blog, index) => { 
+                            // Calculate animation delay based on index
+                            const animationDelay = (index % 3) * 100;
+                            // Create category ID for filtering
+                            const categoryId = blog.subject ? blog.subject.toLowerCase().replace(/[^a-z0-9]+/g, '-') : 'uncategorized';
+                    %>
+                    <article class="blog-card" 
+                             data-aos="fade-up" 
+                             data-aos-delay="<%= animationDelay %>"
+                             data-category="<%= categoryId %>">
+                        <div class="blog-image">
+                            <% if(blog.coverImage) { %>
+                            <img src="<%= blog.coverImage.replace('/uploads', '') %>" alt="<%= blog.title %>">
+                            <% } else { %>
+                            <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="<%= blog.title %>">
+                            <% } %>
+                            <% if(blog.subject) { %>
+                            <span class="blog-category"><%= blog.subject %></span>
+                            <% } %>
+                        </div>
+                        <div class="blog-content">
+                            <h3><a href="/blog/<%= blog._id %>"><%= blog.title %></a></h3>
+                            <% if(blog.description) { %>
+                            <p class="blog-excerpt"><%= blog.description.length > 100 ? blog.description.substring(0, 100) + '...' : blog.description %></p>
+                            <% } %>
+                            <a href="/blog/<%= blog._id %>" class="read-more">
+                                Read More <i class="fas fa-arrow-right"></i>
+                            </a>
+                            <div class="blog-meta">
+                                <div class="blog-author">
+                                    <div class="author-avatar">
+                                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Placerly Author">
+                                    </div>
+                                    <span>Placerly Team</span>
+                                </div>
+                                <span><i class="far fa-calendar"></i> 
+                                    <% if(blog.createdAt) { %>
+                                    <%= new Date(blog.createdAt).toLocaleDateString('en-US', { 
+                                        year: 'numeric', 
+                                        month: 'short', 
+                                        day: 'numeric' 
+                                    }) %>
+                                    <% } else { %>
+                                    Recent
+                                    <% } %>
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+                    <% }); %>
+                </div>
+                
+                <!-- Pagination -->
+                <% if(totalPages > 1) { %>
+                <div class="pagination" data-aos="fade-up" data-aos-delay="300">
+                    <% if(hasPrevPage) { %>
+                    <a href="/blogs?page=<%= prevPage %>" class="btn-outline prev-btn">
+                        <i class="fas fa-chevron-left"></i> Previous
+                    </a>
+                    <% } %>
+                    
+                    <div class="page-numbers">
+                        <% 
+                            // Show page numbers
+                            const startPage = Math.max(1, currentPage - 2);
+                            const endPage = Math.min(totalPages, currentPage + 2);
+                            
+                            for(let i = startPage; i <= endPage; i++) { 
+                        %>
+                        <a href="/blogs?page=<%= i %>" class="<%= i === currentPage ? 'active' : '' %>">
+                            <%= i %>
+                        </a>
+                        <% } %>
+                    </div>
+                    
+                    <% if(hasNextPage) { %>
+                    <a href="/blogs?page=<%= nextPage %>" class="btn-outline next-btn">
+                        Next <i class="fas fa-chevron-right"></i>
+                    </a>
+                    <% } %>
+                    
+                    <div class="pagination-info">
+                        Page <%= currentPage %> of <%= totalPages %> | Showing <%= blogs.length %> articles
+                    </div>
+                </div>
+                <% } %>
+                <% } %>
+            </div>
+            
+            <!-- Blog Sidebar -->
+            <aside class="blog-sidebar">
+                <!-- Categories Widget -->
+                <div class="sidebar-widget" data-aos="fade-left" data-aos-delay="200">
+                    <h3>Categories</h3>
+                    <ul class="categories-list" id="categoriesList">
+                        <% 
+                            // Get unique subjects and their counts from active blogs
+                            const categories = {};
+                            if(blogs && blogs.length > 0) {
+                                blogs.forEach(blog => {
+                                    if(blog.status === "active" && blog.subject) {
+                                        categories[blog.subject] = (categories[blog.subject] || 0) + 1;
+                                    }
+                                });
+                            }
+                            
+                            // Display default categories if no blog categories
+                            const defaultCategories = {
+                                'Investments': 8,
+                                'Financial Planning': 12,
+                                'Debt Management': 6,
+                                'Retirement': 9,
+                                'Tax Planning': 7,
+                                'Estate Planning': 5,
+                                'Insurance': 4
+                            };
+                            
+                            const displayCategories = Object.keys(categories).length > 0 ? categories : defaultCategories;
+                            
+                            Object.keys(displayCategories).forEach(category => { 
+                                const categoryId = category.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+                        %>
+                        <li>
+                            <a href="#" class="category-filter" data-category="<%= categoryId %>">
+                                <%= category %> 
+                                <span class="cat-count"><%= displayCategories[category] %></span>
+                            </a>
+                        </li>
+                        <% }); %>
+                    </ul>
+                </div>
+                
+                <!-- Popular Posts Widget -->
+                <div class="sidebar-widget" data-aos="fade-left" data-aos-delay="300">
+                    <h3>Popular Posts</h3>
+                    <ul class="popular-posts" id="popularPosts">
+                        <% 
+                            // Display first 3 active blogs as popular posts
+                            const popularBlogs = blogs ? blogs.filter(blog => blog.status === "active").slice(0, 3) : [];
+                            popularBlogs.forEach(blog => { 
+                        %>
+                        <li class="popular-post">
+                            <div class="popular-post-img">
+                                <% if(blog.coverImage) { %>
+                                <img src="<%= blog.coverImage.replace('/uploads', '') %>" alt="<%= blog.title %>">
+                                <% } else { %>
+                                <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="<%= blog.title %>">
+                                <% } %>
+                            </div>
+                            <div class="popular-post-content">
+                                <h4><a href="/blog/<%= blog._id %>"><%= blog.title %></a></h4>
+                                <div class="popular-post-meta">
+                                    <% if(blog.createdAt) { %>
+                                    <%= new Date(blog.createdAt).toLocaleDateString('en-US', { 
+                                        year: 'numeric', 
+                                        month: 'short', 
+                                        day: 'numeric' 
+                                    }) %>
+                                    <% } %>
+                                </div>
+                            </div>
+                        </li>
+                        <% }); %>
+                    </ul>
+                </div>
+                
+                <!-- Tags Widget -->
+                <div class="sidebar-widget" data-aos="fade-left" data-aos-delay="400">
+                    <h3>Tags</h3>
+                    <div class="tags" id="tagsList">
+                        <% 
+                            const tags = ['Investing', 'Savings', 'Retirement', 'Budgeting', 'Tax', 'Insurance', 'Mortgage', 'Stocks', 'Bonds', 'Wealth'];
+                            tags.forEach(tag => { 
+                        %>
+                        <a href="#" class="tag tag-filter" data-tag="<%= tag.toLowerCase() %>"><%= tag %></a>
+                        <% }); %>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col" data-aos="fade-up" data-aos-delay="100">
+                    <h3>Placerly</h3>
+                    <p>Your comprehensive wealth management platform, bringing together all your assets, debts, and insurances in one secure location.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col" data-aos="fade-up" data-aos-delay="200">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/support">How It Works</a></li>
+                        <li><a href="/about">About Us</a></li>
+                        <li><a href="/faqs">FAQs</a></li>
+                        <li><a href="/blogs">Blogs</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col" data-aos="fade-up" data-aos-delay="300">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="/support">Contact Us</a></li>
+                        <li><a href="/help">Help Center</a></li>
+                        <li><a href="/privacy-policy">Privacy Policy</a></li>
+                        <li><a href="/terms-conditions">Terms & Conditions</a></li>
+                        <li><a href="/data-policy">Data Policy</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col" data-aos="fade-up" data-aos-delay="400">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to our newsletter for the latest updates on wealth management tips and platform features.</p>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <input type="email" placeholder="Your email address" required>
+                        <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="copyright" data-aos="fade-up" data-aos-delay="500">
+                <p>&copy; 2024 Placerly. All rights reserved. | One Place For Your Wealth</p>
+                <p style="margin-top: 10px; font-size: 0.8rem;">Placerly is a trading name of Placerly Wealth Management Ltd. Registered in England No. 12345678.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <% if(success_mssg && success_mssg.length > 0) { %>
+    <script>
+        Swal.fire({
+            icon: 'success',
+            title: 'Success',
+            text: "<%= success_mssg %>"
+        });
+    </script>
+    <% } %>
+    
+    <% if(error_mssg && error_mssg.length > 0) { %>
+    <script>
+        Swal.fire({
+            icon: 'error',
+            title: 'Error',
+            text: "<%= error_mssg %>"
+        });
+    </script>
+    <% } %>
+    
+    <% if(warning_mssg && warning_mssg.length > 0) { %>
+    <script>
+        Swal.fire({
+            icon: 'warning',
+            title: 'Warning',
+            text: "<%= warning_mssg %>"
+        });
+    </script>
+    <% } %>
+
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100,
+            easing: 'ease-in-out',
+            delay: 0
+        });
+
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            document.querySelector('nav').classList.toggle('active');
+            this.querySelector('i').classList.toggle('fa-bars');
+            this.querySelector('i').classList.toggle('fa-times');
+        });
+        
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.querySelector('nav').classList.remove('active');
+                document.querySelector('.mobile-menu-btn i').classList.remove('fa-times');
+                document.querySelector('.mobile-menu-btn i').classList.add('fa-bars');
+            });
+        });
+        
+        // Search functionality
+        document.getElementById('searchBtn').addEventListener('click', performSearch);
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                performSearch();
+            }
+        });
+        
+        function performSearch() {
+            const searchTerm = document.getElementById('searchInput').value.trim();
+            if (searchTerm !== '') {
+                // Show loading spinner
+                document.getElementById('loadingSpinner').style.display = 'block';
+                
+                // Filter blogs based on search term
+                const blogCards = document.querySelectorAll('.blog-card');
+                let hasResults = false;
+                
+                blogCards.forEach(card => {
+                    const title = card.querySelector('h3 a').textContent.toLowerCase();
+                    const excerpt = card.querySelector('.blog-excerpt')?.textContent.toLowerCase() || '';
+                    
+                    if (title.includes(searchTerm.toLowerCase()) || excerpt.includes(searchTerm.toLowerCase())) {
+                        card.style.display = 'block';
+                        hasResults = true;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+                
+                // Hide loading spinner
+                document.getElementById('loadingSpinner').style.display = 'none';
+                
+                // Show no results message if needed
+                if (!hasResults) {
+                    Swal.fire({
+                        icon: 'info',
+                        title: 'No Results',
+                        text: `No articles found for "${searchTerm}". Try different keywords.`,
+                        timer: 2000
+                    });
+                }
+            }
+        }
+        
+        // Category filter
+        document.querySelectorAll('.category-filter').forEach(filter => {
+            filter.addEventListener('click', function(e) {
+                e.preventDefault();
+                const category = this.getAttribute('data-category');
+                
+                // Show loading effect
+                document.getElementById('loadingSpinner').style.display = 'block';
+                
+                setTimeout(() => {
+                    const blogCards = document.querySelectorAll('.blog-card');
+                    let visibleCount = 0;
+                    
+                    blogCards.forEach(card => {
+                        if (category === 'all' || card.getAttribute('data-category') === category) {
+                            card.style.display = 'block';
+                            visibleCount++;
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                    
+                    document.getElementById('loadingSpinner').style.display = 'none';
+                    
+                    // Update active category
+                    document.querySelectorAll('.category-filter').forEach(link => {
+                        link.style.fontWeight = 'normal';
+                        link.style.color = '';
+                    });
+                    this.style.fontWeight = '600';
+                    this.style.color = 'var(--primary-color)';
+                    
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Filter Applied',
+                        text: `Showing ${visibleCount} articles in category: ${this.textContent.split(' ')[0]}`,
+                        timer: 1500,
+                        showConfirmButton: false
+                    });
+                }, 300);
+            });
+        });
+        
+        // Tag filter
+        document.querySelectorAll('.tag-filter').forEach(tag => {
+            tag.addEventListener('click', function(e) {
+                e.preventDefault();
+                const tagName = this.textContent;
+                
+                // For now, just show an alert
+                Swal.fire({
+                    icon: 'info',
+                    title: 'Tag Filter',
+                    text: `Would filter articles by tag: ${tagName}`,
+                    timer: 2000,
+                    showConfirmButton: false
+                });
+            });
+        });
+        
+        // Newsletter form submission
+        document.getElementById('newsletterForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = this.querySelector('input').value;
+            
+            // Show loading state
+            const submitBtn = this.querySelector('button');
+            const originalHtml = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                submitBtn.innerHTML = originalHtml;
+                submitBtn.disabled = false;
+                
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Subscribed!',
+                    text: `Thank you for subscribing with email: ${email}. You will receive our newsletter soon.`
+                });
+                this.reset();
+            }, 1000);
+        });
+        
+        // Clear search on page load
+        document.getElementById('searchInput').value = '';
+        
+        // Reset filters on page refresh
+        window.addEventListener('load', () => {
+            document.querySelectorAll('.blog-card').forEach(card => {
+                card.style.display = 'block';
+            });
+            
+            // Reset category filter styles
+            document.querySelectorAll('.category-filter').forEach(link => {
+                link.style.fontWeight = 'normal';
+                link.style.color = '';
+            });
+        });
+        
+        // Add click animation to blog cards
+        document.querySelectorAll('.blog-card').forEach(card => {
+            card.addEventListener('click', function(e) {
+                if (!e.target.closest('a')) {
+                    const link = this.querySelector('h3 a');
+                    if (link) {
+                        link.click();
+                    }
+                }
+            });
+        });
+    </script>
+    <script>
+    // Mobile menu toggle
+    document.querySelector(".mobile-menu-btn").addEventListener("click", () => {
+        document.querySelector("nav ul").classList.toggle("open");
+    });
+
+    // Dropdown toggle
+    document.querySelector(".dropdown").addEventListener("click", function () {
+        this.classList.toggle("open");
+    });
+</script>
+
+</body>
+</html>

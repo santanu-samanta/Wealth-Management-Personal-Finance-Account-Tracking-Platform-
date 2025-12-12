@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <meta name="description" content="Add New Debt" />
+  <meta name="author" content="Your Company" />
+
+  <title>Add Debt - Financial Dashboard</title>
+
+  <!-- Custom fonts -->
+  <link href="/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css?family=Nunito:200,300,400,600,700,800,900" rel="stylesheet" />
+
+  <!-- Custom styles -->
+  <link href="/css/sb-admin-2.min.css" rel="stylesheet" />
+
+  <style>
+    /* Custom Styles for Add Debt Page */
+    .debt-form-container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .form-header {
+      background: linear-gradient(135deg, #e74a3b 0%, #be2617 100%);
+      color: white;
+      padding: 2rem;
+      border-radius: 10px 10px 0 0;
+      margin-bottom: 2rem;
+    }
+
+    .form-header h1 {
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .form-header p {
+      opacity: 0.9;
+    }
+
+    .debt-form-card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+      padding: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .form-label {
+      font-weight: 600;
+      color: #5a5c69;
+      margin-bottom: 0.5rem;
+    }
+
+    .required::after {
+      content: " *";
+      color: #e74a3b;
+    }
+
+    .form-control,
+    .form-select {
+      border: 2px solid #e3e6f0;
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      transition: all 0.3s ease;
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+      border-color: #e74a3b;
+      box-shadow: 0 0 0 0.2rem rgba(231, 74, 59, 0.25);
+    }
+
+    .suggestions-box {
+      position: absolute;
+      z-index: 1000;
+      background: white;
+      border: 1px solid #e3e6f0;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      max-height: 200px;
+      overflow-y: auto;
+      width: 100%;
+      display: none;
+    }
+
+    .suggestion-item {
+      padding: 0.75rem 1rem;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .suggestion-item:hover {
+      background: #f8f9fc;
+    }
+
+    .type-selector {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .type-option {
+      flex: 1;
+      text-align: center;
+      padding: 1.5rem;
+      border: 2px solid #e3e6f0;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .type-option:hover {
+      border-color: #e74a3b;
+      background: #f8f9fc;
+    }
+
+    .type-option.active {
+      border-color: #e74a3b;
+      background: rgba(231, 74, 59, 0.1);
+    }
+
+    .type-option i {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .type-option[data-type="credit_card"] i {
+      color: #e74a3b;
+    }
+
+    .type-option[data-type="mortgage"] i {
+      color: #36b9cc;
+    }
+
+    .form-text {
+      font-size: 0.875rem;
+      color: #858796;
+    }
+
+    .btn-submit {
+      background: linear-gradient(135deg, #e74a3b 0%, #be2617 100%);
+      border: none;
+      padding: 0.75rem 2rem;
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: white;
+      transition: all 0.3s ease;
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(231, 74, 59, 0.4);
+      color: white;
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .input-group-text {
+      background-color: #f8f9fc;
+      border: 2px solid #e3e6f0;
+    }
+
+    .debt-summary {
+      background: #f8f9fc;
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin-top: 2rem;
+      border-left: 4px solid #e74a3b;
+    }
+
+    .debt-summary h5 {
+      color: #e74a3b;
+      margin-bottom: 1rem;
+    }
+
+    .summary-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.5rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid #e3e6f0;
+    }
+
+    .summary-item:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .type-selector {
+        flex-direction: column;
+      }
+      
+      .form-header {
+        padding: 1.5rem 1rem;
+      }
+      
+      .debt-form-card {
+        padding: 1.5rem;
+      }
+      
+      .row {
+        flex-direction: column;
+        gap: 1rem;
+      }
+    }
+
+    .date-picker {
+      position: relative;
+    }
+
+    .date-picker input[type="date"]::-webkit-calendar-picker-indicator {
+      background: transparent;
+      bottom: 0;
+      color: transparent;
+      cursor: pointer;
+      height: auto;
+      left: 0;
+      position: absolute;
+      right: 0;
+      top: 0;
+      width: auto;
+    }
+  </style>
+</head>
+
+<body id="page-top">
+
+  <!-- Page Wrapper -->
+  <div id="wrapper">
+
+    <!-- Sidebar -->
+    <%- include('../layout/user/sidebar.js') %>
+    <!-- End Sidebar -->
+
+    <!-- Content Wrapper -->
+    <div id="content-wrapper" class="d-flex flex-column">
+
+      <!-- Main Content -->
+      <div id="content" style="background-color: #f8f9fc;">
+
+        <!-- Topbar -->
+        <%- include('../layout/user/navbar.ejs') %>
+        <!-- End Topbar -->
+
+        <!-- Begin Page Content -->
+        <div class="container-fluid py-4">
+          <div class="debt-form-container">
+            
+            <!-- Form Header -->
+            <div class="form-header">
+              <h1><i class="fas fa-plus-circle mr-2"></i>Add New Debt</h1>
+              <p>Track and manage your debts by adding them to your financial portfolio</p>
+            </div>
+
+            <!-- Debt Form -->
+            <div class="debt-form-card">
+              <form id="addDebtForm" action="/debts/add" method="POST">
+                
+                <!-- Debt Type Selection -->
+                <div class="mb-4">
+                  <label class="form-label required">Debt Type</label>
+                  <div class="type-selector">
+                    <div class="type-option" data-type="credit_card" onclick="selectDebtType('credit_card')">
+                      <i class="fas fa-credit-card"></i>
+                      <h4>Credit Card</h4>
+                      <p class="small text-muted">Credit cards, store cards</p>
+                    </div>
+                    <div class="type-option" data-type="mortgage" onclick="selectDebtType('mortgage')">
+                      <i class="fas fa-home"></i>
+                      <h4>Mortgage</h4>
+                      <p class="small text-muted">Home loans, mortgages</p>
+                    </div>
+                  </div>
+                  <input type="hidden" id="debtType" name="type" value="" required>
+                  <div class="text-danger mt-2" id="typeError"></div>
+                </div>
+
+                <!-- Provider Selection with Suggestions -->
+                <div class="mb-4">
+                  <label class="form-label required" id="providerLabel">Select Provider</label>
+                  <div class="position-relative">
+                    <input type="text" 
+                           class="form-control" 
+                           id="providerInput" 
+                           name="provider" 
+                           placeholder="Start typing to see suggestions..."
+                           required
+                           autocomplete="off">
+                    <div class="suggestions-box" id="providerSuggestions"></div>
+                  </div>
+                  <div class="form-text" id="providerHelp">
+                    Common providers will appear as you type
+                  </div>
+                </div>
+
+                <!-- Amount and Interest Rate -->
+                <div class="row mb-4">
+                  <div class="col-md-6">
+                    <label class="form-label required">Outstanding Amount (£)</label>
+                    <div class="input-group">
+                      <div class="input-group-prepend">
+                        <span class="input-group-text">£</span>
+                      </div>
+                      <input type="number" 
+                             class="form-control" 
+                             id="amountInput"
+                             name="amount" 
+                             step="0.01" 
+                             min="0" 
+                             placeholder="0.00"
+                             required>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label">Interest Rate (%)</label>
+                    <div class="input-group">
+                      <div class="input-group-prepend">
+                        <span class="input-group-text">%</span>
+                      </div>
+                      <input type="number" 
+                             class="form-control" 
+                             name="interestRate" 
+                             step="0.01" 
+                             min="0" 
+                             max="100"
+                             placeholder="0.00">
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Account Number and Due Date -->
+                <div class="row mb-4">
+                  <div class="col-md-6">
+                    <label class="form-label">Account Number (Optional)</label>
+                    <input type="text" 
+                           class="form-control" 
+                           name="accountNumber" 
+                           placeholder="Enter account number or reference">
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label">Due Date (Optional)</label>
+                    <div class="date-picker">
+                      <input type="date" 
+                             class="form-control" 
+                             name="dueDate"
+                             id="dueDateInput">
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Monthly Payment Calculator -->
+                <div class="debt-summary" id="debtSummary" style="display: none;">
+                  <h5><i class="fas fa-calculator mr-2"></i>Debt Summary</h5>
+                  <div class="summary-item">
+                    <span>Monthly Payment (estimated):</span>
+                    <strong id="monthlyPayment">£0.00</strong>
+                  </div>
+                  <div class="summary-item">
+                    <span>Annual Interest:</span>
+                    <span id="annualInterest">£0.00</span>
+                  </div>
+                  <div class="summary-item">
+                    <span>Years to pay off (interest only):</span>
+                    <span id="yearsToPay">0 years</span>
+                  </div>
+                  <small class="text-muted">* Estimates based on current outstanding amount and interest rate</small>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="d-flex justify-content-between align-items-center mt-4">
+                  <a href="/debts" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left mr-2"></i>Back to Debts
+                  </a>
+                  <button type="submit" class="btn btn-submit" id="submitBtn" disabled>
+                    <i class="fas fa-save mr-2"></i>Add Debt
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Popular Providers Info -->
+            <div class="card mb-4">
+              <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-lightbulb mr-2"></i>Popular Providers</h5>
+              </div>
+              <div class="card-body">
+                <div class="row">
+                  <div class="col-md-6">
+                    <h6><i class="fas fa-credit-card text-danger mr-2"></i>Credit Card Providers</h6>
+                    <ul class="list-unstyled">
+                      <li>• American Express</li>
+                      <li>• Barclays</li>
+                      <li>• HSBC</li>
+                      <li>• Lloyds</li>
+                      <li>• NatWest</li>
+                      <li>• Santander</li>
+                      <li>• Capital One</li>
+                      <li>• MBNA</li>
+                    </ul>
+                  </div>
+                  <div class="col-md-6">
+                    <h6><i class="fas fa-home text-info mr-2"></i>Mortgage Providers</h6>
+                    <ul class="list-unstyled">
+                      <li>• Nationwide</li>
+                      <li>• Yorkshire Building Society</li>
+                      <li>• Skipton Building Society</li>
+                      <li>• Santander</li>
+                      <li>• Halifax</li>
+                      <li>• Barclays</li>
+                      <li>• HSBC</li>
+                      <li>• NatWest</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+        <!-- /.container-fluid -->
+
+      </div>
+      <!-- End Main Content -->
+
+      <!-- Footer -->
+      <%- include('../layout/user/footer.ejs') %>
+      <!-- End Footer -->
+    </div>
+    <!-- End Content Wrapper -->
+  </div>
+  <!-- End Page Wrapper -->
+
+  <!-- Scroll to Top Button-->
+  <a class="scroll-to-top rounded" href="#page-top">
+    <i class="fas fa-angle-up"></i>
+  </a>
+
+  <!-- Bootstrap core JS -->
+  <script src="/vendor/jquery/jquery.min.js"></script>
+  <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Core plugin JavaScript -->
+  <script src="/vendor/jquery-easing/jquery.easing.min.js"></script>
+
+  <!-- Custom scripts for all pages-->
+  <script src="/js/sb-admin-2.min.js"></script>
+
+  <!-- SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <script>
+    // Debt providers data
+    const creditCardProviders = [
+      "American Express", "Barclays", "HSBC", "Lloyds", "NatWest", 
+      "Santander", "Capital One", "MBNA", "M&S Bank", "Tesco Bank"
+    ];
+    
+    const mortgageProviders = [
+      "Nationwide", "Yorkshire Building Society", "Skipton Building Society", 
+      "Santander", "Halifax", "Barclays", "HSBC", "NatWest", "Lloyds",
+      "Coventry Building Society", "Leeds Building Society"
+    ];
+
+    let selectedType = '';
+    let allProviders = [...creditCardProviders, ...mortgageProviders];
+
+    // Select debt type
+    function selectDebtType(type) {
+      selectedType = type;
+      document.getElementById('debtType').value = type;
+      
+      // Update UI
+      document.querySelectorAll('.type-option').forEach(option => {
+        option.classList.remove('active');
+        if (option.dataset.type === type) {
+          option.classList.add('active');
+        }
+      });
+      
+      // Update provider label
+      const label = document.getElementById('providerLabel');
+      const help = document.getElementById('providerHelp');
+      
+      if (type === 'credit_card') {
+        label.innerHTML = 'Select Credit Card Provider <span class="small text-muted">(e.g., Barclays, American Express)</span>';
+        help.textContent = 'Type to search for credit card providers';
+      } else if (type === 'mortgage') {
+        label.innerHTML = 'Select Mortgage Provider <span class="small text-muted">(e.g., Nationwide, Santander)</span>';
+        help.textContent = 'Type to search for mortgage providers';
+      }
+      
+      // Enable submit button if all required fields are filled
+      checkFormValidity();
+    }
+
+    // Show provider suggestions
+    function showSuggestions(input, type) {
+      const suggestionsBox = document.getElementById('providerSuggestions');
+      const value = input.value.toLowerCase();
+      
+      if (value.length < 2) {
+        suggestionsBox.style.display = 'none';
+        return;
+      }
+      
+      let filteredProviders = [];
+      if (type === 'credit_card') {
+        filteredProviders = creditCardProviders.filter(provider => 
+          provider.toLowerCase().includes(value)
+        );
+      } else if (type === 'mortgage') {
+        filteredProviders = mortgageProviders.filter(provider => 
+          provider.toLowerCase().includes(value)
+        );
+      }
+      
+      if (filteredProviders.length > 0) {
+        suggestionsBox.innerHTML = filteredProviders.map(provider => 
+          `<div class="suggestion-item" onclick="selectSuggestion('${provider}')">${provider}</div>`
+        ).join('');
+        suggestionsBox.style.display = 'block';
+      } else {
+        suggestionsBox.style.display = 'none';
+      }
+    }
+
+    // Select suggestion
+    function selectSuggestion(provider) {
+      document.getElementById('providerInput').value = provider;
+      document.getElementById('providerSuggestions').style.display = 'none';
+      checkFormValidity();
+    }
+
+    // Calculate debt summary
+    function calculateDebtSummary() {
+      const amount = parseFloat(document.getElementById('amountInput').value) || 0;
+      const interestRate = parseFloat(document.querySelector('input[name="interestRate"]').value) || 0;
+      
+      if (amount > 0 && interestRate > 0) {
+        const monthlyInterest = (amount * (interestRate / 100)) / 12;
+        const annualInterest = amount * (interestRate / 100);
+        const yearsToPay = amount / (monthlyInterest * 12);
+        
+        document.getElementById('monthlyPayment').textContent = `£${monthlyInterest.toFixed(2)}`;
+        document.getElementById('annualInterest').textContent = `£${annualInterest.toFixed(2)}`;
+        document.getElementById('yearsToPay').textContent = `${yearsToPay.toFixed(1)} years`;
+        document.getElementById('debtSummary').style.display = 'block';
+      } else if (amount > 0) {
+        document.getElementById('monthlyPayment').textContent = '£0.00';
+        document.getElementById('annualInterest').textContent = '£0.00';
+        document.getElementById('yearsToPay').textContent = 'N/A';
+        document.getElementById('debtSummary').style.display = 'block';
+      } else {
+        document.getElementById('debtSummary').style.display = 'none';
+      }
+    }
+
+    // Check form validity
+    function checkFormValidity() {
+      const type = document.getElementById('debtType').value;
+      const provider = document.getElementById('providerInput').value.trim();
+      const amount = document.getElementById('amountInput').value;
+      
+      const isValid = type && provider && amount && parseFloat(amount) > 0;
+      document.getElementById('submitBtn').disabled = !isValid;
+      
+      // Calculate debt summary if needed
+      if (isValid) {
+        calculateDebtSummary();
+      }
+      
+      return isValid;
+    }
+
+    // Form submission
+    document.getElementById('addDebtForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      if (!checkFormValidity()) {
+        Swal.fire({
+          icon: 'warning',
+          title: 'Incomplete Form',
+          text: 'Please fill in all required fields',
+          confirmButtonColor: '#e74a3b'
+        });
+        return;
+      }
+      
+      // Show loading state
+      const submitBtn = document.getElementById('submitBtn');
+      const originalText = submitBtn.innerHTML;
+      submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Adding...';
+      submitBtn.disabled = true;
+      
+      // Submit form
+      this.submit();
+    });
+
+    // Event listeners
+    document.addEventListener('DOMContentLoaded', function() {
+      const providerInput = document.getElementById('providerInput');
+      const amountInput = document.getElementById('amountInput');
+      const interestInput = document.querySelector('input[name="interestRate"]');
+      const dueDateInput = document.getElementById('dueDateInput');
+      
+      // Set due date to next month by default
+      const nextMonth = new Date();
+      nextMonth.setMonth(nextMonth.getMonth() + 1);
+      dueDateInput.value = nextMonth.toISOString().split('T')[0];
+      
+      providerInput.addEventListener('input', function() {
+        showSuggestions(this, selectedType);
+        checkFormValidity();
+      });
+      
+      providerInput.addEventListener('focus', function() {
+        if (this.value.length >= 2) {
+          showSuggestions(this, selectedType);
+        }
+      });
+      
+      // Close suggestions when clicking outside
+      document.addEventListener('click', function(e) {
+        if (!e.target.closest('.position-relative')) {
+          document.getElementById('providerSuggestions').style.display = 'none';
+        }
+      });
+      
+      // Validate numeric inputs
+      amountInput.addEventListener('input', function() {
+        checkFormValidity();
+      });
+      
+      interestInput.addEventListener('input', function() {
+        checkFormValidity();
+      });
+    });
+
+    // Auto-select type if provided in URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const typeParam = urlParams.get('type');
+    if (typeParam && (typeParam === 'credit_card' || typeParam === 'mortgage')) {
+      selectDebtType(typeParam);
+    }
+
+    // Handle back navigation warning
+    let formChanged = false;
+    const formInputs = document.querySelectorAll('#addDebtForm input, #addDebtForm select');
+    formInputs.forEach(input => {
+      input.addEventListener('input', () => {
+        formChanged = true;
+      });
+    });
+
+    window.addEventListener('beforeunload', (e) => {
+      if (formChanged) {
+        e.preventDefault();
+        e.returnValue = '';
+      }
+    });
+  </script>
+</body>
+
+</html>

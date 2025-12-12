@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="description" content="Edit Insurance" />
+    <meta name="author" content="Your Company" />
+
+    <title>Edit Insurance - Financial Dashboard</title>
+
+    <!-- Custom fonts -->
+    <link href="/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css?family=Nunito:200,300,400,600,700,800,900" rel="stylesheet" />
+
+    <!-- Custom styles -->
+    <link href="/css/sb-admin-2.min.css" rel="stylesheet" />
+
+    <!-- Select2 CSS for better dropdowns -->
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <style>
+        /* Custom Styles for Edit Insurance Page */
+        .insurance-form-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .form-header {
+            background: linear-gradient(135deg, #f6c23e 0%, #dda20a 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 10px 10px 0 0;
+            margin-bottom: 2rem;
+        }
+
+        .form-header h1 {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-header p {
+            opacity: 0.9;
+        }
+
+        .insurance-form-card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #5a5c69;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-control,
+        .form-select {
+            border: 2px solid #e3e6f0;
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #36b9cc;
+            box-shadow: 0 0 0 0.2rem rgba(54, 185, 204, 0.25);
+        }
+
+        .required::after {
+            content: " *";
+            color: #e74a3b;
+        }
+
+        .form-text {
+            font-size: 0.875rem;
+            color: #858796;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #f6c23e 0%, #dda20a 100%);
+            border: none;
+            padding: 0.75rem 2rem;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(246, 194, 62, 0.4);
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        .char-count {
+            text-align: right;
+            font-size: 0.875rem;
+            color: #858796;
+            margin-top: 0.25rem;
+        }
+
+        /* Select2 Customization */
+        .select2-container--default .select2-selection--single {
+            border: 2px solid #e3e6f0;
+            border-radius: 8px;
+            height: 46px !important;
+            display: flex !important;
+            align-items: center !important;
+        }
+
+        .select2-container--default .select2-selection--single .select2-selection__rendered {
+            line-height: 1.5 !important;
+            padding-left: 12px !important;
+        }
+
+        .select2-container--default .select2-selection--single .select2-selection__arrow {
+            height: 44px !important;
+        }
+
+        .select2-container--default .select2-selection--single .select2-selection__placeholder {
+            color: #6c757d;
+        }
+
+        .select2-container--default.select2-container--focus .select2-selection--single {
+            border-color: #36b9cc !important;
+            box-shadow: 0 0 0 0.2rem rgba(54, 185, 204, 0.25) !important;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .form-header {
+                padding: 1.5rem 1rem;
+            }
+
+            .insurance-form-card {
+                padding: 1.5rem;
+            }
+        }
+
+        /* Alert for form validation */
+        .error-message {
+            color: #e74a3b;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+            display: none;
+        }
+
+        .form-control.error,
+        .form-select.error {
+            border-color: #e74a3b;
+        }
+
+        .form-control.valid,
+        .form-select.valid {
+            border-color: #1cc88a;
+        }
+
+        /* Status badge */
+        .status-badge {
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-left: 1rem;
+        }
+
+        .status-active {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .status-expired {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        .status-upcoming {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+
+        /* Insurance info card */
+        .insurance-info-card {
+            background: #f8f9fc;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border-left: 4px solid #36b9cc;
+        }
+
+        .insurance-info-card h5 {
+            color: #5a5c69;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #e3e6f0;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px dashed #e3e6f0;
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: #5a5c69;
+        }
+
+        .info-value {
+            color: #858796;
+        }
+
+        /* Loading overlay */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        .spinner-border {
+            width: 3rem;
+            height: 3rem;
+        }
+    </style>
+</head>
+
+<body id="page-top">
+
+    <!-- Page Wrapper -->
+    <div id="wrapper">
+
+        <!-- Sidebar -->
+        <%- include('../../layout/user/sidebar.js') %>
+            <!-- End Sidebar -->
+
+            <!-- Content Wrapper -->
+            <div id="content-wrapper" class="d-flex flex-column">
+
+                <!-- Main Content -->
+                <div id="content" style="background-color: #f8f9fc;">
+
+                    <!-- Topbar -->
+                    <%- include('../../layout/user/navbar.ejs') %>
+                        <!-- End Topbar -->
+
+                        <!-- Begin Page Content -->
+                        <div class="container-fluid py-4">
+                            <div class="insurance-form-container">
+
+                                <!-- Loading Overlay -->
+                                <div class="loading-overlay" id="loadingOverlay">
+                                    <div class="spinner-border text-warning" role="status">
+                                        <span class="sr-only">Loading...</span>
+                                    </div>
+                                </div>
+
+                                <!-- Form Header -->
+                                <div class="form-header d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h1><i class="fas fa-edit mr-2"></i>Edit Insurance Policy</h1>
+                                        <p>Update the details of your insurance policy</p>
+                                    </div>
+                                    <a href="/insurances" class="btn btn-light">
+                                        <i class="fas fa-arrow-left mr-2"></i>Back to Insurances
+                                    </a>
+                                </div>
+
+                                <!-- Insurance Info Card -->
+                                <div class="insurance-info-card">
+                                    <h5><i class="fas fa-info-circle mr-2"></i>Current Policy Information</h5>
+                                    <div class="info-row">
+                                        <span class="info-label">Policy Number:</span>
+                                        <span class="info-value font-weight-bold"><%= insurance.policyNumber %></span>
+                                    </div>
+                                    <div class="info-row">
+                                        <span class="info-label">Added:</span>
+                                        <span class="info-value"><%= new Date(insurance.createdAt).toLocaleDateString('en-GB', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }) %></span>
+                                    </div>
+                                    <div class="info-row">
+                                        <span class="info-label">Last Updated:</span>
+                                        <span class="info-value"><%= new Date(insurance.updatedAt).toLocaleDateString('en-GB', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }) %></span>
+                                    </div>
+                                    <% 
+                                        // Calculate status
+                                        const today = new Date();
+                                        const startDate = new Date(insurance.startDate);
+                                        const endDate = new Date(insurance.endDate);
+                                        let status = '';
+                                        let statusClass = '';
+                                        
+                                        if (today > endDate) {
+                                            status = 'Expired';
+                                            statusClass = 'status-expired';
+                                        } else if (today >= startDate && today <= endDate) {
+                                            status = 'Active';
+                                            statusClass = 'status-active';
+                                        } else {
+                                            status = 'Upcoming';
+                                            statusClass = 'status-upcoming';
+                                        }
+                                    %>
+                                    <div class="info-row">
+                                        <span class="info-label">Current Status:</span>
+                                        <span class="info-value">
+                                            <span class="status-badge <%= statusClass %>"><%= status %></span>
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <!-- Insurance Form -->
+                                <div class="insurance-form-card">
+                                    <form id="insuranceForm" action="/edit-insurances/<%=insurance._id%>" method="post">
+                                        <!-- Insurance Type Selection -->
+                                        <div class="mb-4">
+                                            <label class="form-label required">Insurance Type</label>
+                                            <select class="form-select" id="type" name="type" required>
+                                                <option value="<%= insurance.type %>"><%= insurance.type %></option>
+                                                <!-- <option value="life_insurance" <%= insurance.type === 'life_insurance' ? 'selected' : '' %>>Life Insurance</option>
+                                                <option value="home_insurance" <%= insurance.type === 'home_insurance' ? 'selected' : '' %>>Home Insurance</option>
+                                                <option value="health_insurance" <%= insurance.type === 'health_insurance' ? 'selected' : '' %>>Health Insurance</option>
+                                                <option value="car_insurance" <%= insurance.type === 'car_insurance' ? 'selected' : '' %>>Car Insurance</option>
+                                                <option value="travel_insurance" <%= insurance.type === 'travel_insurance' ? 'selected' : '' %>>Travel Insurance</option>
+                                                <option value="other" <%= insurance.type === 'other' ? 'selected' : '' %>>Other Insurance</option> -->
+                                            </select>
+                                            <div class="form-text">Select the type of insurance</div>
+                                            <div class="error-message" id="typeError"></div>
+                                        </div>
+
+                                        <!-- Insurance Provider -->
+                                        <div class="mb-4">
+                                            <label class="form-label required">Insurance Provider</label>
+                                            <input type="text" class="form-control provider-select" id="provider" name="provider" value="<%=insurance.provider%>" readonly>
+                                            <!-- <select class="form-control provider-select" id="provider" name="provider" required>
+                                                <option value="<%=insurance.provider%>"><%=insurance.provider%></option>
+                                                
+                                            </select> -->
+                                            <div class="form-text" id="providerHelp">
+                                                Select or type to search for insurance providers
+                                            </div>
+                                            <div class="error-message" id="providerError"></div>
+                                        </div>
+
+                                        <!-- Policy Number -->
+                                        <div class="mb-4">
+                                            <label class="form-label required">Policy Number</label>
+                                            <input type="text" class="form-control" id="policyNumber" name="policyNumber"
+                                                value="<%= insurance.policyNumber %>" required>
+                                            <div class="form-text">Enter your unique policy number</div>
+                                            <div class="error-message" id="policyNumberError"></div>
+                                        </div>
+
+                                        <!-- Coverage Amount -->
+                                        <div class="mb-4">
+                                            <label class="form-label required">Coverage Amount (£)</label>
+                                            <div class="input-group">
+                                                <div class="input-group-prepend">
+                                                    <span class="input-group-text">£</span>
+                                                </div>
+                                                <input type="number" class="form-control"  name="coverageAmount"
+                                                    value="<%= insurance.coverageAmount %>" step="1000" min="0" required>
+                                            </div>
+                                            <div class="form-text">Enter the total coverage amount</div>
+                                            <div class="error-message" id="coverageAmountError"></div>
+                                        </div>
+
+                                        <!-- Monthly Premium -->
+                                        <div class="mb-4">
+                                            <label class="form-label required">Monthly Premium (£)</label>
+                                            <div class="input-group">
+                                                <div class="input-group-prepend">
+                                                    <span class="input-group-text">£</span>
+                                                </div>
+                                                <input type="number" class="form-control" id="monthlyPremium" name="monthlyPremium"
+                                                    value="<%= insurance.monthlyPremium %>" step="0.01" min="0.01" required>
+                                                <div class="input-group-append">
+                                                    <span class="input-group-text">per month</span>
+                                                </div>
+                                            </div>
+                                            <div class="form-text">Enter how much you pay monthly</div>
+                                            <div class="error-message" id="monthlyPremiumError"></div>
+                                        </div>
+
+                                        <!-- Dates -->
+                                        <div class="row mb-4">
+                                            <div class="col-md-6">
+                                                <label class="form-label required">Start Date</label>
+                                                <input type="date" class="form-control" id="startDate" name="startDate"
+                                                    value="<%= new Date(insurance.startDate).toISOString().split('T')[0] %>" required>
+                                                <div class="error-message" id="startDateError"></div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="form-label required">End Date</label>
+                                                <input type="date" class="form-control" id="endDate" name="endDate"
+                                                    value="<%= new Date(insurance.endDate).toISOString().split('T')[0] %>" required>
+                                                <div class="error-message" id="endDateError"></div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Additional Field based on type -->
+                                        <div class="mb-4" id="dynamicFieldContainer">
+                                            <!-- Dynamic field will be inserted here -->
+                                        </div>
+
+                                        <!-- Notes -->
+                                        <div class="mb-4">
+                                            <label class="form-label">Additional Notes (Optional)</label>
+                                            <textarea class="form-control" id="notes" name="notes" rows="3"
+                                                placeholder="Add any additional details about this policy..."
+                                                maxlength="500"><%= insurance.notes || '' %></textarea>
+                                            <div class="char-count" id="charCount"><%= (insurance.notes || '').length %>/500 characters</div>
+                                            <div class="error-message" id="notesError"></div>
+                                        </div>
+
+                                        <!-- Form Actions -->
+                                        <div class="d-flex justify-content-between align-items-center pt-3 border-top">
+                                            <div>
+                                                <button type="button" class="btn btn-danger" id="deleteBtn" data-id="<%= insurance._id %>" 
+                                                        data-name="<%= insurance.provider %>" data-policy="<%= insurance.policyNumber %>">
+                                                    <i class="fas fa-trash mr-2"></i>Delete Policy
+                                                </button>
+                                            </div>
+                                            <div>
+                                                <a href="/insurances" class="btn btn-secondary mr-2">
+                                                    <i class="fas fa-times mr-2"></i>Cancel
+                                                </a>
+                                                <button type="submit" class="btn btn-submit" >
+                                                    <i class="fas fa-save mr-2"></i>Update Insurance
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+
+                                <!-- Popular Insurance Providers -->
+                                <div class="card mb-4">
+                                    <div class="card-header">
+                                        <h5 class="mb-0"><i class="fas fa-lightbulb mr-2"></i>Popular Insurance Providers</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-md-4">
+                                                <h6><i class="fas fa-heartbeat text-danger mr-2"></i>Life Insurance</h6>
+                                                <ul class="list-unstyled small">
+                                                    <li>• Aviva</li>
+                                                    <li>• Royal London</li>
+                                                    <li>• Legal & General</li>
+                                                    <li>• Scottish Widows</li>
+                                                </ul>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <h6><i class="fas fa-home text-primary mr-2"></i>Home Insurance</h6>
+                                                <ul class="list-unstyled small">
+                                                    <li>• Admiral</li>
+                                                    <li>• Direct Line</li>
+                                                    <li>• Halifax</li>
+                                                    <li>• Hastings Direct</li>
+                                                </ul>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <h6><i class="fas fa-car text-success mr-2"></i>Car Insurance</h6>
+                                                <ul class="list-unstyled small">
+                                                    <li>• Admiral</li>
+                                                    <li>• Direct Line</li>
+                                                    <li>• Churchill</li>
+                                                    <li>• Aviva</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                        <!-- /.container-fluid -->
+
+                </div>
+                <!-- End Main Content -->
+
+                <!-- Footer -->
+                <%- include('../../layout/user/footer.ejs') %>
+                    <!-- End Footer -->
+            </div>
+            <!-- End Content Wrapper -->
+    </div>
+    <!-- End Page Wrapper -->
+
+    <!-- Scroll to Top Button-->
+    <a class="scroll-to-top rounded" href="#page-top">
+        <i class="fas fa-angle-up"></i>
+    </a>
+
+    <!-- Bootstrap core JS -->
+    <script src="/vendor/jquery/jquery.min.js"></script>
+    <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Core plugin JavaScript -->
+    <script src="/vendor/jquery-easing/jquery.easing.min.js"></script>
+
+    <!-- Custom scripts for all pages-->
+    <script src="/js/sb-admin-2.min.js"></script>
+
+    <!-- Select2 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+</body>
+
+</html>

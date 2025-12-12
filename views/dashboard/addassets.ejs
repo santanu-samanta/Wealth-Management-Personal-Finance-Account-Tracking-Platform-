@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <meta name="description" content="Add New Asset" />
+  <meta name="author" content="Your Company" />
+
+  <title>Add Asset - Financial Dashboard</title>
+
+  <!-- Custom fonts -->
+  <link href="/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css?family=Nunito:200,300,400,600,700,800,900" rel="stylesheet" />
+
+  <!-- Custom styles -->
+  <link href="/css/sb-admin-2.min.css" rel="stylesheet" />
+
+  <!-- Select2 CSS for better dropdowns -->
+  <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+  <style>
+    /* Custom Styles for Add Asset Page */
+    .asset-form-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .form-header {
+      background: linear-gradient(135deg, #4e73df 0%, #224abe 100%);
+      color: white;
+      padding: 2rem;
+      border-radius: 10px 10px 0 0;
+      margin-bottom: 2rem;
+    }
+
+    .form-header h1 {
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .form-header p {
+      opacity: 0.9;
+    }
+
+    .asset-form-card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+      padding: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .form-label {
+      font-weight: 600;
+      color: #5a5c69;
+      margin-bottom: 0.5rem;
+    }
+
+    .form-control,
+    .form-select {
+      border: 2px solid #e3e6f0;
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      transition: all 0.3s ease;
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+      border-color: #4e73df;
+      box-shadow: 0 0 0 0.2rem rgba(78, 115, 223, 0.25);
+    }
+
+    .required::after {
+      content: " *";
+      color: #e74a3b;
+    }
+
+    .form-text {
+      font-size: 0.875rem;
+      color: #858796;
+    }
+
+    .btn-submit {
+      background: linear-gradient(135deg, #4e73df 0%, #224abe 100%);
+      border: none;
+      padding: 0.75rem 2rem;
+      font-weight: 600;
+      font-size: 1.1rem;
+      transition: all 0.3s ease;
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(78, 115, 223, 0.4);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .char-count {
+      text-align: right;
+      font-size: 0.875rem;
+      color: #858796;
+      margin-top: 0.25rem;
+    }
+
+    /* Select2 Customization */
+    .select2-container--default .select2-selection--single {
+      border: 2px solid #e3e6f0;
+      border-radius: 8px;
+      height: calc(2.25rem + 14px);
+      padding: 0.75rem 1rem;
+    }
+
+    .select2-container--default .select2-selection--single .select2-selection__rendered {
+      line-height: 1.5;
+      padding-left: 0;
+    }
+
+    .select2-container--default .select2-selection--single .select2-selection__arrow {
+      height: calc(2.25rem + 14px);
+    }
+
+    .select2-container--default.select2-container--focus .select2-selection--single {
+      border-color: #4e73df;
+      box-shadow: 0 0 0 0.2rem rgba(78, 115, 223, 0.25);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .form-header {
+        padding: 1.5rem 1rem;
+      }
+      
+      .asset-form-card {
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+
+<body id="page-top">
+
+  <!-- Page Wrapper -->
+  <div id="wrapper">
+
+    <!-- Sidebar -->
+    <%- include('../layout/user/sidebar.js') %>
+    <!-- End Sidebar -->
+
+    <!-- Content Wrapper -->
+    <div id="content-wrapper" class="d-flex flex-column">
+
+      <!-- Main Content -->
+      <div id="content" style="background-color: #f8f9fc;">
+
+        <!-- Topbar -->
+        <%- include('../layout/user/navbar.ejs') %>
+        <!-- End Topbar -->
+
+        <!-- Begin Page Content -->
+        <div class="container-fluid py-4">
+          <div class="asset-form-container">
+            
+            <!-- Form Header -->
+            <div class="form-header">
+              <h1><i class="fas fa-plus-circle mr-2"></i>Add New Asset</h1>
+              <p>Fill in the details below to add a new asset to your financial portfolio</p>
+            </div>
+
+            <!-- Asset Form -->
+            <div class="asset-form-card">
+              <form action="/add/assets" method="POST"  novalidate>
+                
+                <!-- Asset Type Selection (Dropdown) -->
+                <div class="mb-4">
+                  <label class="form-label required">Asset Type</label>
+                  <select class="form-select" id="type" name="type" required>
+                    <option value="">Select Asset Type</option>
+                    <option value="real_estate">Real Estate</option>
+                    <option value="stocks">Stocks/Shares</option>
+                    <option value="crypto">Cryptocurrency</option>
+                    <option value="savings">Savings/Bank Account</option>
+                    <option value="vehicle">Vehicle</option>
+                    <option value="jewelry">Jewelry</option>
+                    <option value="other">Other</option>
+                  </select>
+                  <div class="form-text">Select the type of asset you want to add</div>
+                  <div class="text-danger mt-2" id="typeError"></div>
+                </div>
+
+                <!-- Asset Name (Searchable Dropdown) -->
+                <div class="mb-4">
+                  <label class="form-label required" id="nameLabel">Asset Name</label>
+                  <select class="form-select" id="name" name="name" required>
+                    <option value="">Search or select asset name</option>
+                    <!-- Options will be populated dynamically based on type -->
+                  </select>
+                  <div class="form-text" id="nameHelp">
+                    Select from popular options or type to search
+                  </div>
+                </div>
+
+                <!-- Asset Value -->
+                <div class="mb-4">
+                  <label class="form-label required">Asset Value (£)</label>
+                  <div class="input-group">
+                    <div class="input-group-prepend">
+                      <span class="input-group-text">£</span>
+                    </div>
+                    <input type="number" 
+                           class="form-control" 
+                           name="value" 
+                           step="0.01" 
+                           min="0" 
+                           placeholder="0.00"
+                           required>
+                  </div>
+                  <div class="form-text">Enter the current value of your asset</div>
+                </div>
+
+                <!-- Description -->
+                <div class="mb-4">
+                  <label class="form-label">Description (Optional)</label>
+                  <textarea class="form-control" 
+                            name="description" 
+                            rows="4" 
+                            placeholder="Add any additional description about this asset..."
+                            maxlength="500"></textarea>
+                  <div class="char-count">0/500 characters</div>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="d-flex justify-content-between align-items-center">
+                  <a href="/assets" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left mr-2"></i>Back to Assets
+                  </a>
+                  <button type="submit" class="btn btn-submit" id="submitBtn">
+                    <i class="fas fa-save mr-2"></i>Add Asset
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Popular Assets Info -->
+            <div class="card mb-4">
+              <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-lightbulb mr-2"></i>Popular Asset Examples</h5>
+              </div>
+              <div class="card-body">
+                <div class="row">
+                  <div class="col-md-6">
+                    <h6><i class="fas fa-home text-info mr-2"></i>Real Estate</h6>
+                    <ul class="list-unstyled">
+                      <li>• Family Home</li>
+                      <li>• Rental Property</li>
+                      <li>• Vacation Home</li>
+                      <li>• Commercial Property</li>
+                    </ul>
+                  </div>
+                  <div class="col-md-6">
+                    <h6><i class="fas fa-chart-line text-primary mr-2"></i>Stocks/Shares</h6>
+                    <ul class="list-unstyled">
+                      <li>• Apple (AAPL)</li>
+                      <li>• Tesla (TSLA)</li>
+                      <li>• Vanguard S&P 500</li>
+                      <li>• FTSE 100 Index</li>
+                    </ul>
+                  </div>
+                  <div class="col-md-6">
+                    <h6><i class="fas fa-piggy-bank text-success mr-2"></i>Savings</h6>
+                    <ul class="list-unstyled">
+                      <li>• Barclays Savings</li>
+                      <li>• Marcus Savings</li>
+                      <li>• HSBC Current Account</li>
+                      <li>• Monzo Pot</li>
+                    </ul>
+                  </div>
+                  <div class="col-md-6">
+                    <h6><i class="fas fa-car text-warning mr-2"></i>Vehicle</h6>
+                    <ul class="list-unstyled">
+                      <li>• Family Car</li>
+                      <li>• Motorcycle</li>
+                      <li>• Boat</li>
+                      <li>• RV/Camper</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+        <!-- /.container-fluid -->
+
+      </div>
+      <!-- End Main Content -->
+
+      <!-- Footer -->
+      <%- include('../layout/user/footer.ejs') %>
+      <!-- End Footer -->
+    </div>
+    <!-- End Content Wrapper -->
+  </div>
+  <!-- End Page Wrapper -->
+
+  <!-- Scroll to Top Button-->
+  <a class="scroll-to-top rounded" href="#page-top">
+    <i class="fas fa-angle-up"></i>
+  </a>
+
+  <!-- Bootstrap core JS -->
+  <script src="/vendor/jquery/jquery.min.js"></script>
+  <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Core plugin JavaScript -->
+  <script src="/vendor/jquery-easing/jquery.easing.min.js"></script>
+
+  <!-- Select2 JS for better dropdowns -->
+  <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+  <!-- Custom scripts for all pages-->
+  <script src="/js/sb-admin-2.min.js"></script>
+
+
+<!-- SweetAlert2 -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+ <%if(success_mssg[0]){%>
+    <script>
+        Swal.fire({
+            icon: 'success',
+            title: 'Success',
+            text: "<%= success_mssg %>"
+        });
+    </script>
+    <!-- <h5 class="alert alert-info" style="color: rgb(83, 184, 153); background-color: rgb(51, 103, 87);">
+                <%=success_mssg%>
+            </h5> -->
+    <%}%>
+        <%if(error_mssg[0]){%>
+            <script>
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error',
+                    text: "<%=error_mssg%>"
+                });
+            </script>
+            <!-- <h5 class="alert alert-danger" style="color: black; ">
+                        <%=error_mssg%>
+                    </h5> -->
+            <%}%>
+                <%if(warning_mssg[0]){%>
+                    <script>
+                        Swal.fire({
+                            icon: 'warning',
+                            title: 'Warning',
+                            text: "<%=warning_mssg%>"
+                        });
+                    </script>
+                    <!-- <h5 class="alert alert-danger" style="color: black; ">
+                        <%=warning_mssg%>
+                    </h5> -->
+                    <%}%>
+
+  <script>
+    // Asset data for dropdowns
+    const assetOptions = {
+      real_estate: [
+        "Family Home", 
+        "Rental Property", 
+        "Vacation Home", 
+        "Commercial Property",
+        "Land Plot",
+        "Apartment/Condo"
+      ],
+      stocks: [
+        "Apple (AAPL)",
+        "Tesla (TSLA)",
+        "Microsoft (MSFT)",
+        "Amazon (AMZN)",
+        "Google (GOOGL)",
+        "Vanguard S&P 500 (VOO)",
+        "FTSE 100 Index",
+        "Investment Portfolio",
+        "Retirement Account"
+      ],
+      crypto: [
+        "Bitcoin (BTC)",
+        "Ethereum (ETH)",
+        "Cardano (ADA)",
+        "Solana (SOL)",
+        "Polkadot (DOT)",
+        "Crypto Wallet",
+        "Crypto Portfolio"
+      ],
+      savings: [
+        "Barclays Savings",
+        "Marcus Savings",
+        "HSBC Current Account",
+        "Lloyds Bank Account",
+        "Natwest Savings",
+        "Monzo Pot",
+        "Starling Account",
+        "Revolut Account",
+        "Cash Savings"
+      ],
+      vehicle: [
+        "Family Car",
+        "Sports Car",
+        "Motorcycle",
+        "Boat",
+        "RV/Camper",
+        "Classic Car",
+        "Motorhome"
+      ],
+      jewelry: [
+        "Diamond Ring",
+        "Gold Necklace",
+        "Rolex Watch",
+        "Pearl Earrings",
+        "Silver Bracelet",
+        "Family Heirloom"
+      ],
+      other: [
+        "Art Collection",
+        "Antique Furniture",
+        "Collectibles",
+        "Business Equipment",
+        "Intellectual Property",
+        "Other Assets"
+      ]
+    };
+
+    // Initialize Select2 for dropdowns
+    $(document).ready(function() {
+      // Initialize asset type dropdown
+      $('#type').select2({
+        placeholder: "Select Asset Type",
+        allowClear: false
+      });
+
+      // Initialize asset name dropdown (will be populated dynamically)
+      $('#name').select2({
+        placeholder: "Search or select asset name",
+        allowClear: false,
+        tags: true, // Allow custom entries
+        createTag: function (params) {
+          return {
+            id: params.term,
+            text: params.term,
+            newTag: true
+          };
+        }
+      });
+
+      // Update asset name options when type changes
+      $('#type').on('change', function() {
+        const selectedType = $(this).val();
+        const nameSelect = $('#name');
+        
+        // Clear existing options
+        nameSelect.empty();
+        nameSelect.append('<option value="">Search or select asset name</option>');
+        
+        if (selectedType && assetOptions[selectedType]) {
+          // Add options for the selected type
+          assetOptions[selectedType].forEach(option => {
+            nameSelect.append(new Option(option, option));
+          });
+          
+          // Update help text
+          $('#nameHelp').text(`Select from popular ${selectedType.replace('_', ' ')} options or type to add custom`);
+          
+          // Update label
+          let labelText = 'Asset Name';
+          switch(selectedType) {
+            case 'real_estate':
+              labelText = 'Property Name';
+              break;
+            case 'stocks':
+              labelText = 'Stock/Investment Name';
+              break;
+            case 'savings':
+              labelText = 'Bank/Account Name';
+              break;
+            case 'vehicle':
+              labelText = 'Vehicle Name';
+              break;
+          }
+          $('#nameLabel').html(`${labelText} <span class="required">*</span>`);
+        }
+        
+        // Reinitialize Select2
+        nameSelect.trigger('change');
+      });
+
+      // Character count for description
+      $('textarea[name="description"]').on('input', function() {
+        const charCount = $(this).val().length;
+        $('.char-count').text(`${charCount}/500 characters`);
+      });
+
+      // Form validation on input
+      $('#type, #name, input[name="value"]').on('change input', function() {
+        validateForm();
+      });
+
+      // Auto-select type if provided in URL
+      const urlParams = new URLSearchParams(window.location.search);
+      const typeParam = urlParams.get('type');
+      if (typeParam && Object.keys(assetOptions).includes(typeParam)) {
+        $('#type').val(typeParam).trigger('change');
+      }
+
+      // Simple form validation - disable submit button if not valid
+      function validateForm() {
+        const type = $('#type').val();
+        const name = $('#name').val();
+        const value = $('input[name="value"]').val();
+        
+        const isValid = type && name && value && parseFloat(value) > 0;
+        $('#submitBtn').prop('disabled', !isValid);
+        
+        return isValid;
+      }
+
+      // Just add loading state on submit, don't prevent default
+      $('form').on('submit', function() {
+        const submitBtn = $('#submitBtn');
+        const isValid = validateForm();
+        
+        if (isValid) {
+          submitBtn.html('<i class="fas fa-spinner fa-spin mr-2"></i>Adding...');
+          submitBtn.prop('disabled', true);
+        }
+        // Let the form submit normally - this will trigger the backend
+        // and show the flash messages from your EJS template
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="description" content="User Profile" />
+    <meta name="author" content="Your Company" />
+
+    <title>My Profile - Financial Dashboard</title>
+
+    <!-- Custom fonts -->
+    <link href="/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css?family=Nunito:200,300,400,600,700,800,900" rel="stylesheet" />
+
+    <!-- Custom styles -->
+    <link href="/css/sb-admin-2.min.css" rel="stylesheet" />
+
+    <!-- Cropper.js CSS for image cropping -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.12/cropper.min.css" rel="stylesheet" />
+
+    <style>
+        /* Profile Page Styles */
+        .profile-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .profile-header {
+            background: linear-gradient(135deg, #4e73df 0%, #224abe 100%);
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: 10px 10px 0 0;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .profile-header h1 {
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-header p {
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+
+        .profile-card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Profile Image Section */
+        .profile-image-section {
+            text-align: center;
+            padding: 2rem;
+            border-bottom: 2px solid #f8f9fc;
+            margin-bottom: 2rem;
+        }
+
+        .profile-image-wrapper {
+            position: relative;
+            display: inline-block;
+            width: 200px;
+            height: 200px;
+            margin: 0 auto;
+        }
+
+        .profile-image {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid white;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .profile-image-placeholder {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #4e73df 0%, #224abe 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 5px solid white;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            color: white;
+            font-size: 4rem;
+            font-weight: bold;
+        }
+
+        .image-upload-btn {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #4e73df;
+            color: white;
+            border: 3px solid white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .image-upload-btn:hover {
+            background: #224abe;
+            transform: scale(1.1);
+        }
+
+        .image-upload-btn i {
+            font-size: 1.2rem;
+        }
+
+        /* Profile Info Cards */
+        .info-card {
+            background: #f8f9fc;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid #4e73df;
+        }
+
+        .info-card h6 {
+            color: #4e73df;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .info-card h6 i {
+            margin-right: 0.5rem;
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #e3e6f0;
+        }
+
+        .info-item:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: #5a5c69;
+            flex: 0 0 200px;
+        }
+
+        .info-value {
+            color: #858796;
+            flex: 1;
+        }
+
+        .info-actions {
+            flex: 0 0 100px;
+            text-align: right;
+        }
+
+        /* Edit Button */
+        .btn-edit {
+            background: #4e73df;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .btn-edit:hover {
+            background: #224abe;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-edit:disabled {
+            background: #858796;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Edit Form Styles */
+        .edit-form-container {
+            display: none;
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            border: 2px solid #e3e6f0;
+        }
+
+        .edit-form-container.show {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Form Styles */
+        .form-label {
+            font-weight: 600;
+            color: #5a5c69;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-control {
+            border: 2px solid #e3e6f0;
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: #4e73df;
+            box-shadow: 0 0 0 0.2rem rgba(78, 115, 223, 0.25);
+        }
+
+        .form-text {
+            font-size: 0.875rem;
+        }
+
+        .btn-save {
+            background: #1cc88a;
+            color: white;
+            border: none;
+            padding: 0.5rem 1.5rem;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-save:hover {
+            background: #13855c;
+            transform: translateY(-2px);
+        }
+
+        .btn-cancel {
+            background: #858796;
+            color: white;
+            border: none;
+            padding: 0.5rem 1.5rem;
+            border-radius: 6px;
+            font-weight: 600;
+            margin-right: 0.5rem;
+            transition: all 0.3s;
+        }
+
+        .btn-cancel:hover {
+            background: #6c757d;
+            transform: translateY(-2px);
+        }
+
+        /* Password toggle */
+        .password-input {
+            position: relative;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #6c757d;
+            cursor: pointer;
+            z-index: 2;
+        }
+
+        /* Other existing styles remain the same... */
+    </style>
+</head>
+
+<body id="page-top">
+
+    <!-- Page Wrapper -->
+    <div id="wrapper">
+
+        <!-- Sidebar -->
+        <%- include('../layout/user/sidebar.js') %>
+            <!-- End Sidebar -->
+
+            <!-- Content Wrapper -->
+            <div id="content-wrapper" class="d-flex flex-column">
+
+                <!-- Main Content -->
+                <div id="content" style="background-color: #f8f9fc;">
+
+                    <!-- Topbar -->
+                    <%- include('../layout/user/navbar.ejs') %>
+                        <!-- End Topbar -->
+
+                        <!-- Begin Page Content -->
+                        <div class="container-fluid py-4">
+                            <div class="profile-container">
+
+                                <!-- Alert Messages -->
+                                <% if(success_mssg) { %>
+                                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                                        <i class="fas fa-check-circle mr-2"></i>
+                                        <%= success_mssg %>
+                                            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                                <span aria-hidden="true">&times;</span>
+                                            </button>
+                                    </div>
+                                    <% } %>
+
+                                        <% if(error_mssg) { %>
+                                            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                                                <i class="fas fa-exclamation-circle mr-2"></i>
+                                                <%= error_mssg %>
+                                                    <button type="button" class="close" data-dismiss="alert"
+                                                        aria-label="Close">
+                                                        <span aria-hidden="true">&times;</span>
+                                                    </button>
+                                            </div>
+                                            <% } %>
+
+                                                <!-- Profile Header -->
+                                                <div class="profile-header">
+                                                    <h1><i class="fas fa-user-circle mr-2"></i>My Profile</h1>
+                                                    <p>View and manage your personal information and account settings
+                                                    </p>
+                                                </div>
+
+                                                <!-- Profile Card -->
+                                                <div class="profile-card">
+                                                    <!-- Profile Image Section -->
+                                                    <div class="profile-image-section">
+                                                        <div class="profile-image-wrapper">
+                                                            <% if(user.image && user.image.trim() !=='' ) { %>
+                                                                <img src="<%= user.image %>" alt="Profile Picture"
+                                                                    class="profile-image" id="profileImage">
+                                                                <% } else { %>
+                                                                    <div class="profile-image-placeholder"
+                                                                        id="profilePlaceholder">
+                                                                        <%= user.firstName.charAt(0).toUpperCase() +
+                                                                            user.lastName.charAt(0).toUpperCase() %>
+                                                                    </div>
+                                                                    <% } %>
+                                                                        <div class="image-upload-btn"
+                                                                            id="imageUploadBtn" data-toggle="modal"
+                                                                            data-target="#imageModal">
+                                                                            <i class="fas fa-camera"></i>
+                                                                        </div>
+                                                        </div>
+                                                        <h3 class="mt-3 mb-1">
+                                                            <%= user.firstName %>
+                                                                <%= user.lastName %>
+                                                        </h3>
+                                                        <p class="text-muted">
+                                                            <%= user.email %>
+                                                        </p>
+                                                    </div>
+
+                                                    <!-- Main Edit Form (Initially hidden) -->
+                                                    <div class="edit-form-container" id="mainEditForm">
+                                                        <form action="/profile/update" method="POST"
+                                                            onsubmit="return validateForm()">
+                                                            <input type="hidden" name="userId" value="<%= user._id %>">
+
+                                                            <div class="row mb-4">
+                                                                <div class="col-md-6">
+                                                                    <h5><i class="fas fa-user mr-2"></i>Personal
+                                                                        Information</h5>
+                                                                    <hr>
+                                                                    <div class="form-group">
+                                                                        <label class="form-label">First Name</label>
+                                                                        <input type="text" class="form-control"
+                                                                            name="firstName" id="editFirstName"
+                                                                            value="<%= user.firstName %>" required>
+                                                                    </div>
+                                                                    <div class="form-group">
+                                                                        <label class="form-label">Last Name</label>
+                                                                        <input type="text" class="form-control"
+                                                                            name="lastName" id="editLastName"
+                                                                            value="<%= user.lastName %>" required>
+                                                                    </div>
+                                                                    <div class="form-group">
+                                                                        <label class="form-label">Email Address</label>
+                                                                        <input type="email" class="form-control"
+                                                                            name="email" id="editEmail"
+                                                                            value="<%= user.email %>" required>
+                                                                    </div>
+                                                                    <div class="form-group">
+                                                                        <label class="form-label">Phone Number</label>
+                                                                        <input type="tel" class="form-control"
+                                                                            name="phone" id="editPhone"
+                                                                            value="<%= user.phone || '' %>">
+                                                                    </div>
+                                                                </div>
+                                                              
+                                                            </div>
+
+                                                            <div
+                                                                class="d-flex justify-content-between align-items-center mt-4 pt-3 border-top">
+                                                                <button type="button" class="btn-cancel"
+                                                                    onclick="cancelEdit()">
+                                                                    Cancel
+                                                                </button>
+                                                                <button type="submit" class="btn-save">
+                                                                    <i class="fas fa-save mr-1"></i>Save All Changes
+                                                                </button>
+                                                            </div>
+                                                        </form>
+                                                    </div>
+
+                                                    <!-- Display Mode -->
+                                                    <div id="displayMode">
+                                                        <!-- Personal Information -->
+                                                        <div class="info-card">
+                                                            <h6><i class="fas fa-user mr-2"></i>Personal Information
+                                                            </h6>
+                                                            <div class="info-item">
+                                                                <div class="info-label">Full Name</div>
+                                                                <div class="info-value">
+                                                                    <%= user.firstName %>
+                                                                        <%= user.lastName %>
+                                                                </div>
+                                                                <div class="info-actions">
+                                                                    <button class="btn-edit" onclick="enableEditMode()">
+                                                                        <i class="fas fa-edit mr-1"></i>Edit Profile
+                                                                    </button>
+                                                                </div>
+                                                            </div>
+
+                                                            <div class="info-item">
+                                                                <div class="info-label">Email Address</div>
+                                                                <div class="info-value">
+                                                                    <%= user.email %>
+                                                                </div>
+                                                                <div class="info-actions">
+                                                                    <span
+                                                                        class="verification-badge <%= user.isVerify ? 'verified' : 'not-verified' %>">
+                                                                        <i
+                                                                            class="fas <%= user.isVerify ? 'fa-check-circle' : 'fa-exclamation-circle' %> mr-1"></i>
+                                                                        <%= user.isVerify ? 'Verified' : 'Not Verified'
+                                                                            %>
+                                                                    </span>
+                                                                </div>
+                                                            </div>
+
+                                                            <div class="info-item">
+                                                                <div class="info-label">Phone Number</div>
+                                                                <div class="info-value">
+                                                                    <%= user.phone || 'Not provided' %>
+                                                                </div>
+                                                            </div>
+
+                                                            <div class="info-item">
+                                                                <div class="info-label">Account Status</div>
+                                                                <div class="info-value">
+                                                                    <% if(user.isBlocked) { %>
+                                                                        <span class="text-danger">Blocked</span>
+                                                                        <% } else { %>
+                                                                            <span class="text-success">Active</span>
+                                                                            <% } %>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                        <!-- Subscription Status -->
+                                                        <div class="info-card">
+                                                            <h6><i class="fas fa-crown mr-2"></i>Subscription</h6>
+                                                            <div class="info-item">
+                                                                <div class="info-label">Status</div>
+                                                                <div class="info-value">
+                                                                    <span
+                                                                        class="subscription-badge <%= user.subscription.status === 'active' ? 'subscription-active' : 'subscription-inactive' %>">
+                                                                        <i
+                                                                            class="fas <%= user.subscription.status === 'active' ? 'fa-check-circle' : 'fa-times-circle' %> mr-1"></i>
+                                                                        <%= user.subscription.status==='active'
+                                                                            ? 'Premium Member' : 'Free Member' %>
+                                                                    </span>
+                                                                </div>
+                                                                <div class="info-actions">
+                                                                    
+                                                                        <a href="/subscription" class="btn-edit">
+                                                                            <i class="fas fa-rocket mr-1"></i>Upgrade
+                                                                        </a>
+                                                                      
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                        <!-- Account Information -->
+                                                        <div class="info-card">
+                                                            <h6><i class="fas fa-info-circle mr-2"></i>Account
+                                                                Information</h6>
+                                                            <div class="info-item">
+                                                                <div class="info-label">Member Since</div>
+                                                                <div class="info-value">
+                                                                    <%= new
+                                                                        Date(user.createdAt).toLocaleDateString('en-US',
+                                                                        { year: 'numeric' , month: 'long' ,
+                                                                        day: 'numeric' }) %>
+                                                                </div>
+                                                            </div>
+                                                            <div class="info-item">
+                                                                <div class="info-label">User ID</div>
+                                                                <div class="info-value">
+                                                                    <small class="text-muted">
+                                                                        <%= user._id %>
+                                                                    </small>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                        <!-- Danger Zone -->
+                                                        <div class="info-card border-left-danger">
+                                                            <h6 class="text-danger"><i
+                                                                    class="fas fa-exclamation-triangle mr-2"></i>Danger
+                                                                Zone</h6>
+                                                            <div class="d-flex flex-wrap gap-2">
+                                                                <a href="/delete-profile" class="btn btn-outline-danger"
+                                                                    onclick="return confirm('Are you sure you want to delete your account? This action cannot be undone.')">
+                                                                    <i class="fas fa-trash-alt mr-1"></i>Delete Account
+                                                                </a>
+                                                                <button class="btn btn-outline-secondary"
+                                                                    onclick="logoutAllDevices()">
+                                                                    <i class="fas fa-sign-out-alt mr-1"></i>Logout All
+                                                                    Devices
+                                                                </button>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                            </div>
+                        </div>
+                        <!-- /.container-fluid -->
+                </div>
+                <!-- End Main Content -->
+
+                <!-- Footer -->
+                <%- include('../layout/user/footer.ejs') %>
+                    <!-- End Footer -->
+            </div>
+            <!-- End Content Wrapper -->
+    </div>
+    <!-- End Page Wrapper -->
+
+    <!-- Scroll to Top Button-->
+    <a class="scroll-to-top rounded" href="#page-top">
+        <i class="fas fa-angle-up"></i>
+    </a>
+
+    <!-- Bootstrap core JS -->
+    <script src="/vendor/jquery/jquery.min.js"></script>
+    <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Core plugin JavaScript -->
+    <script src="/vendor/jquery-easing/jquery.easing.min.js"></script>
+
+    <!-- Custom scripts for all pages-->
+    <script src="/js/sb-admin-2.min.js"></script>
+
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        // Form validation
+        function validateForm() {
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            if (newPassword && newPassword !== confirmPassword) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Password Mismatch',
+                    text: 'New password and confirm password do not match'
+                });
+                return false;
+            }
+
+            if (newPassword && newPassword.length < 8) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Password Too Short',
+                    text: 'Password must be at least 8 characters long'
+                });
+                return false;
+            }
+
+            return true;
+        }
+
+        // Enable edit mode
+        function enableEditMode() {
+            // Hide display mode
+            document.getElementById('displayMode').style.display = 'none';
+
+            // Show edit form
+            const editForm = document.getElementById('mainEditForm');
+            editForm.classList.add('show');
+
+            // Scroll to form
+            editForm.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // Cancel edit
+        function cancelEdit() {
+            // Hide edit form
+            const editForm = document.getElementById('mainEditForm');
+            editForm.classList.remove('show');
+
+            // Show display mode
+            document.getElementById('displayMode').style.display = 'block';
+
+            // Reset form values
+            document.getElementById('editFirstName').value = '<%= user.firstName %>';
+            document.getElementById('editLastName').value = '<%= user.lastName %>';
+            document.getElementById('editEmail').value = '<%= user.email %>';
+            document.getElementById('editPhone').value = '<%= user.phone || "" %>';
+            document.getElementById('currentPassword').value = '';
+            document.getElementById('newPassword').value = '';
+            document.getElementById('confirmPassword').value = '';
+        }
+
+        // Password visibility toggle
+        function togglePassword(inputId) {
+            const input = document.getElementById(inputId);
+            const button = input.parentNode.querySelector('.password-toggle');
+            const icon = button.querySelector('i');
+
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        }
+
+        // Logout all devices
+        function logoutAllDevices() {
+            Swal.fire({
+                title: 'Logout All Devices',
+                text: 'This will log you out from all devices except this one. Continue?',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Yes, logout all',
+                cancelButtonText: 'Cancel'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    // Submit form to logout all devices
+                    const form = document.createElement('form');
+                    form.method = 'POST';
+                    form.action = '/logout';
+
+                    const csrfInput = document.createElement('input');
+                    csrfInput.type = 'hidden';
+                    csrfInput.name = '_csrf';
+
+
+                    form.appendChild(csrfInput);
+                    document.body.appendChild(form);
+                    form.submit();
+                }
+            });
+        }
+
+        // Auto-hide alerts after 5 seconds
+        setTimeout(() => {
+            document.querySelectorAll('.alert').forEach(alert => {
+                const bsAlert = new bootstrap.Alert(alert);
+                bsAlert.close();
+            });
+        }, 5000);
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="Delete Account">
+    <meta name="author" content="">
+
+    <title>Delete Account</title>
+
+    <!-- Custom fonts for this template-->
+    <link href="/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
+    <link
+        href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
+        rel="stylesheet">
+
+    <!-- Custom styles for this template-->
+    <link href="/css/sb-admin-2.min.css" rel="stylesheet">
+
+    <style>
+        .delete-profile-container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .warning-card {
+            border-left: 5px solid #e74a3b;
+            background-color: #fef7f7;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(231, 74, 59, 0.4);
+            }
+
+            70% {
+                box-shadow: 0 0 0 10px rgba(231, 74, 59, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(231, 74, 59, 0);
+            }
+        }
+
+        .user-info-card {
+            background: linear-gradient(135deg, #f8f9fc 0%, #eef1f9 100%);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .danger-zone {
+            background-color: #fdf2f2;
+            border: 2px dashed #e74a3b;
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .danger-icon {
+            font-size: 4rem;
+            color: #e74a3b;
+            margin-bottom: 1rem;
+        }
+
+        .consequences-list {
+            text-align: left;
+            margin: 2rem 0;
+            padding-left: 1.5rem;
+        }
+
+        .consequences-list li {
+            margin-bottom: 0.5rem;
+            color: #6c757d;
+        }
+
+        .btn-delete {
+            background: linear-gradient(135deg, #e74a3b 0%, #c23b2d 100%);
+            color: white;
+            border: none;
+            padding: 0.75rem 2.5rem;
+            font-weight: 600;
+            font-size: 1.1rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(231, 74, 59, 0.3);
+        }
+
+        .btn-delete:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(231, 74, 59, 0.4);
+            background: linear-gradient(135deg, #c23b2d 0%, #a33226 100%);
+        }
+
+        .btn-delete:active {
+            transform: translateY(0);
+        }
+
+        .btn-cancel {
+            background: linear-gradient(135deg, #858796 0%, #6b6d7d 100%);
+            color: white;
+            border: none;
+            padding: 0.75rem 2rem;
+            font-weight: 600;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-cancel:hover {
+            background: linear-gradient(135deg, #6b6d7d 0%, #595b69 100%);
+            transform: translateY(-2px);
+        }
+
+        .confirmation-input {
+            border: 2px solid #e74a3b;
+            background-color: #fef7f7;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .loading-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .loading-spinner {
+            font-size: 3rem;
+            color: #e74a3b;
+        }
+
+        .email-highlight {
+            background-color: #ffeaea;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #e74a3b;
+            border: 1px solid #f8d7da;
+        }
+    </style>
+</head>
+
+<body id="page-top">
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+        </div>
+    </div>
+
+    <!-- Page Wrapper -->
+    <div id="wrapper">
+
+        <!-- Sidebar -->
+        <%- include('../layout/user/sidebar.js') %>
+            <!-- End of Sidebar -->
+
+            <!-- Content Wrapper -->
+            <div id="content-wrapper" class="d-flex flex-column">
+
+                <!-- Main Content -->
+                <div id="content" style="background-color: #f8f9fc;">
+
+                    <!-- Topbar -->
+                    <%- include('../layout/user/navbar.ejs') %>
+                        <!-- End of Topbar -->
+
+                        <!-- Begin Page Content -->
+                        <div class="container-fluid py-4">
+                            <div class="delete-profile-container">
+
+                                <!-- Back Button -->
+                                <div class="mb-4">
+                                    <a href="/dashboard" class="btn btn-outline-secondary">
+                                        <i class="fas fa-arrow-left mr-2"></i>Back to Dashboard
+                                    </a>
+                                </div>
+
+                                <!-- Warning Card -->
+                                <div class="card shadow mb-4 warning-card">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center">
+                                            <i class="fas fa-exclamation-triangle fa-2x text-danger mr-3"></i>
+                                            <div>
+                                                <h5 class="card-title mb-1 text-danger">Account Deletion Warning</h5>
+                                                <p class="card-text mb-0">This action is permanent and cannot be undone.
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- User Information -->
+                                <div class="card shadow mb-4 user-info-card">
+                                    <div class="card-body">
+                                        <h5 class="card-title mb-3"><i class="fas fa-user-circle mr-2"></i>Your Account
+                                            Information</h5>
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="mb-3">
+                                                    <label class="form-label text-muted">Email Address</label>
+                                                    <div class="h5">
+                                                        <span class="email-highlight">
+                                                            <i class="fas fa-envelope mr-2"></i>
+                                                            <%= user.email %>
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="mb-3">
+                                                    <label class="form-label text-muted">Account Created</label>
+                                                    <div class="h6">
+                                                        <i class="fas fa-calendar-alt mr-2"></i>
+                                                        <%= new Date(user.createdAt).toLocaleDateString('en-GB', {
+                                                            weekday: 'long' , year: 'numeric' , month: 'long' ,
+                                                            day: 'numeric' }) %>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Danger Zone -->
+                                <div class="card shadow danger-zone">
+                                    <div class="card-body">
+                                        <div class="danger-icon">
+                                            <i class="fas fa-skull-crossbones"></i>
+                                        </div>
+
+                                        <h3 class="text-danger mb-3">Danger Zone</h3>
+                                        <p class="lead mb-4">
+                                            You are about to permanently delete your account and all associated data.
+                                        </p>
+
+                                        <!-- Consequences -->
+                                        <div class="consequences-list">
+                                            <h6 class="text-danger mb-3"><i
+                                                    class="fas fa-exclamation-circle mr-2"></i>This will permanently:
+                                            </h6>
+                                            <ul>
+                                                <li><i class="fas fa-trash text-danger mr-2"></i>Delete your account and
+                                                    profile</li>
+                                                <li><i class="fas fa-history text-danger mr-2"></i>Remove all your
+                                                    activity history</li>
+                                                <li><i class="fas fa-file-invoice text-danger mr-2"></i>Delete all your
+                                                    debts and financial records</li>
+                                                <li><i class="fas fa-user-slash text-danger mr-2"></i>Remove your access
+                                                    to the system</li>
+                                                <li><i class="fas fa-ban text-danger mr-2"></i>This action cannot be
+                                                    undone</li>
+                                            </ul>
+                                        </div>
+
+                                        <!-- Delete Button -->
+                                        <div class="mt-4">
+                                            <button class="btn btn-delete" id="deleteProfileBtn">
+                                                <i class="fas fa-trash-alt mr-2"></i>Delete My Account
+                                            </button>
+                                        </div>
+
+                                        <!-- Cancel Button -->
+                                        <div class="mt-3">
+                                            <a href="/dashboard" class="btn btn-cancel">
+                                                <i class="fas fa-times mr-2"></i>Cancel & Keep My Account
+                                            </a>
+                                        </div>
+
+                                        <!-- Additional Warning -->
+                                        <div class="alert alert-light border mt-4">
+                                            <small class="text-muted">
+                                                <i class="fas fa-info-circle mr-2"></i>
+                                                If you're experiencing issues, consider contacting support before
+                                                deleting your account.
+                                                <a href="/support" class="text-primary">Contact Support</a>
+                                            </small>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                        <!-- /.container-fluid -->
+
+                </div>
+                <!-- End of Main Content -->
+
+                <!-- Footer -->
+                <%- include('../layout/user/footer.ejs') %>
+                    <!-- End of Footer -->
+
+            </div>
+            <!-- End of Content Wrapper -->
+
+    </div>
+    <!-- End of Page Wrapper -->
+
+    <!-- Scroll to Top Button-->
+    <a class="scroll-to-top rounded" href="#page-top">
+        <i class="fas fa-angle-up"></i>
+    </a>
+
+    <!-- Bootstrap core JavaScript-->
+    <script src="/vendor/jquery/jquery.min.js"></script>
+    <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Core plugin JavaScript-->
+    <script src="/vendor/jquery-easing/jquery.easing.min.js"></script>
+
+    <!-- Custom scripts for all pages-->
+    <script src="/js/sb-admin-2.min.js"></script>
+
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        $(document).ready(function () {
+            // Show flash messages if any
+            <% if (success_mssg && success_mssg.length > 0) { %>
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Success',
+                    text: '<%= success_mssg[0] %>',
+                    confirmButtonColor: '#4e73df'
+                });
+            <% } %>
+            
+            <% if (error_mssg && error_mssg.length > 0) { %>
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error',
+                    text: '<%= error_mssg[0] %>',
+                    confirmButtonColor: '#e74a3b'
+                });
+            <% } %>
+            
+            <% if (warning_mssg && warning_mssg.length > 0) { %>
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Warning',
+                    text: '<%= warning_mssg[0] %>',
+                    confirmButtonColor: '#f6c23e'
+                });
+            <% } %>
+
+                // Delete Profile Button Click
+                $('#deleteProfileBtn').click(function () {
+                    const userEmail = '<%= user.email %>';
+
+                    Swal.fire({
+                        title: 'Permanently Delete Your Account?',
+                        html: `
+                        <div class="text-left">
+                            <p class="text-danger mb-3">This action <strong>cannot be undone</strong>.</p>
+                            
+                            <div class="alert alert-danger">
+                                <small>
+                                    <i class="fas fa-exclamation-triangle mr-2"></i>
+                                    All your data will be permanently deleted including:
+                                    <ul class="mb-0 mt-2">
+                                        <li>Account Information</li>
+                                        <li>Debt Records</li>
+                                        <li>Transaction History</li>
+                                        <li>Personal Settings</li>
+                                    </ul>
+                                </small>
+                            </div>
+                            
+                            <div class="mt-3">
+                                <label class="form-label mb-2">
+                                    <strong>To confirm, type your email address:</strong>
+                                </label>
+                                <input type="text" class="form-control confirmation-input" 
+                                       id="confirmEmail" 
+                                       placeholder="Enter: ${userEmail}">
+                                <div class="text-muted small mt-1">
+                                    <i class="fas fa-info-circle"></i>
+                                    You must type exactly: <strong>${userEmail}</strong>
+                                </div>
+                            </div>
+                        </div>
+                    `,
+                        icon: 'error',
+                        showCancelButton: true,
+                        confirmButtonColor: '#e74a3b',
+                        cancelButtonColor: '#6c757d',
+                        confirmButtonText: 'Yes, Delete My Account',
+                        cancelButtonText: 'Cancel',
+                        reverseButtons: true,
+                        width: 600,
+                        allowOutsideClick: false,
+                        allowEscapeKey: false,
+                        preConfirm: () => {
+                            const typedEmail = $('#confirmEmail').val();
+                            if (typedEmail !== userEmail) {
+                                Swal.showValidationMessage('Email address does not match. Please type it exactly as shown.');
+                                return false;
+                            }
+                            return true;
+                        }
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            // Show loading overlay
+                            $('#loadingOverlay').fadeIn();
+
+                            // Call API to delete profile
+                            fetch('/delete-profile', {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                    // Add CSRF token if using
+                                },
+                                body: JSON.stringify({
+                                    confirmEmail: userEmail
+                                })
+                            })
+                                .then(response => {
+                                    if (response.redirected) {
+                                        // If redirecting (to login page after logout)
+                                        window.location.href = response.url;
+                                        return;
+                                    }
+                                    return response.json();
+                                })
+                                .then(data => {
+                                    $('#loadingOverlay').fadeOut();
+
+                                    if (data && data.success) {
+                                        // Show success message
+                                        Swal.fire({
+                                            title: 'Account Deleted',
+                                            html: `
+                                        <div class="text-center">
+                                            <i class="fas fa-check-circle text-success fa-3x mb-3"></i>
+                                            <p class="mb-3">Your account has been successfully deleted.</p>
+                                            <small class="text-muted">You will be redirected to the home page.</small>
+                                        </div>
+                                    `,
+                                            icon: 'success',
+                                            confirmButtonColor: '#4e73df',
+                                            showConfirmButton: false,
+                                            timer: 3000
+                                        }).then(() => {
+                                            // Redirect to home page
+                                            window.location.href = '/';
+                                        });
+                                    } else if (data && data.redirect) {
+                                        // If API returns redirect URL
+                                        window.location.href = data.redirect;
+                                    } else {
+                                        // Show error message
+                                        Swal.fire({
+                                            title: 'Error',
+                                            text: data.message || 'Failed to delete account. Please try again.',
+                                            icon: 'error',
+                                            confirmButtonColor: '#e74a3b'
+                                        });
+                                    }
+                                })
+                                .catch(error => {
+                                    $('#loadingOverlay').fadeOut();
+                                    console.error('Delete error:', error);
+                                    Swal.fire({
+                                        title: 'Error',
+                                        text: 'Failed to delete account. Please try again.',
+                                        icon: 'error',
+                                        confirmButtonColor: '#e74a3b'
+                                    });
+                                });
+                        }
+                    });
+                });
+
+            // Add animation to warning card
+            setInterval(() => {
+                $('.warning-card').toggleClass('animate__animated animate__pulse');
+            }, 4000);
+        });
+    </script>
+
+    <!-- Animate.css for animations -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+
+</body>
+
+</html>

@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <meta name="description" content="Edit Asset" />
+  <meta name="author" content="Your Company" />
+
+  <title>Edit Asset - Financial Dashboard</title>
+
+  <!-- Custom fonts -->
+  <link href="/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css?family=Nunito:200,300,400,600,700,800,900" rel="stylesheet" />
+
+  <!-- Custom styles -->
+  <link href="/css/sb-admin-2.min.css" rel="stylesheet" />
+
+  <!-- Select2 CSS for better dropdowns -->
+  <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+  <style>
+    /* Custom Styles for Edit Asset Page */
+    .asset-form-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .form-header {
+      background: linear-gradient(135deg, #f6c23e 0%, #dda20a 100%);
+      color: white;
+      padding: 2rem;
+      border-radius: 10px 10px 0 0;
+      margin-bottom: 2rem;
+    }
+
+    .form-header h1 {
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .form-header p {
+      opacity: 0.9;
+    }
+
+    .asset-form-card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+      padding: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .form-label {
+      font-weight: 600;
+      color: #5a5c69;
+      margin-bottom: 0.5rem;
+    }
+
+    .form-control,
+    .form-select {
+      border: 2px solid #e3e6f0;
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      transition: all 0.3s ease;
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+      border-color: #f6c23e;
+      box-shadow: 0 0 0 0.2rem rgba(246, 194, 62, 0.25);
+    }
+
+    .required::after {
+      content: " *";
+      color: #e74a3b;
+    }
+
+    .form-text {
+      font-size: 0.875rem;
+      color: #858796;
+    }
+
+    .btn-submit {
+      background: linear-gradient(135deg, #f6c23e 0%, #dda20a 100%);
+      border: none;
+      padding: 0.75rem 2rem;
+      font-weight: 600;
+      font-size: 1.1rem;
+      transition: all 0.3s ease;
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(246, 194, 62, 0.4);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .char-count {
+      text-align: right;
+      font-size: 0.875rem;
+      color: #858796;
+      margin-top: 0.25rem;
+    }
+
+    .asset-info-card {
+      background: #f8f9fc;
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      border-left: 4px solid #f6c23e;
+    }
+
+    .asset-info-item {
+      margin-bottom: 0.5rem;
+    }
+
+    .asset-info-label {
+      font-weight: 600;
+      color: #5a5c69;
+      min-width: 120px;
+      display: inline-block;
+    }
+
+    .asset-info-value {
+      color: #858796;
+    }
+
+    /* Select2 Customization */
+    .select2-container--default .select2-selection--single {
+      border: 2px solid #e3e6f0;
+      border-radius: 8px;
+      height: calc(2.25rem + 14px);
+      padding: 0.75rem 1rem;
+    }
+
+    .select2-container--default .select2-selection--single .select2-selection__rendered {
+      line-height: 1.5;
+      padding-left: 0;
+    }
+
+    .select2-container--default .select2-selection--single .select2-selection__arrow {
+      height: calc(2.25rem + 14px);
+    }
+
+    .select2-container--default.select2-container--focus .select2-selection--single {
+      border-color: #f6c23e;
+      box-shadow: 0 0 0 0.2rem rgba(246, 194, 62, 0.25);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .form-header {
+        padding: 1.5rem 1rem;
+      }
+
+      .asset-form-card {
+        padding: 1.5rem;
+      }
+
+      .asset-info-label {
+        min-width: 100px;
+      }
+    }
+  </style>
+</head>
+
+<body id="page-top">
+
+  <!-- Page Wrapper -->
+  <div id="wrapper">
+
+    <!-- Sidebar -->
+    <%- include('../layout/user/sidebar.js') %>
+      <!-- End Sidebar -->
+
+      <!-- Content Wrapper -->
+      <div id="content-wrapper" class="d-flex flex-column">
+
+        <!-- Main Content -->
+        <div id="content" style="background-color: #f8f9fc;">
+
+          <!-- Topbar -->
+          <%- include('../layout/user/navbar.ejs') %>
+            <!-- End Topbar -->
+
+            <!-- Begin Page Content -->
+            <div class="container-fluid py-4">
+              <div class="asset-form-container">
+
+                <!-- Form Header -->
+                <div class="form-header">
+                  <h1><i class="fas fa-edit mr-2"></i>Edit Asset</h1>
+                  <p>Update the details of your asset below</p>
+                </div>
+
+                <!-- Asset Form -->
+                <div class="asset-form-card">
+                  <!-- Asset Information Card -->
+                  <div class="asset-info-card">
+                    <h5 class="mb-3"><i class="fas fa-info-circle mr-2"></i>Asset Information</h5>
+                    <div class="row">
+                      <div class="col-md-6">
+                        <div class="asset-info-item">
+                          <span class="asset-info-label">Asset ID:</span>
+                          <span class="asset-info-value">
+                            <%= asset._id %>
+                          </span>
+                        </div>
+                        <div class="asset-info-item">
+                          <span class="asset-info-label">Created:</span>
+                          <span class="asset-info-value">
+                            <%= new Date(asset.createdAt).toLocaleDateString('en-GB') %> at <%= new
+                                Date(asset.createdAt).toLocaleTimeString('en-GB', { hour: '2-digit' , minute: '2-digit'
+                                }) %>
+                          </span>
+                        </div>
+                      </div>
+                      <div class="col-md-6">
+                        <div class="asset-info-item">
+                          <span class="asset-info-label">Last Updated:</span>
+                          <span class="asset-info-value">
+                            <%= new Date(asset.updatedAt).toLocaleDateString('en-GB') %> at <%= new
+                                Date(asset.updatedAt).toLocaleTimeString('en-GB', { hour: '2-digit' , minute: '2-digit'
+                                }) %>
+                          </span>
+                        </div>
+                        <div class="asset-info-item">
+                          <span class="asset-info-label">Current Value:</span>
+                          <span class="asset-info-value font-weight-bold">£<%= asset.value.toLocaleString('en-GB', {
+                              minimumFractionDigits: 2, maximumFractionDigits: 2 }) %></span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <form action="/update-asset/<%= asset._id %>" method="POST" id="editAssetForm" novalidate>
+
+                    <!-- Asset Type Selection (Dropdown) -->
+                    <div class="mb-4">
+                      <label class="form-label required">Asset Type</label>
+                      <select class="form-select" id="type" name="type" required>
+                        <option value="">Select Asset Type</option>
+                        <option value="real_estate" <%=asset.type==='real_estate' ? 'selected' : '' %>>Real Estate
+                        </option>
+                        <option value="stocks" <%=asset.type==='stocks' ? 'selected' : '' %>>Stocks/Shares</option>
+                        <option value="crypto" <%=asset.type==='crypto' ? 'selected' : '' %>>Cryptocurrency</option>
+                        <option value="savings" <%=asset.type==='savings' ? 'selected' : '' %>>Savings/Bank Account
+                        </option>
+                        <option value="vehicle" <%=asset.type==='vehicle' ? 'selected' : '' %>>Vehicle</option>
+                        <option value="jewelry" <%=asset.type==='jewelry' ? 'selected' : '' %>>Jewelry</option>
+                        <option value="other" <%=asset.type==='other' ? 'selected' : '' %>>Other</option>
+                      </select>
+                      <div class="form-text">Select the type of asset</div>
+                      <div class="text-danger mt-2" id="typeError"></div>
+                    </div>
+
+                    <!-- Asset Name (Searchable Dropdown) -->
+                    <div class="mb-4">
+                      <label class="form-label required" id="nameLabel">Asset Name</label>
+                      <select class="form-select" id="name" name="name" required>
+                        <option value="">Search or select asset name</option>
+                        <!-- Options will be populated dynamically based on type -->
+                      </select>
+                      <div class="form-text" id="nameHelp">
+                        Select from popular options or type to search
+                      </div>
+                    </div>
+
+                    <!-- Asset Value -->
+                    <div class="mb-4">
+                      <label class="form-label required">Asset Value (£)</label>
+                      <div class="input-group">
+                        <div class="input-group-prepend">
+                          <span class="input-group-text">£</span>
+                        </div>
+                        <input type="number" class="form-control" name="value" id="assetValue" step="0.01" min="0"
+                          placeholder="0.00" value="<%= asset.value %>" required>
+                      </div>
+                      <div class="form-text">Enter the current value of your asset</div>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="mb-4">
+                      <label class="form-label">Description (Optional)</label>
+                      <textarea class="form-control" name="description" id="description" rows="4"
+                        placeholder="Add any additional description about this asset..."
+                        maxlength="500"><%= asset.description || '' %></textarea>
+                      <div class="char-count" id="charCount">
+                        <%= (asset.description || '' ).length %>/500 characters
+                      </div>
+                    </div>
+
+                    <!-- Form Actions -->
+                    <div class="d-flex justify-content-between align-items-center">
+                      <a href="/assets" class="btn btn-secondary">
+                        <i class="fas fa-times mr-2"></i>Cancel
+                      </a>
+                      <div>
+                        <a href="/delete-asset/<%= asset._id %>" class="btn btn-danger mr-2" id="deleteBtn">
+                          <i class="fas fa-trash mr-2"></i>Delete
+                        </a>
+                        <button type="submit" class="btn btn-submit" id="submitBtn">
+                          <i class="fas fa-save mr-2"></i>Update Asset
+                        </button>
+                      </div>
+                    </div>
+                  </form>
+                </div>
+
+                <!-- Value Change Notice -->
+                <div class="card mb-4">
+                  <div class="card-header bg-warning text-white">
+                    <h5 class="mb-0"><i class="fas fa-exclamation-triangle mr-2"></i>Important Note</h5>
+                  </div>
+                  <div class="card-body">
+                    <p class="mb-2">When updating the asset value, please ensure:</p>
+                    <ul class="mb-0">
+                      <li>The value reflects the current market worth</li>
+                      <li>Use accurate, up-to-date information</li>
+                      <li>Consider any recent changes or appreciation/depreciation</li>
+                      <li>Changes will be reflected in your total portfolio value</li>
+                    </ul>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+            <!-- /.container-fluid -->
+
+        </div>
+        <!-- End Main Content -->
+
+        <!-- Footer -->
+        <%- include('../layout/user/footer.ejs') %>
+          <!-- End Footer -->
+      </div>
+      <!-- End Content Wrapper -->
+  </div>
+  <!-- End Page Wrapper -->
+
+  <!-- Scroll to Top Button-->
+  <a class="scroll-to-top rounded" href="#page-top">
+    <i class="fas fa-angle-up"></i>
+  </a>
+
+  <!-- Bootstrap core JS -->
+  <script src="/vendor/jquery/jquery.min.js"></script>
+  <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Core plugin JavaScript -->
+  <script src="/vendor/jquery-easing/jquery.easing.min.js"></script>
+
+  <!-- Select2 JS for better dropdowns -->
+  <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+  <!-- Custom scripts for all pages-->
+  <script src="/js/sb-admin-2.min.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <%if(success_mssg[0]){%>
+    <script>
+      Swal.fire({
+        icon: 'success',
+        title: 'Success',
+        text: "<%= success_mssg %>"
+      });
+    </script>
+    <!-- <h5 class="alert alert-info" style="color: rgb(83, 184, 153); background-color: rgb(51, 103, 87);">
+                <%=success_mssg%>
+            </h5> -->
+    <%}%>
+      <%if(error_mssg[0]){%>
+        <script>
+          Swal.fire({
+            icon: 'error',
+            title: 'Error',
+            text: "<%=error_mssg%>"
+          });
+        </script>
+        <!-- <h5 class="alert alert-danger" style="color: black; ">
+                        <%=error_mssg%>
+                    </h5> -->
+        <%}%>
+          <%if(warning_mssg[0]){%>
+            <script>
+              Swal.fire({
+                icon: 'warning',
+                title: 'Warning',
+                text: "<%=warning_mssg%>"
+              });
+            </script>
+            <!-- <h5 class="alert alert-danger" style="color: black; ">
+                        <%=warning_mssg%>
+                    </h5> -->
+            <%}%>
+
+
+              <script>
+                // Asset data for dropdowns
+                const assetOptions = {
+                  real_estate: [
+                    "Family Home",
+                    "Rental Property",
+                    "Vacation Home",
+                    "Commercial Property",
+                    "Land Plot",
+                    "Apartment/Condo"
+                  ],
+                  stocks: [
+                    "Apple (AAPL)",
+                    "Tesla (TSLA)",
+                    "Microsoft (MSFT)",
+                    "Amazon (AMZN)",
+                    "Google (GOOGL)",
+                    "Vanguard S&P 500 (VOO)",
+                    "FTSE 100 Index",
+                    "Investment Portfolio",
+                    "Retirement Account"
+                  ],
+                  crypto: [
+                    "Bitcoin (BTC)",
+                    "Ethereum (ETH)",
+                    "Cardano (ADA)",
+                    "Solana (SOL)",
+                    "Polkadot (DOT)",
+                    "Crypto Wallet",
+                    "Crypto Portfolio"
+                  ],
+                  savings: [
+                    "Barclays Savings",
+                    "Marcus Savings",
+                    "HSBC Current Account",
+                    "Lloyds Bank Account",
+                    "Natwest Savings",
+                    "Monzo Pot",
+                    "Starling Account",
+                    "Revolut Account",
+                    "Cash Savings"
+                  ],
+                  vehicle: [
+                    "Family Car",
+                    "Sports Car",
+                    "Motorcycle",
+                    "Boat",
+                    "RV/Camper",
+                    "Classic Car",
+                    "Motorhome"
+                  ],
+                  jewelry: [
+                    "Diamond Ring",
+                    "Gold Necklace",
+                    "Rolex Watch",
+                    "Pearl Earrings",
+                    "Silver Bracelet",
+                    "Family Heirloom"
+                  ],
+                  other: [
+                    "Art Collection",
+                    "Antique Furniture",
+                    "Collectibles",
+                    "Business Equipment",
+                    "Intellectual Property",
+                    "Other Assets"
+                  ]
+                };
+
+                // Initialize Select2 for dropdowns
+                $(document).ready(function () {
+                  // Get current asset data from EJS
+                  const currentAsset = {
+                    type: '<%= asset.type %>',
+                    provider: '<%= asset.provider %>',
+                    value: <%= asset.value %>,
+                    description: '<%= asset.description || "" %>'
+                  };
+
+                  // Initialize asset type dropdown
+                  $('#type').select2({
+                    placeholder: "Select Asset Type",
+                    allowClear: false
+                  }).val(currentAsset.type).trigger('change');
+
+                  // Initialize asset name dropdown
+                  $('#name').select2({
+                    placeholder: "Search or select asset name",
+                    allowClear: false,
+                    tags: true, // Allow custom entries
+                    createTag: function (params) {
+                      return {
+                        id: params.term,
+                        text: params.term,
+                        newTag: true
+                      };
+                    }
+                  });
+
+                  // Set current provider value
+                  setTimeout(() => {
+                    if (currentAsset.provider) {
+                      // Check if provider exists in options for current type
+                      const optionsExist = $('#name option').filter(function () {
+                        return $(this).val() === currentAsset.provider;
+                      }).length > 0;
+
+                      if (!optionsExist) {
+                        // Add current provider as an option if it doesn't exist
+                        const newOption = new Option(currentAsset.provider, currentAsset.provider, true, true);
+                        $('#name').append(newOption);
+                      }
+
+                      $('#name').val(currentAsset.provider).trigger('change');
+                    }
+                  }, 100);
+
+                  // Update asset name options when type changes
+                  $('#type').on('change', function () {
+                    const selectedType = $(this).val();
+                    const nameSelect = $('#name');
+                    const currentValue = nameSelect.val();
+
+                    // Clear existing options
+                    nameSelect.empty();
+                    nameSelect.append('<option value="">Search or select asset name</option>');
+
+                    if (selectedType && assetOptions[selectedType]) {
+                      // Add options for the selected type
+                      assetOptions[selectedType].forEach(option => {
+                        nameSelect.append(new Option(option, option));
+                      });
+
+                      // Re-add current value if it exists and matches the new type
+                      if (currentValue && assetOptions[selectedType].includes(currentValue)) {
+                        nameSelect.val(currentValue);
+                      }
+
+                      // Update help text
+                      $('#nameHelp').text(`Select from popular ${selectedType.replace('_', ' ')} options or type to add custom`);
+
+                      // Update label
+                      let labelText = 'Asset Name';
+                      switch (selectedType) {
+                        case 'real_estate':
+                          labelText = 'Property Name';
+                          break;
+                        case 'stocks':
+                          labelText = 'Stock/Investment Name';
+                          break;
+                        case 'savings':
+                          labelText = 'Bank/Account Name';
+                          break;
+                        case 'vehicle':
+                          labelText = 'Vehicle Name';
+                          break;
+                      }
+                      $('#nameLabel').html(`${labelText} <span class="required">*</span>`);
+                    }
+
+                    // Reinitialize Select2
+                    nameSelect.trigger('change');
+                  });
+
+                  // Character count for description
+                  $('#description').on('input', function () {
+                    const charCount = $(this).val().length;
+                    $('#charCount').text(`${charCount}/500 characters`);
+                  });
+
+                  // Form validation on input
+                  $('#type, #name, #assetValue').on('change input', function () {
+                    validateForm();
+                  });
+
+                  // Initial validation
+                  validateForm();
+
+                  // Simple form validation - disable submit button if not valid
+                  function validateForm() {
+                    const type = $('#type').val();
+                    const name = $('#name').val();
+                    const value = $('#assetValue').val();
+
+                    const isValid = type && name && value && parseFloat(value) > 0;
+                    $('#submitBtn').prop('disabled', !isValid);
+
+                    return isValid;
+                  }
+
+                  // Form submission handler
+                  $('#editAssetForm').on('submit', function (e) {
+                    const submitBtn = $('#submitBtn');
+                    const isValid = validateForm();
+
+                    if (!isValid) {
+                      e.preventDefault();
+                      Swal.fire({
+                        icon: 'warning',
+                        title: 'Incomplete Form',
+                        text: 'Please fill in all required fields with valid values',
+                        confirmButtonColor: '#f6c23e'
+                      });
+                      return;
+                    }
+
+                    // Show loading state
+                    submitBtn.html('<i class="fas fa-spinner fa-spin mr-2"></i>Updating...');
+                    submitBtn.prop('disabled', true);
+
+                    // Form will submit normally
+                  });
+
+                  // Delete button handler
+                  $('#deleteBtn').on('click', function (e) {
+                    e.preventDefault();
+
+                    const assetName = '<%= asset.provider %>';
+                    const deleteUrl = $(this).attr('href');
+
+                    Swal.fire({
+                      title: 'Delete Asset?',
+                      html: `<p>You are about to delete <strong>"${assetName}"</strong>.</p><p class="text-danger">This action cannot be undone.</p>`,
+                      icon: 'warning',
+                      showCancelButton: true,
+                      confirmButtonColor: '#e74a3b',
+                      cancelButtonColor: '#6c757d',
+                      confirmButtonText: 'Yes, delete it!',
+                      cancelButtonText: 'Cancel',
+                      reverseButtons: true,
+                      width: 500
+                    }).then((result) => {
+                      if (result.isConfirmed) {
+                        // Show loading state
+                        const deleteBtn = $('#deleteBtn');
+                        const originalHtml = deleteBtn.html();
+                        deleteBtn.html('<i class="fas fa-spinner fa-spin mr-2"></i>Deleting...');
+                        deleteBtn.prop('disabled', true);
+
+                        // Send delete request
+                        fetch(deleteUrl, {
+                          method: 'DELETE',
+                          headers: {
+                            'Content-Type': 'application/json',
+                          }
+                        })
+                          .then(response => {
+                            if (!response.ok) {
+                              throw new Error('Network response was not ok');
+                            }
+                            return response.json();
+                          })
+                          .then(data => {
+                            if (data.success) {
+                              // Show success message and redirect
+                              Swal.fire({
+                                title: 'Deleted!',
+                                text: data.message || 'Asset has been deleted successfully.',
+                                icon: 'success',
+                                confirmButtonColor: '#4e73df'
+                              }).then(() => {
+                                window.location.href = '/assets';
+                              });
+                            } else {
+                              throw new Error(data.message || 'Failed to delete asset');
+                            }
+                          })
+                          .catch(error => {
+                            // Show error message
+                            Swal.fire({
+                              title: 'Error!',
+                              text: error.message || 'Failed to delete asset. Please try again.',
+                              icon: 'error',
+                              confirmButtonColor: '#e74a3b'
+                            });
+
+                            // Reset button
+                            deleteBtn.html(originalHtml);
+                            deleteBtn.prop('disabled', false);
+                          });
+                      }
+                    });
+                  });
+
+                  // Detect form changes for unsaved changes warning
+                  let formChanged = false;
+                  const originalFormData = {
+                    type: $('#type').val(),
+                    name: $('#name').val(),
+                    value: $('#assetValue').val(),
+                    description: $('#description').val()
+                  };
+
+                  $('#editAssetForm input, #editAssetForm textarea, #editAssetForm select').on('change input', function () {
+                    const currentFormData = {
+                      type: $('#type').val(),
+                      name: $('#name').val(),
+                      value: $('#assetValue').val(),
+                      description: $('#description').val()
+                    };
+
+                    formChanged = JSON.stringify(originalFormData) !== JSON.stringify(currentFormData);
+                  });
+
+                  window.addEventListener('beforeunload', function (e) {
+                    if (formChanged) {
+                      e.preventDefault();
+                      e.returnValue = 'You have unsaved changes. Are you sure you want to leave?';
+                    }
+                  });
+                });
+              </script>
+</body>
+
+</html>

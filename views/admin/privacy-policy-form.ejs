@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>
+        <%= policy ? "Edit" : "Create" %> Policy
+    </title>
+
+    <link href="/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css?family=Nunito:200,300,400,600,700,800,900" rel="stylesheet" />
+
+    <link href="/css/sb-admin-2.min.css" rel="stylesheet" />
+
+    <!-- Quill -->
+    <link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
+</head>
+
+<body id="page-top">
+
+    <div id="wrapper">
+        <%- include('../layout/admin/sidebar.js') %>
+
+            <div id="content-wrapper" class="d-flex flex-column">
+                <div id="content" style="background-color:#f8f9fc;">
+                    <%- include('../layout/admin/navbar') %>
+
+                        <div class="container-fluid mt-4">
+
+                            <div class="card shadow mb-4">
+                                <div class="card-header">
+                                    <h6 class="m-0 font-weight-bold text-primary">
+                                        <%= policy ? "Edit Policy" : "Create Policy" %>
+                                    </h6>
+                                </div>
+
+                                <div class="card-body">
+
+                                    <form
+                                        action="<%= policy ? '/admin/privacy-policy/update/' + policy._id : '/admin/privacy-policy/create' %>"
+                                        method="POST">
+
+                                        <!-- POLICY TYPE -->
+                                        <div class="form-group">
+                                            <label class="font-weight-bold">Policy Type</label>
+                                            <select name="policyType" id="policyType" class="form-control" required>
+                                                <option value="">-- Select --</option>
+                                                <option value="privacypolicy" <%=policy &&
+                                                    policy.policyType==="privacypolicy" ? "selected" : "" %>>
+                                                    Privacy Policy
+                                                </option>
+
+                                                <option value="datapolicy" <%=policy && policy.policyType==="datapolicy"
+                                                    ? "selected" : "" %>>
+                                                    Data Policy
+                                                </option>
+
+                                                <option value="termsandconditions" <%=policy &&
+                                                    policy.policyType==="termsandconditions" ? "selected" : "" %>>
+                                                    Terms & Conditions
+                                                </option>
+                                            </select>
+                                        </div>
+
+                                        <!-- AUTO CHANGED TITLE -->
+                                        <div class="form-group">
+                                            <label class="font-weight-bold">Policy Title</label>
+                                            <input type="text" id="policyTitle" name="title" class="form-control"
+                                                value="<%= policy ? policy.title : '' %>" required />
+                                        </div>
+
+                                        <!-- CONTENT -->
+                                        <div class="form-group">
+                                            <label class="font-weight-bold">Content</label>
+
+                                            <div id="editor">
+                                                <!-- If editing, inject existing HTML -->
+                                                <% if (policy) { %>
+                                                    <%- policy.content %>
+                                                        <% } %>
+                                            </div>
+
+                                            <!-- Hidden input to store HTML -->
+                                            <input type="hidden" name="content" id="contentInput" />
+                                        </div>
+
+                                        <button class="btn btn-primary btn-block">
+                                            <%= policy ? "Update" : "Create" %> Policy
+                                        </button>
+
+                                    </form>
+
+                                </div>
+                            </div>
+
+                        </div>
+
+                </div>
+
+                <%- include('../layout/admin/footer') %>
+            </div>
+    </div>
+
+<!-- SweetAlert2 -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+ <%if(success_mssg[0]){%>
+    <script>
+        Swal.fire({
+            icon: 'success',
+            title: 'Success',
+            text: "<%= success_mssg %>"
+        });
+    </script>
+    <!-- <h5 class="alert alert-info" style="color: rgb(83, 184, 153); background-color: rgb(51, 103, 87);">
+                <%=success_mssg%>
+            </h5> -->
+    <%}%>
+        <%if(error_mssg[0]){%>
+            <script>
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error',
+                    text: "<%=error_mssg%>"
+                });
+            </script>
+            <!-- <h5 class="alert alert-danger" style="color: black; ">
+                        <%=error_mssg%>
+                    </h5> -->
+            <%}%>
+                <%if(warning_mssg[0]){%>
+                    <script>
+                        Swal.fire({
+                            icon: 'warning',
+                            title: 'Warning',
+                            text: "<%=warning_mssg%>"
+                        });
+                    </script>
+                    <!-- <h5 class="alert alert-danger" style="color: black; ">
+                        <%=warning_mssg%>
+                    </h5> -->
+                    <%}%>
+    <script src="/vendor/jquery/jquery.min.js"></script>
+    <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+    <script src="/js/sb-admin-2.min.js"></script>
+
+    <script src="https://cdn.quilljs.com/1.3.6/quill.min.js"></script>
+
+    <script>
+        // INIT QUILL
+        const quill = new Quill('#editor', {
+            theme: 'snow',
+            placeholder: "Write policy content here...",
+            modules: {
+                toolbar: [
+                    ['bold', 'italic', 'underline'],
+                    [{ 'list': 'ordered' }, { 'list': 'bullet' }],
+                    ['link'],
+                    [{ 'header': [1, 2, 3, false] }],
+                    ['clean']
+                ]
+            }
+        });
+
+        // FORM SUBMIT → Store HTML
+        document.querySelector("form").addEventListener("submit", function () {
+            document.getElementById("contentInput").value = quill.root.innerHTML;
+        });
+
+        // AUTO UPDATE TITLE WHEN POLICY TYPE SELECTED
+        const titleInput = document.getElementById("policyTitle");
+        const typeSelect = document.getElementById("policyType");
+
+        typeSelect.addEventListener("change", () => {
+            let val = typeSelect.value;
+
+            if (!val) return;
+
+            if (val === "privacypolicy") titleInput.value = "Privacy Policy";
+            if (val === "datapolicy") titleInput.value = "Data Policy";
+            if (val === "termsandconditions") titleInput.value = "Terms & Conditions";
+        });
+    </script>
+
+</body>
+
+</html>

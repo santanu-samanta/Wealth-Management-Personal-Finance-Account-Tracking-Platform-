@@ -1,0 +1,191 @@
+<%- include('../layout/header') %>
+
+<div class="container" style="padding: 3rem 1rem; max-width: 900px;">
+    <h1 style="margin-bottom: 2rem;">My Profile</h1>
+
+    <div class="grid-2">
+        <div class="card">
+            <h2 style="text-align: center; margin-bottom: 2rem;">Profile Picture</h2>
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <% if (user.profileImage) { %>
+                    <img src="<%= user.profileImage %>" alt="Profile" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 4px solid var(--primary-color);">
+                <% } else { %>
+                    <div style="width: 120px; height: 120px; border-radius: 50%; background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); color: white; display: flex; align-items: center; justify-content: center; font-size: 3rem; margin: 0 auto;">
+                        <%= user.firstName.charAt(0).toUpperCase() %>
+                    </div>
+                <% } %>
+            </div>
+
+            <form id="imageForm" style="display: flex; flex-direction: column;">
+                <div class="form-group">
+                    <label for="profileImage">Upload New Picture</label>
+                    <input type="file" id="profileImage" name="profileImage" accept="image/*" required>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Upload</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h2 style="margin-bottom: 2rem;">Account Information</h2>
+            <form id="profileForm" style="display: flex; flex-direction: column;">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label for="firstName">First Name</label>
+                        <input type="text" id="firstName" name="firstName" value="<%= user.firstName %>" required>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label for="lastName">Last Name</label>
+                        <input type="text" id="lastName" name="lastName" value="<%= user.lastName %>" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" value="<%= user.email %>" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" value="<%= user.phone || '' %>">
+                </div>
+
+                <button type="submit" class="btn" style="width: 100%;">Update Profile</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="card" style="margin-top: 2rem;">
+        <h2 style="margin-bottom: 1.5rem;">Change Password</h2>
+        <form id="passwordForm" style="display: flex; flex-direction: column; max-width: 500px;">
+            <div class="form-group">
+                <label for="oldPassword">Current Password</label>
+                <input type="password" id="oldPassword" name="oldPassword" placeholder="Enter current password" required>
+            </div>
+
+            <div class="form-group">
+                <label for="newPassword">New Password</label>
+                <input type="password" id="newPassword" name="newPassword" placeholder="Enter new password" required>
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword">Confirm Password</label>
+                <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm new password" required>
+            </div>
+
+            <button type="submit" class="btn" style="width: 100%;">Change Password</button>
+        </form>
+    </div>
+
+    <% if (typeof user.subscription !== 'undefined' && user.subscription && user.subscription.plan) { %>
+        <div class="card" style="margin-top: 2rem; border-left: 4px solid var(--secondary-color);">
+            <h2 style="margin-bottom: 1rem;">Current Subscription</h2>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;">
+                <div>
+                    <p style="color: var(--text-light); font-size: 0.9rem; margin-bottom: 0.5rem;">Plan Name</p>
+                    <p style="font-weight: 600; font-size: 1.1rem;"><%= user.subscription.plan.name %></p>
+                </div>
+                <div>
+                    <p style="color: var(--text-light); font-size: 0.9rem; margin-bottom: 0.5rem;">Status</p>
+                    <p style="font-weight: 600; font-size: 1.1rem;"><%= user.subscription.status %></p>
+                </div>
+                <div>
+                    <p style="color: var(--text-light); font-size: 0.9rem; margin-bottom: 0.5rem;">Expires</p>
+                    <p style="font-weight: 600; font-size: 1.1rem;"><%= new Date(user.subscription.expiryDate).toLocaleDateString() %></p>
+                </div>
+            </div>
+        </div>
+    <% } %>
+</div>
+
+<script>
+    document.getElementById('profileForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const formData = new FormData(e.target);
+        const data = Object.fromEntries(formData);
+
+        try {
+            const response = await fetch('/profile/update', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+
+            const result = await response.json();
+            Swal.fire({
+                icon: result.success ? 'success' : 'error',
+                title: result.success ? 'Success' : 'Error',
+                text: result.message || result.error,
+                confirmButtonColor: '#1a5f7a'
+            });
+            if (result.success) window.location.reload();
+        } catch (error) {
+            Swal.fire({
+                icon: 'error',
+                title: 'Error',
+                text: 'Error: ' + error.message,
+                confirmButtonColor: '#1a5f7a'
+            });
+        }
+    });
+
+    document.getElementById('imageForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const formData = new FormData(e.target);
+
+        try {
+            const response = await fetch('/profile/upload-image', {
+                method: 'POST',
+                body: formData
+            });
+
+            const result = await response.json();
+            Swal.fire({
+                icon: result.success ? 'success' : 'error',
+                title: result.success ? 'Success' : 'Error',
+                text: result.message || result.error,
+                confirmButtonColor: '#1a5f7a'
+            });
+            if (result.success) window.location.reload();
+        } catch (error) {
+            Swal.fire({
+                icon: 'error',
+                title: 'Error',
+                text: 'Error: ' + error.message,
+                confirmButtonColor: '#1a5f7a'
+            });
+        }
+    });
+
+    document.getElementById('passwordForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const formData = new FormData(e.target);
+        const data = Object.fromEntries(formData);
+
+        try {
+            const response = await fetch('/profile/change-password', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+
+            const result = await response.json();
+            Swal.fire({
+                icon: result.success ? 'success' : 'error',
+                title: result.success ? 'Success' : 'Error',
+                text: result.message || result.error,
+                confirmButtonColor: '#1a5f7a'
+            });
+            if (result.success) e.target.reset();
+        } catch (error) {
+            Swal.fire({
+                icon: 'error',
+                title: 'Error',
+                text: 'Error: ' + error.message,
+                confirmButtonColor: '#1a5f7a'
+            });
+        }
+    });
+</script>
+
+<%- include('../layout/footer') %>

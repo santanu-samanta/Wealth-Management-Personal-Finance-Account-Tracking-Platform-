@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <meta name="description" content="Edit Debt Information" />
+  <meta name="author" content="Your Company" />
+
+  <title>Edit Debt</title>
+
+  <!-- Custom fonts -->
+  <link href="/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css?family=Nunito:200,300,400,600,700,800,900" rel="stylesheet" />
+
+  <!-- Custom styles -->
+  <link href="/css/sb-admin-2.min.css" rel="stylesheet" />
+
+  <!-- Bootstrap Datepicker CSS -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/css/bootstrap-datepicker.min.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary-gradient: linear-gradient(135deg, #4e73df 0%, #2e59d9 100%);
+      --success-gradient: linear-gradient(135deg, #1cc88a 0%, #17a673 100%);
+      --warning-gradient: linear-gradient(135deg, #f6c23e 0%, #daa520 100%);
+      --danger-gradient: linear-gradient(135deg, #e74a3b 0%, #be2617 100%);
+      --shadow-light: 0 2px 15px rgba(0, 0, 0, 0.05);
+      --shadow-medium: 0 5px 20px rgba(0, 0, 0, 0.1);
+      --shadow-heavy: 0 8px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    body {
+      background: linear-gradient(135deg, #f8f9fc 0%, #eef1f9 100%);
+      min-height: 100vh;
+    }
+
+    .card {
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), 
+                  box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      border-radius: 1rem;
+      margin-bottom: 2rem;
+      border: none;
+      box-shadow: var(--shadow-medium);
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-heavy);
+    }
+
+    .card-header {
+      background: var(--primary-gradient);
+      border-bottom: none;
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: white;
+      letter-spacing: 0.03em;
+      padding: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-header::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: rgba(255, 255, 255, 0.1);
+      transform: rotate(30deg);
+      pointer-events: none;
+    }
+
+    .card-body {
+      padding: 2rem;
+      background: white;
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+      border-color: #4e73df;
+      box-shadow: 0 0 0 0.3rem rgba(78, 115, 223, 0.15);
+      transform: translateY(-1px);
+      transition: all 0.2s ease;
+    }
+
+    .form-control,
+    .form-select {
+      border: 2px solid #e3e6f0;
+      border-radius: 0.75rem;
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+      transition: all 0.2s ease;
+    }
+
+    .form-control:hover,
+    .form-select:hover {
+      border-color: #b7b9cc;
+    }
+
+    .btn-primary {
+      background: var(--primary-gradient);
+      border: none;
+      padding: 0.75rem 2.5rem;
+      font-weight: 600;
+      border-radius: 0.75rem;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(78, 115, 223, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(78, 115, 223, 0.4);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-warning {
+      background: var(--warning-gradient);
+      border: none;
+      padding: 0.75rem 2rem;
+      font-weight: 600;
+      border-radius: 0.75rem;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(246, 194, 62, 0.3);
+    }
+
+    .btn-warning:hover {
+      background: linear-gradient(135deg, #daa520 0%, #b8860b 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(246, 194, 62, 0.4);
+    }
+
+    .btn-danger {
+      background: var(--danger-gradient);
+      border: none;
+      padding: 0.75rem 2rem;
+      font-weight: 600;
+      border-radius: 0.75rem;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(231, 74, 59, 0.3);
+    }
+
+    .btn-danger:hover {
+      background: linear-gradient(135deg, #be2617 0%, #9c1c10 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(231, 74, 59, 0.4);
+    }
+
+    .btn-secondary {
+      background: linear-gradient(135deg, #858796 0%, #6b6d7d 100%);
+      border: none;
+      padding: 0.75rem 2rem;
+      font-weight: 600;
+      border-radius: 0.75rem;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(133, 135, 150, 0.2);
+    }
+
+    .btn-secondary:hover {
+      background: linear-gradient(135deg, #6b6d7d 0%, #595b69 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(133, 135, 150, 0.3);
+    }
+
+    .required-field::after {
+      content: " *";
+      color: #e74a3b;
+      font-weight: bold;
+    }
+
+    .currency-input,
+    .percentage-input {
+      position: relative;
+    }
+
+    .currency-input .input-group-text,
+    .percentage-input .input-group-text {
+      background: linear-gradient(135deg, #f8f9fc 0%, #e3e6f0 100%);
+      border: 2px solid #e3e6f0;
+      border-right: none;
+      font-weight: 600;
+      color: #4e73df;
+      border-radius: 0.75rem 0 0 0.75rem;
+      padding: 0.75rem 1rem;
+    }
+
+    .currency-input .form-control,
+    .percentage-input .form-control {
+      border-left: none;
+      border-radius: 0 0.75rem 0.75rem 0;
+    }
+
+    .form-label {
+      font-weight: 700;
+      color: #4a4d69;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .form-label i {
+      color: #4e73df;
+      font-size: 1.1rem;
+    }
+
+    .help-text {
+      font-size: 0.85rem;
+      color: #858796;
+      margin-top: 0.5rem;
+      padding-left: 0.25rem;
+    }
+
+    .other-provider-group {
+      display: none;
+      animation: slideIn 0.3s ease-out;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    .back-link {
+      color: #4e73df;
+      text-decoration: none;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.2s ease;
+      padding: 0.5rem 1rem;
+      border-radius: 0.5rem;
+      background: white;
+      box-shadow: var(--shadow-light);
+    }
+
+    .back-link:hover {
+      color: #2e59d9;
+      text-decoration: none;
+      background: #f8f9fc;
+      transform: translateX(-5px);
+      box-shadow: var(--shadow-medium);
+    }
+
+    .form-section {
+      background: linear-gradient(135deg, #ffffff 0%, #f8fafd 100%);
+      padding: 2rem;
+      border-radius: 1rem;
+      margin-bottom: 2rem;
+      border: 2px solid #eef1f9;
+      box-shadow: var(--shadow-light);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .form-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: var(--primary-gradient);
+    }
+
+    .form-section-title {
+      color: #4e73df;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .form-section-title i {
+      background: rgba(78, 115, 223, 0.1);
+      padding: 0.5rem;
+      border-radius: 50%;
+    }
+
+    /* Floating label effect */
+    .form-floating {
+      position: relative;
+    }
+
+    .form-floating label {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      padding: 1rem 0.75rem;
+      pointer-events: none;
+      border: 1px solid transparent;
+      transform-origin: 0 0;
+      transition: opacity .1s ease-in-out, transform .1s ease-in-out;
+    }
+
+    .form-floating > .form-control:focus ~ label,
+    .form-floating > .form-control:not(:placeholder-shown) ~ label,
+    .form-floating > .form-select ~ label {
+      opacity: .65;
+      transform: scale(.85) translateY(-0.5rem) translateX(0.15rem);
+    }
+
+    /* Enhanced select dropdown */
+    .form-select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%234e73df' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: right 0.75rem center;
+      background-size: 16px 12px;
+    }
+
+    /* Character counter animation */
+    #charCount {
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+
+    /* Loading animation for submit button */
+    .btn-loading {
+      position: relative;
+      color: transparent !important;
+    }
+
+    .btn-loading::after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      top: 50%;
+      left: 50%;
+      margin: -10px 0 0 -10px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* Success/Error animations */
+    .alert-success,
+    .alert-error {
+      animation: slideDown 0.5s ease-out;
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Debt status badge */
+    .debt-status-badge {
+      font-size: 0.85rem;
+      padding: 0.5rem 1rem;
+      border-radius: 2rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .status-active {
+      background: rgba(28, 200, 138, 0.1);
+      color: #1cc88a;
+      border: 2px solid rgba(28, 200, 138, 0.3);
+    }
+
+    .status-past-due {
+      background: rgba(231, 74, 59, 0.1);
+      color: #e74a3b;
+      border: 2px solid rgba(231, 74, 59, 0.3);
+    }
+
+    .status-paid {
+      background: rgba(78, 115, 223, 0.1);
+      color: #4e73df;
+      border: 2px solid rgba(78, 115, 223, 0.3);
+    }
+
+    /* Debt summary card */
+    .debt-summary-card {
+      background: linear-gradient(135deg, #ffffff 0%, #f8f9fc 100%);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      border: 2px solid #e3e6f0;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow-light);
+    }
+
+    .debt-summary-card h6 {
+      color: #4e73df;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .summary-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid #e3e6f0;
+    }
+
+    .summary-item:last-child {
+      border-bottom: none;
+    }
+
+    .summary-label {
+      color: #858796;
+      font-weight: 500;
+    }
+
+    .summary-value {
+      color: #4a4d69;
+      font-weight: 600;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .card-body {
+        padding: 1.5rem;
+      }
+      
+      .form-section {
+        padding: 1.5rem;
+      }
+      
+      .btn-primary,
+      .btn-secondary,
+      .btn-warning,
+      .btn-danger {
+        width: 100%;
+        margin-bottom: 0.5rem;
+      }
+      
+      .d-flex.justify-content-between {
+        flex-direction: column;
+        gap: 1rem;
+      }
+    }
+
+    /* Custom scrollbar for select dropdowns */
+    select::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    select::-webkit-scrollbar-track {
+      background: #f1f1f1;
+      border-radius: 4px;
+    }
+
+    select::-webkit-scrollbar-thumb {
+      background: #4e73df;
+      border-radius: 4px;
+    }
+
+    select::-webkit-scrollbar-thumb:hover {
+      background: #2e59d9;
+    }
+
+    /* Hover effects for form sections */
+    .form-section:hover {
+      border-color: #d1d9ff;
+      box-shadow: var(--shadow-medium);
+      transform: translateY(-2px);
+      transition: all 0.3s ease;
+    }
+
+    /* Focus indicator for accessibility */
+    .form-control:focus-visible,
+    .form-select:focus-visible {
+      outline: 3px solid rgba(78, 115, 223, 0.5);
+      outline-offset: 2px;
+    }
+
+    /* Smooth transitions */
+    * {
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+  </style>
+
+</head>
+
+<body id="page-top">
+
+  <!-- Page Wrapper -->
+  <div id="wrapper">
+
+    <!-- Sidebar -->
+    <%- include('../../layout/user/sidebar.js') %>
+      <!-- End Sidebar -->
+
+      <!-- Content Wrapper -->
+      <div id="content-wrapper" class="d-flex flex-column">
+
+        <!-- Main Content -->
+        <div id="content" style="background: linear-gradient(135deg, #f8f9fc 0%, #eef1f9 100%);">
+
+          <!-- Topbar -->
+          <%- include('../../layout/user/navbar.ejs') %>
+            <!-- End Topbar -->
+
+            <!-- Begin Page Content -->
+            <div class="container-fluid py-4">
+
+              <!-- Page Heading -->
+              <div class="d-sm-flex align-items-center justify-content-between mb-4 animate__animated animate__fadeInDown">
+                <div>
+                  <h1 class="h3 mb-0 text-gray-800" style="font-weight: 700; color: #2e3a59;">
+                    <i class="fas fa-edit text-warning mr-2"></i>
+                    Edit Debt
+                  </h1>
+                  <p class="text-muted mt-2">Update your debt information</p>
+                </div>
+                <a href="/debts" class="d-none d-sm-inline-block btn btn-secondary shadow-sm animate__animated animate__fadeInRight">
+                  <i class="fas fa-arrow-left fa-sm mr-2"></i> Back to Debts
+                </a>
+              </div>
+
+              <!-- Flash Messages -->
+              <% if (success_mssg && success_mssg.length > 0) { %>
+                <div class="alert alert-success alert-dismissible fade show animate__animated animate__slideInDown" role="alert">
+                  <i class="fas fa-check-circle mr-2"></i>
+                  <%= success_mssg %>
+                  <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                  </button>
+                </div>
+              <% } %>
+
+              <% if (error_mssg && error_mssg.length > 0) { %>
+                <div class="alert alert-danger alert-dismissible fade show animate__animated animate__slideInDown" role="alert">
+                  <i class="fas fa-exclamation-circle mr-2"></i>
+                  <%= error_mssg %>
+                  <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                  </button>
+                </div>
+              <% } %>
+
+              <!-- Debt Summary -->
+              <div class="row animate__animated animate__fadeIn">
+                <div class="col-lg-8 mx-auto">
+                  <div class="debt-summary-card">
+                    <h6><i class="fas fa-file-invoice-dollar"></i> Current Debt Details</h6>
+                    <div class="summary-item">
+                      <span class="summary-label">Type:</span>
+                      <span class="summary-value">
+                        <% 
+                          const typeIcons = {
+                            'mortgage': '🏠',
+                            'car_loan': '🚗', 
+                            'credit_card': '💳',
+                            'personal_loan': '💰',
+                            'student_loan': '🎓',
+                            'other': '📋'
+                          };
+                          const typeLabels = {
+                            'mortgage': 'Mortgage',
+                            'car_loan': 'Car Loan', 
+                            'credit_card': 'Credit Card',
+                            'personal_loan': 'Personal Loan',
+                            'student_loan': 'Student Loan',
+                            'other': 'Other'
+                          };
+                        %>
+                        <%= typeIcons[debt.type] || '📋' %> <%= typeLabels[debt.type] || 'Other' %>
+                      </span>
+                    </div>
+                    <div class="summary-item">
+                      <span class="summary-label">Name:</span>
+                      <span class="summary-value"><%= debt.name %></span>
+                    </div>
+                    <div class="summary-item">
+                      <span class="summary-label">Provider:</span>
+                      <span class="summary-value"><%= debt.provider %></span>
+                    </div>
+                    <div class="summary-item">
+                      <span class="summary-label">Amount:</span>
+                      <span class="summary-value">£<%= debt.amount.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) %></span>
+                    </div>
+                    <% if (debt.interestRate) { %>
+                    <div class="summary-item">
+                      <span class="summary-label">Interest Rate:</span>
+                      <span class="summary-value"><%= debt.interestRate %>%</span>
+                    </div>
+                    <% } %>
+                    <div class="summary-item">
+                      <span class="summary-label">Created:</span>
+                      <span class="summary-value"><%= new Date(debt.createdAt).toLocaleDateString('en-GB', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }) %></span>
+                    </div>
+                    <% if (debt.updatedAt && debt.updatedAt.toString() !== debt.createdAt.toString()) { %>
+                    <div class="summary-item">
+                      <span class="summary-label">Last Updated:</span>
+                      <span class="summary-value"><%= new Date(debt.updatedAt).toLocaleDateString('en-GB', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }) %></span>
+                    </div>
+                    <% } %>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Edit Debt Form -->
+              <div class="row animate__animated animate__fadeInUp">
+                <div class="col-lg-8 mx-auto">
+                  <div class="card shadow-lg">
+                    <div class="card-header py-3 d-flex align-items-center">
+                      <i class="fas fa-edit fa-2x mr-3"></i>
+                      <h6 class="m-0 font-weight-bold text-white">Edit Debt Information</h6>
+                    </div>
+                    <div class="card-body">
+                      <form action="/debts/<%= debt._id %>/edit" method="POST" id="editDebtForm">
+                        <!-- Basic Information Section -->
+                        <div class="form-section animate__animated animate__fadeIn">
+                          <h6 class="form-section-title">
+                            <i class="fas fa-info-circle"></i>
+                            Basic Information
+                          </h6>
+                          
+                          <!-- Debt Type -->
+                          <div class="mb-4">
+                            <label for="type" class="form-label required-field">
+                              <i class="fas fa-tags"></i>
+                              Debt Type
+                            </label>
+                            <select class="form-select form-select-lg" id="type" name="type" required>
+                              <option value="">Select debt type...</option>
+                              <option value="mortgage" <%= debt.type === 'mortgage' ? 'selected' : '' %>>🏠 Mortgage</option>
+                              <option value="car_loan" <%= debt.type === 'car_loan' ? 'selected' : '' %>>🚗 Car Loan</option>
+                              <option value="credit_card" <%= debt.type === 'credit_card' ? 'selected' : '' %>>💳 Credit Card</option>
+                              <option value="personal_loan" <%= debt.type === 'personal_loan' ? 'selected' : '' %>>💰 Personal Loan</option>
+                              <option value="student_loan" <%= debt.type === 'student_loan' ? 'selected' : '' %>>🎓 Student Loan</option>
+                              <option value="other" <%= debt.type === 'other' ? 'selected' : '' %>>📋 Other</option>
+                            </select>
+                            <div class="help-text">Select the type of debt you want to update</div>
+                          </div>
+
+                          <!-- Debt Name -->
+                          <div class="mb-4">
+                            <label for="name" class="form-label required-field">
+                              <i class="fas fa-signature"></i>
+                              Debt Name
+                            </label>
+                            <input type="text" class="form-control form-control-lg" id="name" name="name" 
+                                   value="<%= debt.name %>" placeholder="e.g., Barclays Credit Card" required
+                                   maxlength="100">
+                            <div class="help-text">Give this debt a descriptive name</div>
+                          </div>
+
+                          <!-- Provider -->
+                          <div class="mb-4">
+                            <label for="provider" class="form-label required-field">
+                              <i class="fas fa-building"></i>
+                              Provider
+                            </label>
+                            <select class="form-select form-select-lg" id="provider" name="provider" required>
+                              <option value="">Select a provider...</option>
+                              <!-- Options will be populated by JavaScript based on type -->
+                            </select>
+                            <div class="help-text">Select the bank or company that provided this debt</div>
+                          </div>
+
+                          <!-- Other Provider Input -->
+                          <div class="mb-4 other-provider-group" id="otherProviderGroup">
+                            <label for="otherProvider" class="form-label required-field">
+                              <i class="fas fa-edit"></i>
+                              Custom Provider Name
+                            </label>
+                            <input type="text" class="form-control form-control-lg" id="otherProvider" name="otherProvider"
+                                   value="<%= debt.provider %>" placeholder="Enter provider name...">
+                            <div class="help-text">Enter the name of your debt provider</div>
+                          </div>
+                        </div>
+
+                        <!-- Financial Details Section -->
+                        <div class="form-section animate__animated animate__fadeIn">
+                          <h6 class="form-section-title">
+                            <i class="fas fa-chart-line"></i>
+                            Financial Details
+                          </h6>
+                          
+                          <!-- Amount -->
+                          <div class="mb-4">
+                            <label for="amount" class="form-label required-field">
+                              <i class="fas fa-money-bill-wave"></i>
+                              Amount Owed
+                            </label>
+                            <div class="input-group currency-input">
+                              <span class="input-group-text">
+                                <i class="fas fa-pound-sign"></i>
+                              </span>
+                              <input type="number" class="form-control form-control-lg" id="amount" name="amount" 
+                                     value="<%= debt.amount %>" placeholder="0.00" min="0.01" step="0.01" required>
+                            </div>
+                            <div class="help-text">Enter the updated amount you currently owe</div>
+                          </div>
+
+                          <!-- Interest Rate -->
+                          <div class="mb-4">
+                            <label for="interestRate" class="form-label">
+                              <i class="fas fa-percentage"></i>
+                              Interest Rate
+                            </label>
+                            <div class="input-group percentage-input">
+                              <input type="number" class="form-control form-control-lg" id="interestRate" name="interestRate" 
+                                     value="<%= debt.interestRate || '' %>" placeholder="0.00" min="0" max="100" step="0.01">
+                              <span class="input-group-text">% APR</span>
+                            </div>
+                            <div class="help-text">Annual Percentage Rate (optional)</div>
+                          </div>
+                        </div>
+
+                        <!-- Additional Information Section -->
+                        <div class="form-section animate__animated animate__fadeIn">
+                          <h6 class="form-section-title">
+                            <i class="fas fa-clipboard-list"></i>
+                            Additional Information
+                          </h6>
+                          
+                          <!-- Account Number -->
+                          <div class="mb-4">
+                            <label for="accountNumber" class="form-label">
+                              <i class="fas fa-hashtag"></i>
+                              Account Number
+                            </label>
+                            <input type="text" class="form-control form-control-lg" id="accountNumber" name="accountNumber"
+                                   value="<%= debt.accountNumber || '' %>" placeholder="Optional account/reference number"
+                                   maxlength="50">
+                            <div class="help-text">Your account number with the provider (optional)</div>
+                          </div>
+
+                          <!-- Due Date -->
+                          <div class="mb-4">
+                            <label for="dueDate" class="form-label">
+                              <i class="fas fa-calendar-alt"></i>
+                              Next Payment Due Date
+                            </label>
+                            <input type="date" class="form-control form-control-lg" id="dueDate" name="dueDate"
+                                   value="<%= debt.dueDate ? new Date(debt.dueDate).toISOString().split('T')[0] : '' %>">
+                            <div class="help-text">Date when next payment is due (optional)</div>
+                          </div>
+
+                          <!-- Description -->
+                          <div class="mb-4">
+                            <label for="description" class="form-label">
+                              <i class="fas fa-sticky-note"></i>
+                              Description
+                            </label>
+                            <textarea class="form-control form-control-lg" id="description" name="description" 
+                                      rows="4" placeholder="Any additional notes about this debt..."
+                                      maxlength="500"><%= debt.description || '' %></textarea>
+                            <div class="help-text">Maximum 500 characters</div>
+                            <div class="text-end mt-2">
+                              <small class="text-muted">
+                                <span id="charCount" class="font-weight-bold"><%= (debt.description || '').length %></span>/500 characters
+                              </small>
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- Form Actions -->
+                        <div class="d-flex justify-content-between mt-5 pt-4 border-top">
+                          <div class="d-flex gap-2">
+                            <a href="/debts" class="btn btn-secondary btn-lg px-4 animate__animated animate__fadeInLeft">
+                              <i class="fas fa-times mr-2"></i> Cancel
+                            </a>
+                            <button type="button" class="btn btn-danger btn-lg px-4 animate__animated animate__fadeInUp" id="deleteBtn" data-toggle="modal" data-target="#deleteModal">
+                              <i class="fas fa-trash mr-2"></i> Delete
+                            </button>
+                          </div>
+                          <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-warning btn-lg px-5 animate__animated animate__fadeInRight" id="submitBtn">
+                              <i class="fas fa-save mr-2"></i> Update Debt
+                            </button>
+                          </div>
+                        </div>
+                      </form>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Quick Tips -->
+              <div class="row mt-4 animate__animated animate__fadeIn">
+                <div class="col-lg-8 mx-auto">
+                  <div class="alert alert-info border-left-info" style="border-radius: 1rem;">
+                    <h6 class="alert-heading">
+                      <i class="fas fa-lightbulb mr-2"></i>Quick Tips
+                    </h6>
+                    <ul class="mb-0">
+                      <li>Update amounts regularly to track your debt reduction progress</li>
+                      <li>Review interest rates periodically - they may change over time</li>
+                      <li>Keep descriptions updated with any changes to payment terms</li>
+                      <li>Set calendar reminders for due dates to avoid late fees</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+            <!-- /.container-fluid -->
+
+        </div>
+        <!-- End Main Content -->
+
+        <!-- Footer -->
+        <%- include('../../layout/user/footer.ejs') %>
+          <!-- End Footer -->
+      </div>
+      <!-- End Content Wrapper -->
+  </div>
+  <!-- End Page Wrapper -->
+
+  <!-- Delete Confirmation Modal -->
+  <div class="modal fade" id="deleteModal" tabindex="-1" role="dialog" aria-labelledby="deleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+      <div class="modal-content">
+        <div class="modal-header bg-danger text-white">
+          <h5 class="modal-title" id="deleteModalLabel">
+            <i class="fas fa-exclamation-triangle mr-2"></i>Confirm Deletion
+          </h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true" class="text-white">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <p>Are you sure you want to delete this debt record?</p>
+          <div class="alert alert-warning">
+            <i class="fas fa-exclamation-circle mr-2"></i>
+            <strong>Warning:</strong> This action cannot be undone. All debt information will be permanently deleted.
+          </div>
+          <p class="mb-0">
+            <strong>Debt to delete:</strong> <%= debt.name %> (£<%= debt.amount.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) %>)
+          </p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">
+            <i class="fas fa-times mr-2"></i> Cancel
+          </button>
+          <form action="/debts/delete/<%= debt._id %>" method="POST" id="deleteForm" style="display: inline;">
+            <button type="submit" class="btn btn-danger">
+              <i class="fas fa-trash mr-2"></i> Delete Permanently
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll to Top Button-->
+  <a class="scroll-to-top rounded" href="#page-top">
+    <i class="fas fa-angle-up"></i>
+  </a>
+
+  <!-- Bootstrap core JS -->
+  <script src="/vendor/jquery/jquery.min.js"></script>
+  <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Core plugin JavaScript -->
+  <script src="/vendor/jquery-easing/jquery.easing.min.js"></script>
+
+  <!-- Custom scripts for all pages-->
+  <script src="/js/sb-admin-2.min.js"></script>
+
+  <!-- Animate.css for animations -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+
+  <script>
+    // Enhanced debt data with icons
+    const debtOptions = {
+      credit_card: [
+        "💳 American Express Platinum Card",
+        "💳 American Express Gold Card",
+        "💳 Barclays Platinum Credit Card",
+        "💳 Barclays Rewards Credit Card",
+        "💳 HSBC Premier Credit Card",
+        "💳 HSBC Advance Credit Card",
+        "💳 Santander Zero Credit Card",
+        "💳 Lloyds Bank Credit Card",
+        "💳 NatWest Credit Card",
+        "💳 Monzo Credit Card",
+        "💳 Capital One Credit Card",
+        "💳 M&S Bank Credit Card"
+      ],
+      mortgage: [
+        "🏠 Nationwide Fixed Rate Mortgage",
+        "🏠 Nationwide Variable Rate Mortgage",
+        "🏠 Yorkshire Building Society Mortgage",
+        "🏠 Skipton Building Society Mortgage",
+        "🏠 Santander Mortgage",
+        "🏠 Halifax Mortgage",
+        "🏠 Barclays Mortgage",
+        "🏠 HSBC Mortgage",
+        "🏠 Lloyds Bank Mortgage",
+        "🏠 Virgin Money Mortgage"
+      ],
+      car_loan: [
+        "🚗 Black Horse Car Finance",
+        "🚗 Santander Car Finance",
+        "🚗 Barclays Car Loan",
+        "🚗 HSBC Car Loan",
+        "🚗 Lloyds Car Loan",
+        "🚗 Close Brothers Car Finance"
+      ],
+      personal_loan: [
+        "💰 Santander Personal Loan",
+        "💰 Barclays Personal Loan",
+        "💰 HSBC Personal Loan",
+        "💰 Lloyds Personal Loan",
+        "💰 NatWest Personal Loan",
+        "💰 M&S Bank Personal Loan"
+      ],
+      student_loan: [
+        "🎓 Student Loans Company (Plan 1)",
+        "🎓 Student Loans Company (Plan 2)",
+        "🎓 Student Loans Company (Plan 4)",
+        "🎓 Student Loans Company (Plan 5)",
+        "🎓 Private Student Loan"
+      ],
+      other: [
+        "🏥 Medical Bills",
+        "👨‍👩‍👧‍👦 Family Loan",
+        "💼 Business Loan",
+        "🏦 Overdraft",
+        "📅 Payday Loan",
+        "🛍️ Store Card",
+        "⏰ Buy Now Pay Later"
+      ]
+    };
+
+    // Store the original provider value
+    const originalProvider = "<%= debt.provider %>";
+    const originalType = "<%= debt.type %>";
+
+    // DOM Ready with enhanced features
+    $(document).ready(function() {
+      // Character counter with enhanced features
+      $('#description').on('input', function() {
+        const length = $(this).val().length;
+        const charCount = $('#charCount');
+        charCount.text(length);
+        
+        // Change color based on length
+        if (length > 480) {
+          charCount.css('color', '#e74a3b');
+          $(this).css('border-color', '#e74a3b');
+        } else if (length > 400) {
+          charCount.css('color', '#f6c23e');
+          $(this).css('border-color', '#f6c23e');
+        } else {
+          charCount.css('color', '#4e73df');
+          $(this).css('border-color', '#e3e6f0');
+        }
+      });
+
+      // Initialize provider dropdown based on current debt type
+      function initializeProviderDropdown() {
+        const selectedType = $('#type').val();
+        const providerSelect = $('#provider');
+        
+        // Clear and animate
+        providerSelect.empty().addClass('animate__animated animate__fadeIn');
+        setTimeout(() => {
+          providerSelect.removeClass('animate__animated animate__fadeIn');
+        }, 300);
+        
+        providerSelect.append('<option value="">Select a provider...</option>');
+        
+        // Check if original provider is in the list for the current type
+        let foundOriginal = false;
+        
+        if (debtOptions[selectedType]) {
+          debtOptions[selectedType].forEach(provider => {
+            providerSelect.append(new Option(provider, provider));
+            if (provider === originalProvider) {
+              foundOriginal = true;
+            }
+          });
+          
+          // Add "Other" option
+          providerSelect.append(new Option('📝 Other', 'other'));
+        }
+        
+        // Set the value
+        if (foundOriginal) {
+          providerSelect.val(originalProvider);
+        } else if (originalProvider) {
+          // If original provider not in list, show as custom input
+          providerSelect.val('other');
+          $('#otherProviderGroup').show().addClass('animate__animated animate__fadeIn');
+          $('#otherProvider').val(originalProvider);
+        }
+      }
+
+      // Enhanced debt type change handler
+      $('#type').on('change', function() {
+        const selectedType = $(this).val();
+        const providerSelect = $('#provider');
+        
+        // Clear and animate
+        providerSelect.empty().addClass('animate__animated animate__fadeIn');
+        setTimeout(() => {
+          providerSelect.removeClass('animate__animated animate__fadeIn');
+        }, 300);
+        
+        providerSelect.append('<option value="">Select a provider...</option>');
+        
+        // Show/hide other provider input with animation
+        if (selectedType === 'other') {
+          $('#otherProviderGroup').show().addClass('animate__animated animate__fadeIn');
+          $('#otherProvider').prop('required', true).focus();
+        } else {
+          $('#otherProviderGroup').hide();
+          $('#otherProvider').prop('required', false);
+        }
+        
+        // Populate providers with icons
+        if (debtOptions[selectedType]) {
+          debtOptions[selectedType].forEach(provider => {
+            providerSelect.append(new Option(provider, provider));
+          });
+          
+          // Add "Other" option
+          providerSelect.append(new Option('📝 Other', 'other'));
+        }
+      });
+
+      // Enhanced provider selection handler
+      $('#provider').on('change', function() {
+        if ($(this).val() === 'other' && $('#type').val() !== 'other') {
+          $('#otherProviderGroup').show().addClass('animate__animated animate__fadeIn');
+          $('#otherProvider').prop('required', true).focus();
+        } else if ($('#type').val() !== 'other') {
+          $('#otherProviderGroup').hide();
+          $('#otherProvider').prop('required', false);
+        }
+      });
+
+      // Set minimum date for due date to today
+      const today = new Date().toISOString().split('T')[0];
+      $('#dueDate').attr('min', today);
+
+      // Enhanced form submission with loading state
+      $('#editDebtForm').on('submit', function(e) {
+        e.preventDefault();
+        
+        const submitBtn = $('#submitBtn');
+        const originalText = submitBtn.html();
+        
+        // Add loading state
+        submitBtn.prop('disabled', true).addClass('btn-loading');
+        
+        // Validate provider
+        let providerValid = true;
+        let providerValue = '';
+        
+        if ($('#type').val() === 'other') {
+          const otherProvider = $('#otherProvider').val().trim();
+          if (!otherProvider) {
+            showError('Please enter a provider name for "Other" debt type');
+            $('#otherProvider').focus();
+            providerValid = false;
+          } else {
+            providerValue = otherProvider;
+          }
+        } else if ($('#provider').val() === 'other') {
+          const otherProvider = $('#otherProvider').val().trim();
+          if (!otherProvider) {
+            showError('Please enter the provider name');
+            $('#otherProvider').focus();
+            providerValid = false;
+          } else {
+            providerValue = otherProvider;
+          }
+        } else {
+          providerValue = $('#provider').val();
+        }
+        
+        if (!providerValid) {
+          submitBtn.prop('disabled', false).removeClass('btn-loading').html(originalText);
+          return false;
+        }
+        
+        // Set provider value
+        $('#provider').val(providerValue);
+        
+        // Submit the form after a short delay for animation
+        setTimeout(() => {
+          this.submit();
+        }, 500);
+      });
+
+      // Enhanced input formatting
+      $('#amount').on('blur', function() {
+        let value = parseFloat($(this).val());
+        if (!isNaN(value) && value >= 0) {
+          $(this).val(value.toLocaleString('en-GB', {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+          }));
+        }
+      });
+
+      $('#interestRate').on('blur', function() {
+        let value = parseFloat($(this).val());
+        if (!isNaN(value)) {
+          if (value < 0) $(this).val(0);
+          if (value > 100) $(this).val(100);
+          $(this).val(value.toFixed(2));
+        }
+      });
+
+      // Add focus effects
+      $('.form-control, .form-select').on('focus', function() {
+        $(this).parent().addClass('animate__animated animate__pulse');
+        setTimeout(() => {
+          $(this).parent().removeClass('animate__animated animate__pulse');
+        }, 1000);
+      });
+
+      // Delete form submission
+      $('#deleteForm').on('submit', function(e) {
+        const deleteBtn = $(this).find('button[type="submit"]');
+        const originalText = deleteBtn.html();
+        deleteBtn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin mr-2"></i> Deleting...');
+      });
+
+      // Initialize provider dropdown
+      initializeProviderDropdown();
+
+      // Helper function to show error messages
+      function showError(message) {
+        // Create a toast notification instead of alert
+        const toast = $('<div class="alert alert-danger alert-dismissible fade show position-fixed" style="top: 20px; right: 20px; z-index: 1050;">' +
+                       '<i class="fas fa-exclamation-circle mr-2"></i>' + message +
+                       '<button type="button" class="close" data-dismiss="alert" aria-label="Close">' +
+                       '<span aria-hidden="true">&times;</span></button></div>');
+        $('body').append(toast);
+        setTimeout(() => {
+          toast.alert('close');
+        }, 5000);
+      }
+    });
+  </script>
+
+</body>
+
+</html>
